@@ -39,7 +39,7 @@
   <meta property="og:title" content="Trabajar más no significa avanzar: la verdad que casi nadie quiere decir">
   <meta property="og:description" content="Millones de personas trabajan más que nunca y aún así no sienten progreso. Descubre las razones económicas y mentales detrás de este problema moderno.">
   <meta property="og:url" content="https://codigomillonario.blog/blog/desarrollo-profesional/trabajar-mas-no-alcanza.html">
-  <meta property="og:image" content="https://codigomillonario.blog/blog/desarrollo-profesional/trabajar-mas-avanzar-menos.webp">
+  <meta property="og:image" content="https://codigomillonario.blog/assets/png/trabajar-mas-avanzar-menos.webp">
   <meta property="og:image:alt" content="Trabajar más horas no siempre se traduce en progreso profesional o económico">
 
   <!-- Twitter / X -->
@@ -47,7 +47,7 @@
   <meta name="twitter:site" content="@codigomillonarioblog">
   <meta name="twitter:title" content="Trabajar más no significa avanzar: la verdad que casi nadie quiere decir">
   <meta name="twitter:description" content="Millones de personas trabajan más que nunca y aún así no sienten progreso. Descubre las razones económicas y mentales detrás de este problema moderno.">
-  <meta name="twitter:image" content="https://codigomillonario.blog/blog/desarrollo-profesional/trabajar-mas-avanzar-menos.webp">
+  <meta name="twitter:image" content="https://codigomillonario.blog/assets/png/trabajar-mas-avanzar-menos.webp">
   <meta name="twitter:image:alt" content="Trabajar más horas no siempre se traduce en progreso profesional o económico">
 
   <!-- Datos estructurados de artículos -->
@@ -55,46 +55,26 @@
 </head>
 
 <body>
-<!-- TODO EL CONTENIDO DE LA PÁGINA AQUÍ -->
 
-
-
-
-<!-- ESPACIO FINAL -->
 <div style="height: 140px;"></div>
 
-<!-- CSS PLATILLA --> 
 <link rel="stylesheet" href="../../assets/css/articles.css">
 
-<!-- CONTENEDOR --> 
 <main> 
   <article class="max-w-5xl mx-auto px-6 md:px-8"> 
- 
-    <!-- ===================================================== 
-         CABECERA DEL ARTÍCULO · ESTILO FORBES 
-    ====================================================== --> 
- 
+  
     <header class="forbes-article-header"> 
-
-      <!-- REFERENCIAS EDITORIALES -->
 
       <div class="forbes-article-tags">
 
-        <span>Educación</span>
-
-        <span class="forbes-tag-separator">·</span>
-
-        <span>Financiera</span>
+        <span>Educación Financiera</span>
 
       </div>
  
- 
-      <!-- TÍTULO --> 
       <h1 class="forbes-article-title"> 
         Trabajamos más que nunca ¿por qué sentimos que no avanzamos?
       </h1> 
  
-      <!-- AUTOR Y FECHA --> 
       <div class="forbes-article-meta"> 
 
         <a href="../../nuestro-equipo.html" class="forbes-article-author"> 
@@ -109,7 +89,6 @@
 
       </div> 
  
-      <!-- IMAGEN --> 
       <figure class="forbes-article-image"> 
  
         <img 
@@ -124,237 +103,8 @@
       </figure> 
  
     </header> 
- 
- 
-    <!-- ===================================================== 
-         CONTENIDO DEL ARTÍCULO 
-    ====================================================== --> 
- 
+  
     <div class="forbes-article-body"> 
-
-
-
-<style>
-  /* ================= ACORDEÓN ================= */
-  .cf-accordion {
-    margin-top: 60px;
-  }
-
-  .cf-accordion * {
-    box-sizing: border-box;
-  }
-
-  /* Ajustamos el ancho máximo y centramos el acordeón */
-  .cf-accordion-item {
-    background: #ffffff; /* fondo blanco */
-    border-radius: 0px; /* puntas cuadradas */
-    margin: 0 auto 16px auto; /* centrado horizontal */
-    max-width: 680px; /* ancho máximo deseado aumentado */
-
-    /* Delineado sutil */
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); /* sombra muy ligera */
-
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    transform: translateY(0);
-    will-change: transform;
-  }
-
-  /* Animación tipo card con sombra al pasar el mouse */
-  .cf-accordion-item:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 3px 6px rgba(0,0,0,0.12); /* sombra un poco más marcada */
-  }
-
-  .cf-accordion-header {
-    padding: 14px 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    font-size: 17px;
-    font-weight: 400;
-    color: #000000;
-    user-select: none;
-    background: #ffffff;
-    transition: none;
-  }
-
-  .cf-accordion-header:hover {
-    background: #ffffff;
-  }
-
-  /* ICONO */
-  .cf-accordion-icon {
-    width: 12px;
-    height: 12px;
-    border-right: 2px solid #000;
-    border-bottom: 2px solid #000;
-    transform: rotate(45deg);
-    transform-origin: center;
-    transition: transform 0.35s ease;
-    margin-left: 12px;
-    flex-shrink: 0;
-  }
-
-  .cf-accordion-item.is-open .cf-accordion-icon {
-    transform: rotate(-135deg);
-  }
-
-  .cf-accordion-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease;
-    position: relative;
-  }
-
-  /* LÍNEA DIVISORIA CORTA Y CENTRADA */
-  .cf-accordion-item.is-open .cf-accordion-content::before {
-    content: "";
-    display: block;
-    width: 88%;
-    margin: 0 auto;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-  }
-
-  .cf-accordion-content p {
-    padding: 18px 22px 22px;
-    margin: 0;
-    color: #000000;
-    line-height: 1.7;
-    font-size: 16px;
-  }
-
-  /* ================= ESTILOS PARA LA TABLA DE CONTENIDOS ================= */
-  .toc-container {
-    padding: 0 22px 22px 22px;
-    max-width: 100%;
-  }
-
-  .toc-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .toc-list li {
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(0,0,0,0.08); /* línea sutil entre ítems */
-  }
-
-  .toc-list li:last-child {
-    border-bottom: none; /* sin línea en el último ítem */
-  }
-
-  .toc-list li a {
-    text-decoration: none;
-    color: #000000;
-    display: block;
-    transition: color 0.2s ease;
-  }
-
-  .toc-list li a:hover {
-    color: #1a73e8; /* color de hover para indicar clickeable */
-  }
-
-  /* ================= MARGEN SUTIL EN MÓVILES ================= */
-  @media (max-width: 480px) {
-    .cf-accordion-item {
-      margin-left: 8px;
-      margin-right: 8px;
-      max-width: calc(100% - 16px); /* ancho un poquito mayor en móviles */
-    }
-  }
-</style>
-
-<div class="cf-accordion">
-
-  <div class="cf-accordion-item">
-    <div class="cf-accordion-header" style="font-family: 'Open Sans', sans-serif;">
-      Tabla de contenidos
-      <span class="cf-accordion-icon"></span>
-    </div>
-    <div class="cf-accordion-content">
-
-      <!-- ================= HTML ================= -->
-      <div class="toc-container" style="font-family: 'Open Sans', sans-serif;">
- 
-  <ul class="toc-list">
-    <li><a href="#titulo1">1. ¿Por qué trabajar más ya no garantiza progreso económico?</a></li>
-    <li><a href="#titulo2">2. Antes el trabajo terminaba; hoy la mente nunca descansa</a></li>
-    <li><a href="#titulo3">3. La diferencia entre trabajar más y realmente progresar</a></li>
-    <li><a href="#titulo4">4. El costo de vida sube, pero el tiempo sigue siendo el mismo</a></li>
-    <li><a href="#titulo5">5. La diferencia entre trabajar duro y trabajar con visión</a></li>
-    <li><a href="#titulo6">6. La diferencia entre vender tu tiempo y construir un activo</a></li>
-    <li><a href="#titulo7">7. Trabajar más no siempre es el problema. El problema es para qué trabajas</a></li>
-    <li><a href="#titulo8">8. Trabajar más ya no basta: lo que realmente marca la diferencia</a></li>
-  </ul>
-
-      </div>
-
-    </div>
-  </div>
-
-</div>
-
-<script>
-  document.querySelectorAll('.cf-accordion').forEach(accordion => {
-    accordion.querySelectorAll('.cf-accordion-header').forEach(header => {
-      header.addEventListener('click', () => {
-        const item = header.closest('.cf-accordion-item');
-        const content = item.querySelector('.cf-accordion-content');
-
-        // Solo afecta los items de ESTE acordeón
-        accordion.querySelectorAll('.cf-accordion-item').forEach(other => {
-          if (other !== item) {
-            other.classList.remove('is-open');
-            other.querySelector('.cf-accordion-content').style.maxHeight = null;
-          }
-        });
-
-        item.classList.toggle('is-open');
-
-        if (content.style.maxHeight) {
-          content.style.maxHeight = null;
-        } else {
-          content.style.maxHeight = content.scrollHeight + 'px';
-        }
-      });
-    });
-  });
-
-  // Cerrar acordeón al hacer clic afuera
-  document.addEventListener('click', function(event) {
-    const openItem = document.querySelector('.cf-accordion-item.is-open');
-    if (openItem && !openItem.contains(event.target)) {
-      openItem.classList.remove('is-open');
-      const content = openItem.querySelector('.cf-accordion-content');
-      content.style.maxHeight = null;
-    }
-  });
-
-  // ================= SCROLL CON OFFSET PARA TABLA =================
-  document.querySelectorAll('.toc-list a').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      e.preventDefault();
-      const targetID = this.getAttribute('href').substring(1);
-      const targetElement = document.getElementById(targetID);
-      if(targetElement){
-        const offset = 200; // <--- Aquí aumentamos el desplazamiento para que quede mucho más abajo
-        const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-        window.scrollTo({
-          top: elementPosition - offset,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-</script>
-
-
-
-
 
 <p>
   <span style="float:left; font-size:50px; line-height:0.8; padding-right:8px; font-family: Georgia, serif; font-weight:600;">
@@ -409,13 +159,7 @@ La realidad es más profunda y está relacionada con los cambios que han ocurrid
 y la forma en que intercambiamos tiempo por dinero ya no funciona exactamente como antes.
 </p>
 
-
-
-
-
-<!-- PARRAFO -->
-<h3 class="text-2xl font-semibold text-stone-900 mt-20 mb-10" style="font-family: Georgia, serif;">Qué está cambiando en la vida moderna y por qué afecta el progreso</h3>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h3>Qué está cambiando en la vida moderna y por qué afecta el progreso</h3>
 
 <p>
 Muchos factores han aumentado el nivel de compromiso requerido incluso en tareas básicas que antes no tomaban demasiado tiempo. 
@@ -442,15 +186,7 @@ Porque entender lo que sucede hoy no es solo una cuestión económica.
 También es una <strong>reflexión sobre el impacto</strong> que estos cambios pueden tener en tu vida.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo2" class="text-3xl font-semibold text-stone-900 mb-10 mt-40" style="font-family: Georgia, serif;">Antes el trabajo terminaba; hoy la mente nunca descansa</h2>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h2 id="titulo2">Antes el trabajo terminaba; hoy la mente nunca descansa</h2>
 
 <p>
 Para términos de trabajo físico, muchas personas en el pasado enfrentaban jornadas duras: campo, fábricas, turnos extensos y tareas pesadas. No era una vida fácil ni cómoda, y el desgaste corporal era evidente desde temprano.
@@ -488,12 +224,7 @@ Hoy, el desgaste es <strong>mental</strong>, continuo y muchas veces invisible. 
 La vida no se pone más difícil, sino que ahora parte del tiempo es usado en actividades que no aportan valor real que sume, sino desgaste vacío y desproporcional a la atención que se le brinda.
 </p>
 
-</div>
-
-
-
-
-<div class="text-stone-700 leading-relaxed mb-4 mt-20 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<div style="height:40px;"></div>
 
 <p>
 La <strong>atención</strong> es dinero y para la mayoría regalar su atención suele ser cosa de pasatiempo o distracción rutinaria.
@@ -510,12 +241,6 @@ Esta información puede que no cambie la vida de muchas personas, ya que es más
 <p>
 Sin embargo, aun así, debo cumplir con mi propósito.
 </p>
-
-</div>
-
-
-
-
 
 <div class="text-stone-700 leading-relaxed mb-4 mt-20" style="font-family: 'Open Sans', sans-serif;"> 
 Te puede interesar:
@@ -534,14 +259,14 @@ Te puede interesar:
   color: #000;
   overflow: hidden;
   position: relative;
-  min-height: 140px; /* altura mínima para el contenido y botón */
+  min-height: 140px; 
 }
 
 .articulo-main {
   display: flex;
   width: 100%;
   align-items: flex-start;
-  padding: 10px 15px 50px 15px; /* padding inferior para dejar espacio al botón */
+  padding: 10px 15px 50px 15px; 
 }
 
 .articulo-img {
@@ -576,7 +301,6 @@ Te puede interesar:
   flex: 1;
 }
 
-/* Botón Ir a la derecha con línea */
 .articulo-boton {
   position: absolute;
   bottom: 0;
@@ -586,7 +310,7 @@ Te puede interesar:
   padding: 8px 15px;
   box-sizing: border-box;
   display: flex;
-  justify-content: space-between; /* izquierda y derecha */
+  justify-content: space-between; 
   align-items: center;
 }
 
@@ -601,7 +325,6 @@ Te puede interesar:
   font-weight: bold;
 }
 
-/* Texto plano a la izquierda dentro del mismo botón, visible */
 .articulo-boton-texto {
   font-size: 12px;
   font-weight: bold;
@@ -612,11 +335,10 @@ Te puede interesar:
   margin: 0;
 }
 
-/* Móvil */
 @media (max-width:600px) {
   .articulo-main {
     flex-direction: column;
-    padding: 8px 10px 50px 10px; /* dejar espacio para botón */
+    padding: 8px 10px 50px 10px; 
   }
 
   .articulo-img {
@@ -671,25 +393,13 @@ Te puede interesar:
   </div>
 </a>
 
+<h2 id="titulo3">La diferencia entre trabajar más y realmente progresar</h2>
 
-
-
-<!-- PARRAFO -->
-<h2 id="titulo3" class="text-3xl font-semibold text-stone-900 mb-10 mt-40" style="font-family: Georgia, serif;">La diferencia entre trabajar más y realmente progresar</h2>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
-
-  <p>
+<p>
 Aquí está uno de los puntos clave del problema actual:
 </p>
 
-</div>
-
-
-
-
-<!-- PARRAFO -->
-<h3 class="text-2xl font-semibold text-stone-900 mt-20 mb-10" style="font-family: Georgia, serif;">>Por qué trabajar más no garantiza progreso económico</h3>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h3>Por qué trabajar más no garantiza progreso económico</h3>
 
 <p>
 Hoy muchas personas trabajan más horas, tienen varios ingresos y viven en una constante ocupación. La agenda siempre está llena y la sensación es que no hay tiempo para nada. Sin embargo, ese esfuerzo adicional no se traduce necesariamente en progreso real.
@@ -699,13 +409,7 @@ Hoy muchas personas trabajan más horas, tienen varios ingresos y viven en una c
 A pesar de trabajar más, muchas personas viven al día, no logran ahorrar, no consiguen nada y no construyen nada propio. El motivo principal es que la mayoría sigue intercambiando tiempo por dinero. Cuando el trabajo se detiene, el ingreso también lo hace.
 </p>
 
-</div>
-
-
-
-<!-- PARRAFO -->
-<h3 class="text-2xl font-semibold text-stone-900 mt-20 mb-10" style="font-family: Georgia, serif;">El cambio económico: por qué hoy se necesitan más ingresos para vivir</h3>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h3>El cambio económico: por qué hoy se necesitan más ingresos para vivir</h3>
 
 <p>
 En el pasado, con un solo salario, era posible sostener una familia, ahorrar poco a poco y aspirar a objetivos grandes como comprar una casa. El costo de vida era menor y el ingreso, aunque limitado, permitía una cierta estabilidad.
@@ -715,15 +419,7 @@ En el pasado, con un solo salario, era posible sostener una familia, ahorrar poc
 Hoy el escenario es distinto. Incluso con dos ingresos en un mismo hogar, muchas personas permanecen estancadas. No porque trabajen poco, sino porque el modelo actual exige más esfuerzo para obtener los mismos o menores resultados.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h3 class="text-2xl font-semibold text-stone-900 mt-20 mb-10" style="font-family: Georgia, serif;">Por qué tener empleo no siempre significa progreso</h3>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h3>Por qué tener empleo no siempre significa progreso</h3>
 
 <p>
 Una confusión mayor es aceptar la idea de que un empleo significa progreso, y no necesariamente es cierto o falso. Eso va ligado más a los intereses de las personas, es decir, hasta dónde quieren llegar, qué quieren lograr y hacia dónde van.
@@ -733,15 +429,7 @@ Una confusión mayor es aceptar la idea de que un empleo significa progreso, y n
 Sin embargo, las metas y ambiciones pueden verse muy afectadas por el entorno, cambios de parecer, estilo de vida y otros factores que escapan a la parte consciente de cada individuo. Un trabajo no garantiza progreso por sí solo, y no tenerlo no necesariamente es estancarse en la vida.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h3 class="text-2xl font-semibold text-stone-900 mt-20 mb-10" style="font-family: Georgia, serif;">Dos factores que explican por qué algunas personas progresan más que otras</h3>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h3>Dos factores que explican por qué algunas personas progresan más que otras</h3>
 
 <p>
 Puede tener mucha más <strong>visión</strong> alguien sin un empleo y llegar mucho más lejos en cinco años que alguien con un trabajo, y esto se debe a dos factores determinantes que la mente oculta.
@@ -759,15 +447,7 @@ Dos: quien tiene un empleo puede dar todo por hecho y bajar la guardia. La <stro
 Esto no ocurre en todos los casos; sin embargo, es más susceptible la persona con empleo de olvidarse de sus <strong>sueños</strong> más profundos por solo vivir la vida normal.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo4" class="text-3xl font-semibold text-stone-900 mb-10 mt-40" style="font-family: Georgia, serif;">El costo de vida sube, pero el tiempo sigue siendo el mismo</h2>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h2 id="titulo4">El costo de vida sube, pero el tiempo sigue siendo el mismo</h2>
 
 <p>
 No entraré en muchos detalles en este apartado, ya que todos nos dimos cuenta hasta ahora que todo está subiendo de valor en la actualidad y existe verdad que nadie puede cambiar, sin importar el país, la profesión o el nivel de ingresos:
@@ -824,15 +504,7 @@ Ya no se trabaja para construir algo, sino para apagar incendios: pagar cuentas,
 Aquí es donde muchas personas quedan atrapadas en un ciclo sin salida. No porque no se esfuercen, sino porque el sistema empuja a dar más tiempo por el mismo resultado, mientras el costo de vivir sigue avanzando sin esperar a nadie.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo5" class="text-3xl font-semibold text-stone-900 mb-10 mt-40" style="font-family: Georgia, serif;">La diferencia entre trabajar duro y trabajar con visión</h2>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h2 id="titulo5">La diferencia entre trabajar duro y trabajar con visión</h2>
 
 <p>
 No todo trabajo extra es malo. El problema no está en esforzarse más, sino en no tener claro para qué se está haciendo ese esfuerzo.
@@ -842,15 +514,7 @@ No todo trabajo extra es malo. El problema no está en esforzarse más, sino en 
 Muchas personas trabajan más horas con la esperanza de mejorar su situación, pero sin una dirección clara. El resultado suele ser siempre el mismo: más desgaste, más cansancio y el mismo punto de partida, llegando el momento donde la ilusión de sustentar esa vida se rompe, porque no es sostenible.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h3 class="text-2xl font-semibold text-stone-900 mt-20 mb-10" style="font-family: Georgia, serif;">Trabajar duro sin visión suele generar más horas y el mismo ingreso</h3>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h3>Trabajar duro sin visión suele generar más horas y el mismo ingreso</h3>
 
 <p>
 Más horas.<br>
@@ -873,15 +537,7 @@ Es un esfuerzo que se consume en el presente. Cuando el trabajo se detiene, el p
 Trabajar duro con visión es distinto. Aquí el esfuerzo inicial no se busca para sobrevivir, sino para construir.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h3 class="text-2xl font-semibold text-stone-900 mt-20 mb-10" style="font-family: Georgia, serif;">Trabajar duro con visión permite construir algo propio</h3>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h3>Trabajar duro con visión permite construir algo propio</h3>
 
 <p>
 Más esfuerzo al inicio.<br>
@@ -909,11 +565,6 @@ Crear un proyecto digital o un negocio propio, sé que no es comodidad inmediata
 </strong>
 </p>
 
-</div>
-
-
-
-
 <div class="text-stone-700 leading-relaxed mb-4 mt-20" style="font-family: 'Open Sans', sans-serif;"> 
 Te puede interesar:
 </div>
@@ -931,14 +582,14 @@ Te puede interesar:
   color: #000;
   overflow: hidden;
   position: relative;
-  min-height: 140px; /* altura mínima para el contenido y botón */
+  min-height: 140px;
 }
 
 .articulo-main {
   display: flex;
   width: 100%;
   align-items: flex-start;
-  padding: 10px 15px 50px 15px; /* padding inferior para dejar espacio al botón */
+  padding: 10px 15px 50px 15px; 
 }
 
 .articulo-img {
@@ -973,7 +624,6 @@ Te puede interesar:
   flex: 1;
 }
 
-/* Botón Ir a la derecha con línea */
 .articulo-boton {
   position: absolute;
   bottom: 0;
@@ -983,7 +633,7 @@ Te puede interesar:
   padding: 8px 15px;
   box-sizing: border-box;
   display: flex;
-  justify-content: space-between; /* izquierda y derecha */
+  justify-content: space-between;
   align-items: center;
 }
 
@@ -998,7 +648,6 @@ Te puede interesar:
   font-weight: bold;
 }
 
-/* Texto plano a la izquierda dentro del mismo botón, visible */
 .articulo-boton-texto {
   font-size: 12px;
   font-weight: bold;
@@ -1013,7 +662,7 @@ Te puede interesar:
 @media (max-width:600px) {
   .articulo-main {
     flex-direction: column;
-    padding: 8px 10px 50px 10px; /* dejar espacio para botón */
+    padding: 8px 10px 50px 10px;
   }
 
   .articulo-img {
@@ -1068,15 +717,7 @@ Te puede interesar:
   </div>
 </a>
 
-
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo6" class="text-3xl font-semibold text-stone-900 mb-10 mt-40" style="font-family: Georgia, serif;">La diferencia entre vender tu tiempo y construir un activo</h2>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h2 id="titulo6">La diferencia entre vender tu tiempo y construir un activo</h2>
 
 <p>
 <strong>
@@ -1124,19 +765,10 @@ Pero con el tiempo ocurre el cambio clave. Lo que antes era solo trabajo empieza
 No se trata de magia ni de dinero fácil. Se trata de construir algo que no desaparece cuando te acuestas a dormir y que, bien trabajado, puede generar ingresos sin depender exclusivamente de tu presencia constante.
 </p>
 
-</div>
-
-
-
-
-
 <div data-cm-biblioteca-slot></div>
 <script src="../../assets/biblioteca.js"></script>
 
-
-<!-- PARRAFO -->
-<h2 id="titulo7" class="text-3xl font-semibold text-stone-900 mb-10 mt-40" style="font-family: Georgia, serif;">Trabajar más no siempre es el problema. El problema es para qué trabajas</h2>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h2 id="titulo7">Trabajar más no siempre es el problema. El problema es para qué trabajas</h2>
 
 <p>
 <strong>
@@ -1179,15 +811,7 @@ Una minoría trabaja más al inicio para no tener que hacerlo siempre.
 <strong>No es una cuestión de talento ni de suerte.</strong> Es una decisión sobre cuándo esforzarse y para qué. Seguir dando más tiempo al mismo modelo o invertir ese tiempo en construir una salida.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo8" class="text-3xl font-semibold text-stone-900 mb-10 mt-40" style="font-family: Georgia, serif;">Trabajar más ya no basta: lo que realmente marca la diferencia</h2>
-<div class="text-stone-700 leading-relaxed mb-4 space-y-4 text-base md:text-lg" style="font-family: 'Open Sans', sans-serif;">
+<h2 id="titulo8">Trabajar más ya no basta: lo que realmente marca la diferencia</h2>
 
   <p>
 El problema no es que hoy la gente trabaje más.
@@ -1212,29 +836,15 @@ Reconocer el problema es incómodo, pero necesario. Porque solo entendiendo qué
 La mejor forma de abrir una puerta que está cerrada es comprender por qué se cerró, si realmente está cerrada y cómo abrirla.
 </p>
 
-</div>
-
-
-
-
-
-
-  <!-- ESPACIO PEQUEÑO FINAL -->
 <section class="py-12"></section>
 
-  <!-- Logos compartir -->
 <div class="share-here"></div>
 
 <script src="https://codigomillonario.blog/assets/share.js"></script>
 
 </article>
 </main>
- 
 
-
-
-
-<!-- ================= INTERLINK ================= -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 
 <div class="interlink-container mx-auto my-16 max-w-3xl">
@@ -1498,26 +1108,13 @@ fetch("../desarrollo-profesional/index.html")
 .catch(err=>console.error("Interlink error:",err));
 </script>
 
-
-
-
-
-   
-  <!-- ESPACIO PEQUEÑO FINAL -->
 <section class="py-28"></section>
 
-
-
-
-
-  <!--  Footer  -->
 <div class="footer-here"></div>
 
 <script src="https://codigomillonario.blog/assets/footer.js"></script>
 
-<!-- MENU COMPLETO -->
 <script src="../../assets/menu.js"></script>
-
 
     <script>
         lucide.createIcons();
