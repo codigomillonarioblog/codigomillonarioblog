@@ -59,49 +59,26 @@
 </head>
 
 <body>
-<!-- TODO EL CONTENIDO DE LA PÁGINA AQUÍ -->
 
-
-
-
-
-
-
-<!-- ESPACIO FINAL -->
 <div style="height: 140px;"></div>
 
-<!-- CSS PLATILLA --> 
 <link rel="stylesheet" href="../../assets/css/articles.css">
 
-<!-- CONTENEDOR --> 
 <main> 
   <article class="max-w-5xl mx-auto px-6 md:px-8"> 
- 
-    <!-- ===================================================== 
-         CABECERA DEL ARTÍCULO · ESTILO FORBES 
-    ====================================================== --> 
- 
+  
     <header class="forbes-article-header"> 
-
-      <!-- REFERENCIAS EDITORIALES -->
 
       <div class="forbes-article-tags">
 
-        <span>Mentes</span>
-
-        <span class="forbes-tag-separator">·</span>
-
-        <span>Exitosas</span>
+        <span>Mentes Exitosas</span>
 
       </div>
  
- 
-      <!-- TÍTULO --> 
       <h1 class="forbes-article-title"> 
         Qué hacen diferente las personas que logran hacerse millonarias
       </h1> 
  
-      <!-- AUTOR Y FECHA --> 
       <div class="forbes-article-meta"> 
 
         <a href="../../nuestro-equipo.html" class="forbes-article-author"> 
@@ -116,7 +93,6 @@
 
       </div> 
  
-      <!-- IMAGEN --> 
       <figure class="forbes-article-image"> 
  
         <img 
@@ -131,15 +107,8 @@
       </figure> 
  
     </header> 
- 
- 
-    <!-- ===================================================== 
-         CONTENIDO DEL ARTÍCULO 
-    ====================================================== --> 
- 
+  
     <div class="forbes-article-body"> 
-
-<!-- CONTENEDOR -->
 
 <p>
   <span style="float:left; font-size:50px; line-height:0.8; padding-right:8px; font-family: Georgia, serif; font-weight:600;">
@@ -164,311 +133,57 @@ Su historia ofrece una respuesta interesante a una pregunta que muchas personas 
 Al analizar su recorrido, aparecen patrones, hábitos y formas de pensar que pueden ayudarnos a comprender mejor cómo suele crearse la riqueza en el mundo real.
 </p>
 
+<link rel="stylesheet" href="../../assets/css/elementos-articulo.css">
+
+<div class="cm-toc">
+
+  <div class="cm-toc-title">En este artículo</div>
+
+  <ul class="cm-toc-list">
+
+<li><a href="#titulo1"><span class="cm-toc-number">1.</span><span class="cm-toc-text">Por qué el ahorro y la inversión temprana pueden marcar la diferencia</span></a></li>
+<li><a href="#titulo2"><span class="cm-toc-number">2.</span><span class="cm-toc-text">Por qué las personas millonarias piensan a largo plazo</span></a></li>
+<li><a href="#titulo3"><span class="cm-toc-number">3.</span><span class="cm-toc-text">La mentalidad de inversión que ayuda a crear grandes fortunas</span></a></li>
+<li><a href="#titulo4"><span class="cm-toc-number">4.</span><span class="cm-toc-text">Cómo invertir en negocios que generan ingresos constantes</span></a></li>
+<li><a href="#titulo5"><span class="cm-toc-number">5.</span><span class="cm-toc-text">Por qué las grandes fortunas se construyen durante años</span></a></li>
+<li><a href="#titulo6"><span class="cm-toc-number">6.</span><span class="cm-toc-text">Patrimonio de Carlos Slim: cómo construyó una fortuna multimillonaria</span></a></li>
+<li><a href="#titulo7"><span class="cm-toc-number">7.</span><span class="cm-toc-text">Los errores que impiden a muchas personas construir riqueza</span></a></li>
+<li><a href="#titulo8"><span class="cm-toc-number">8.</span><span class="cm-toc-text">Lecciones de riqueza que pueden aplicarse en la vida real</span></a></li>
+<li><a href="#titulo9"><span class="cm-toc-number">9.</span><span class="cm-toc-text">Las diferencias entre crear riqueza antes y ahora</span></a></li>
 
 
+  </ul>
 
-
-
-<!-- TABLA DE CONTENIDOS -->
-<style>
-
-/* =========================
-   TOC CUADRADO MODERNO
-========================= */
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:140px;
-}
-
-/* SOLO esto para anclas */
-[id]{
-  scroll-margin-top:140px;
-}
-
-.cf-accordion{
-  margin-top:60px;
-  font-family:'Inter',sans-serif;
-}
-
-/* CONTENEDOR ALINEADO ESTILO EDITORIAL */
-.cf-accordion-inner{
-  max-width:80rem;
-  margin:0 auto;
-  padding:0 1.5rem;
-}
-
-/* CUADRO */
-.cf-accordion-item{
-  width:260px;
-  min-height:70px;
-
-  margin:0;
-
-  border:1px solid red;
-
-  border-radius:6px;
-
-  background:#fff;
-
-  overflow:hidden;
-
-  transition:width .35s ease;
-}
-
-/* EXPANSIÓN */
-.cf-accordion-item.is-open{
-  width:680px;
-}
-
-/* HEADER */
-.cf-accordion-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-
-  padding:18px 16px;
-
-  cursor:pointer;
-
-  font-size:17px;
-  font-weight:600;
-
-  color:#111827;
-  background:#fff;
-
-  border-bottom:none;
-}
-
-/* ICONO */
-.cf-menu-icon{
-  width:30px;
-  height:30px;
-
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-
-  border:1px solid red;
-  border-radius:6px;
-
-  gap:4px;
-  box-sizing:border-box;
-}
-
-.cf-menu-icon span{
-  height:2px;
-  width:16px;
-  background:red;
-  border-radius:2px;
-}
-
-/* CONTENT */
-.cf-accordion-content{
-  max-height:0;
-  overflow:hidden;
-  transition:max-height .4s ease;
-}
-
-/* LISTA */
-.toc-container{
-  padding:8px 14px 14px 14px;
-}
-
-/* LISTA */
-.toc-list{
-  list-style:none;
-  margin:0;
-  padding:0;
-}
-
-/* ITEMS ULTRA COMPACTOS */
-.toc-list li{
-  padding:6px 0;
-  margin:0;
-  border:none;
-}
-
-/* LINKS */
-.toc-list a{
-  text-decoration:none;
-  color:#374151;
-
-  font-size:14px;
-  line-height:1.35;
-
-  display:block;
-
-  transition:all .2s ease;
-}
-
-/* HOVER AZUL */
-.toc-list a:hover{
-  color:blue;
-  transform:translateX(4px);
-}
-
-/* MOBILE */
-@media (max-width:480px){
-
-  .cf-accordion-item{
-    width:88%;
-  }
-
-  .cf-accordion-item.is-open{
-    width:100%;
-  }
-
-}
-
-</style>
-
-<!-- INTRO / CONTENEDOR EDITORIAL -->
-<main class="py-8">
-
-  <div class="cf-accordion-inner">
-
-    <div class="cf-accordion">
-
-      <div class="cf-accordion-item">
-
-        <!-- HEADER -->
-        <div class="cf-accordion-header">
-
-          Tabla de contenidos
-
-          <div class="cf-menu-icon">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-
-        </div>
-
-        <!-- CONTENT -->
-        <div class="cf-accordion-content">
-
-          <div class="toc-container">
-
-            <ul class="toc-list">
-    <li><a href="#titulo1">1. Por qué el ahorro y la inversión temprana pueden marcar la diferencia</a></li>
-    <li><a href="#titulo2">2. Por qué las personas millonarias piensan a largo plazo</a></li>
-    <li><a href="#titulo3">3. La mentalidad de inversión que ayuda a crear grandes fortunas</a></li>
-    <li><a href="#titulo4">4. Cómo invertir en negocios que generan ingresos constantes</a></li>
-    <li><a href="#titulo5">5. Por qué las grandes fortunas se construyen durante años</a></li>
-    <li><a href="#titulo6">6. Patrimonio de Carlos Slim: cómo construyó una fortuna multimillonaria</a></li>
-    <li><a href="#titulo7">7. Los errores que impiden a muchas personas construir riqueza</a></li>
-    <li><a href="#titulo8">8. Lecciones de riqueza que pueden aplicarse en la vida real</a></li>
-    <li><a href="#titulo9">9. Las diferencias entre crear riqueza antes y ahora</a></li>
-            </ul>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
+</div>
 
 <script>
 
-/* =========================
-   ACORDEÓN (igual)
-========================= */
-
-document.querySelectorAll('.cf-accordion-header').forEach(header=>{
-  header.addEventListener('click',()=>{
-
-    const item = header.closest('.cf-accordion-item');
-    const content = item.querySelector('.cf-accordion-content');
-
-    document.querySelectorAll('.cf-accordion-item').forEach(other=>{
-      if(other!==item){
-        other.querySelector('.cf-accordion-content').style.maxHeight=null;
-      }
-    });
-
-    item.classList.toggle('is-open');
-
-    if(content.style.maxHeight){
-      content.style.maxHeight=null;
-    }else{
-      content.style.maxHeight=content.scrollHeight+'px';
-    }
-
-  });
-});
-
-
-/* =========================
-   SCROLL HÍBRIDO (FIX MÓVIL + PC)
-========================= */
-
-const isMobile = /iPhone|Android|iPad|iPod/i.test(navigator.userAgent);
-
-document.querySelectorAll('.toc-list a').forEach(link=>{
-  link.addEventListener('click', function(e){
-
+document.querySelectorAll('.cm-toc-list a').forEach(link=>{
+  link.addEventListener('click',function(e){
     e.preventDefault();
 
-    const id = this.getAttribute('href').substring(1);
-    const target = document.getElementById(id);
+    const id=this.getAttribute('href').substring(1);
+    const target=document.getElementById(id);
 
-    if(!target) return;
+    if(!target)return;
 
-    const offset = 140;
-    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    const top=target.getBoundingClientRect().top+window.pageYOffset-140;
 
-    history.pushState(null, null, '#' + id);
+    history.pushState(null,null,'#'+id);
 
-    if(isMobile){
-      /* 🔥 MÓVIL: usa scroll nativo (más estable) */
-      window.scrollTo({
-        top: top,
-        behavior: 'smooth'
-      });
-    } else {
-      /* 💻 PC: animación más controlada */
-      const start = window.pageYOffset;
-      const distance = top - start;
-      const duration = 650;
-
-      let startTime = null;
-
-      function animate(time){
-        if(!startTime) startTime = time;
-
-        const progress = Math.min((time - startTime) / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-
-        window.scrollTo(0, start + distance * ease);
-
-        if(progress < 1){
-          requestAnimationFrame(animate);
-        }
-      }
-
-      requestAnimationFrame(animate);
-    }
+    window.scrollTo({
+      top:top,
+      behavior:'smooth'
+    });
 
   });
 });
 
 </script>
 
-
-
-
-
-
-<h2 id="titulo1" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-20 leading-tight tracking-tight">
+<h2 id="titulo1">
   Por qué el ahorro y la inversión temprana pueden marcar la diferencia
 </h2>
-
-<div class="text-stone-700 leading-relaxed mb-5 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
 
 <p>
 El empresario, nacido el 28 de enero de 1940 en la <strong>Ciudad de México,</strong> Carlos Slim Helú creció en el seno de una familia libanesa emprendedora. 
@@ -498,19 +213,9 @@ Invertir en empresas con valor real, diversificar inteligentemente y esperar el 
 Cada paso estaba calculado, cada movimiento tenía un propósito, y así fue construyendo lentamente uno de los imperios más sólidos del mundo, alejado del ruido, las tendencias y sin ser detectado. 
 </p>
 
-</div>
-
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo2" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-20 leading-tight tracking-tight">
+<h2 id="titulo2">
 Por qué las personas millonarias piensan a largo plazo
 </h2>
-
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
 
 <p>
 Para comprender un poco más el trasfondo de cómo Carlos Slim llegó tan lejos, debemos iniciar por comprender la estrategia silenciosa, ya que no inició con grandes titulares ni movimientos espectaculares, sino con movimientos lentos, pequeños y consistentes que acumulaban valor a lo largo del tiempo. 
@@ -528,7 +233,7 @@ Cada decisión que tomaba estaba pensada para multiplicar resultados futuros, no
 Invertir en acciones subvaluadas, diversificar inteligentemente y aprender de cada error fueron los cimientos de un enfoque que, aunque invisible para la mayoría, generaba ventajas estratégicas enormes en su posición y para lo que quería lograr.
 </p>
 
-<h3 class="text-2xl md:text-3xl font-normal text-stone-700 mb-10 mt-20 leading-tight tracking-tight">
+<h3>
 El método que definió su fortuna</h3>
 
 <p>
@@ -543,21 +248,11 @@ El veía las oportunidades como si pudieran hacerse grandes con el paso del tiem
 En pocas palabras, su estrategia silenciosa se basó en crear ventajas donde otros veían riesgos, tomar decisiones con información y paciencia, y dejar que el tiempo amplificara los resultados. Lo que comenzó como hábitos discretos y prácticas cotidianas se convirtió en el fundamento de un imperio que hoy sigue siendo admirado y estudiado por muchos.
 </p>
 
-</div>
-
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo3" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-40 leading-tight tracking-tight">
+<h2 id="titulo3">
 La mentalidad de inversión que ayuda a crear grandes fortunas
 </h2>
 
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
-
-<h3 class="text-2xl md:text-3xl font-normal text-stone-700 mb-10 leading-tight tracking-tight">
+<h3>
 La estrategia de comprar cuando otros venden
 </h3>
 
@@ -582,18 +277,9 @@ Esta mentalidad le permitió adquirir participaciones estratégicas que, con el 
 Como era de esperar, el valor que Slim extraía en estos momentos no era inmediato: requería paciencia, investigación y extrema disciplina. Su lección para nosotros en este párrafo es clara: no se trata de aprovechar las crisis para ganancias rápidas, sino de identificar activos subvalorados, mantener la calma y esperar a que el tiempo multiplique el valor de manera exponencial.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo4" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-40 leading-tight tracking-tight">
+<h2 id="titulo4">
 Cómo invertir en negocios que generan ingresos constantes
 </h2>
-
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
 
 <p>
 Más adelante, cuando Slim ya contaba con capital y experiencia, su visión estratégica lo llevó a invertir en negocios mucho más grandes que tienen demanda constante y sostenida los 365 días del año sin falla. 
@@ -615,21 +301,11 @@ Slim no apostó su dinero al humo, no lo guardó bajo su colchón; su visión fu
 Él entendió que millones de personas pagando poco, todos los meses, durante muchos años, crean fortunas estables. Esa fue la base de sus inversiones: productos y servicios cotidianos que generan flujo constante de dinero, predecible y escalable. <strong>La riqueza real, entendió Slim, no proviene de movimientos explosivos o de oportunidades pasajeras, sino de consistencia y demanda casi obligatoria sostenida</strong>.
 </p>
 
-</div>
-
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo5" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-40 leading-tight tracking-tight">
+<h2 id="titulo5">
 Por qué las grandes fortunas se construyen durante años
 </h2>
 
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
-
-<h3 class="text-2xl md:text-3xl font-normal text-stone-700 mb-10 leading-tight tracking-tight">
+<h3>
 La mentalidad de largo plazo que tienen muchas personas millonarias
 </h3>
 
@@ -665,18 +341,9 @@ Analizar la historia de Slim a través de esta lente permite ver un patrón: la 
 Todo lo demás, por brillante que parezca, queda expuesto por la prueba inexorable del tiempo. El fracaso a veces no sucede por un mal negocio, sino porque es sostenible a largo plazo, mentalmente o económicamente, y es el tiempo, en medidas largas, quien da el privilegio del éxito en lo propuesto.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo6" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-40 leading-tight tracking-tight">
+<h2 id="titulo6">
 Patrimonio de Carlos Slim: cómo construyó una fortuna multimillonaria
 </h2>
-
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
 
 <p>
     Carlos Slim Helú es uno de los empresarios más ricos del mundo y el más adinerado de América Latina. Según la lista de multimillonarios de Forbes, su patrimonio neto ronda más de <strong>100 mil millones de dólares</strong> en 2026, colocándolo dentro del 
@@ -718,22 +385,11 @@ Patrimonio de Carlos Slim: cómo construyó una fortuna multimillonaria
     </a>.
 </p>
 
-</div>
-
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo7" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-40 leading-tight tracking-tight">
+<h2 id="titulo7">
 Los errores que impiden a muchas personas construir riqueza
 </h2>
 
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
-
-
-<h3 class="text-2xl md:text-3xl font-normal text-stone-700 mb-10 mt-20 leading-tight tracking-tight">
+<h3>
 Los hábitos que frenan la creación de riqueza a largo plazo
 </h3>
 
@@ -745,7 +401,7 @@ Slim hizo lo contrario:
 pocas decisiones grandes, ejecutadas con paciencia.
 </p>
 
-<h3 class="text-2xl md:text-3xl font-normal text-stone-700 mb-10 mt-20 leading-tight tracking-tight">
+<h3>
 Buscar reconocimiento antes de resultados</h3>
 
 <p>
@@ -755,22 +411,12 @@ Su enfoque estaba en construir, no en ser visto.
 La riqueza llegó como consecuencia, no como objetivo inmediato.
 </p>
 
-    </div>
-
-
-
-
 <div data-cm-biblioteca-slot></div>
 <script src="../../assets/biblioteca.js"></script>
 
-
-
-<!-- PARRAFO -->
-<h2 id="titulo8" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-40 leading-tight tracking-tight">
+<h2 id="titulo8">
 Lecciones de riqueza que pueden aplicarse en la vida real
 </h2>
-
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
 
 <p>
 Lo que la historia de Carlos Slim demuestra es que no todo se puede copiar: nadie puede replicar exactamente su capital inicial, sus contactos o los momentos específicos de crisis que aprovechó. Sin embargo, sí hay elementos claros y replicables que cualquier lector puede estudiar e implementar en su propia estrategia financiera y profesional.  
@@ -792,18 +438,9 @@ Tercero, <strong>la reinversión constante:</strong> Slim nunca buscó ganancias
 En resumen, no se trata de copiar cifras ni empresas, sino de entender los principios que hicieron que su riqueza y sus negocios resistieran décadas de cambios y crisis: disciplina, análisis, paciencia, reinversión y enfoque en valor real.
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h2 id="titulo9" class="text-4xl md:text-5xl font-normal text-stone-700 mb-10 mt-40 leading-tight tracking-tight">
+<h2 id="titulo9">
 Las diferencias entre crear riqueza antes y ahora
 </h2>
-
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
 
 <p>
 No todo en la historia de Carlos Slim puede ser replicado hoy. Su capital inicial, aunque modesto, era suficiente para aprovechar oportunidades que hoy no existen en la misma forma. Además, el contexto económico y regulatorio de México en las décadas de 1980 y 1990, con empresas en crisis y mercados poco competitivos, ofrecía situaciones únicas que permitieron adquirir activos a precios imposibles de encontrar ahora.  
@@ -817,29 +454,15 @@ Tampoco es replicable su acceso temprano a redes familiares y contactos estraté
 Por último, la paciencia de décadas que caracteriza a su estrategia, aunque admirable, se benefició de un contexto específico: pocas alternativas de inversión global comparables, menor velocidad de información y cambios de mercado menos inmediatos que los que existen hoy. En resumen, las condiciones únicas que permitieron a Slim construir su imperio son difíciles, si no imposibles, de reproducir tal cual en la actualidad.  
 </p>
 
-</div>
-
-
-
-
-
-<!-- PARRAFO -->
-<h3 class="text-2xl md:text-3xl font-normal text-stone-700 mb-10 mt-40 leading-tight tracking-tight">
+<h3>
 Por qué la paciencia sigue siendo una ventaja financiera
 </h3>
-
-<div class="text-stone-700 leading-relaxed mb-4 space-y-5 text-lg md:text-xl" style="font-family: 'Open Sans', sans-serif;">
 
 <p>
 Carlos Slim demuestra que el camino hacia la riqueza no siempre es emocionante, pero sí efectivo. Mientras muchos buscan atajos, él construyó una ruta sólida basada en tiempo, disciplina y decisiones frías.
 
 En un mundo obsesionado con la rapidez, su mayor ventaja fue la paciencia. “Slim no fue el más rápido, fue el que aguantó más tiempo pensando cuando otros corrían.”
 </p>
-
-</div>
-
-
-
 
 <div class="mt-12 p-6 bg-stone-50 border border-stone-200 rounded-xl">
 
@@ -854,15 +477,6 @@ En un mundo obsesionado con la rapidez, su mayor ventaja fue la paciencia. “Sl
   </blockquote>
 
 </div>
-
-
-
-
-
-
-
-  
-<!-- FIRMA EDITORIAL -->
 
 <div style="margin:90px 0 40px;">
 
@@ -907,15 +521,8 @@ En un mundo obsesionado con la rapidez, su mayor ventaja fue la paciencia. “Sl
 
 </div>
 
-  
-
-
-
-
-  <!-- ESPACIO PEQUEÑO FINAL -->
 <section class="py-12"></section>
 
-  <!-- Logos compartir -->
 <div class="share-here"></div>
 
 <script src="https://codigomillonario.blog/assets/share.js"></script>
@@ -923,10 +530,6 @@ En un mundo obsesionado con la rapidez, su mayor ventaja fue la paciencia. “Sl
 </article>
 </main>
 
-
-
-
-<!-- ================= INTERLINK ================= -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 
 <div class="interlink-container mx-auto my-16 max-w-3xl">
@@ -1103,19 +706,11 @@ const interlinkGrid=document.getElementById("interlinkGrid");
 const perPage=6;
 let allArticles=[];
 
-/* =========================================================
-   ACORTAR TÍTULOS
-========================================================= */
-
 function truncate(text,maxLength=65){
   return text.length>maxLength
     ?text.slice(0,maxLength)+"..."
     :text;
 }
-
-/* =========================================================
-   MEZCLAR ARTÍCULOS
-========================================================= */
 
 function shuffle(array){
   return array
@@ -1123,10 +718,6 @@ function shuffle(array){
     .sort((a,b)=>a.s-b.s)
     .map(o=>o.v);
 }
-
-/* =========================================================
-   MOSTRAR SELECTOR
-========================================================= */
 
 function renderSelect(list){
   select.innerHTML="";
@@ -1147,10 +738,6 @@ function renderSelect(list){
   });
 }
 
-/* =========================================================
-   MOSTRAR TARJETAS
-========================================================= */
-
 function renderCards(list){
   interlinkGrid.innerHTML="";
 
@@ -1169,29 +756,17 @@ function renderCards(list){
   });
 }
 
-/* =========================================================
-   MOSTRAR TODO
-========================================================= */
-
 function renderAll(list){
   totalArticles.textContent=list.length;
   renderSelect(list);
   renderCards(list);
 }
 
-/* =========================================================
-   BOTÓN IR
-========================================================= */
-
 goBtn.addEventListener("click",()=>{
   if(select.value){
     window.location.href=select.value;
   }
 });
-
-/* =========================================================
-   BUSCADOR
-========================================================= */
 
 searchInput.addEventListener("input",()=>{
   const q=searchInput.value.toLowerCase();
@@ -1203,10 +778,6 @@ searchInput.addEventListener("input",()=>{
   );
 });
 
-/* =========================================================
-   RASTREAR PÁGINA PRINCIPAL
-========================================================= */
-
 const sourceUrl=new URL(
   "../biografia-de-millonarios/index.html",
   window.location.href
@@ -1216,10 +787,6 @@ fetch(sourceUrl)
 .then(r=>r.text())
 .then(html=>{
 
-  /* =======================================================
-     LEER HTML DE LA PÁGINA
-  ======================================================= */
-
   const parser=new DOMParser();
 
   const doc=parser.parseFromString(
@@ -1227,17 +794,9 @@ fetch(sourceUrl)
     "text/html"
   );
 
-  /* =======================================================
-     BUSCAR NUEVO COMPAGINADO
-  ======================================================= */
-
   const articles=doc.querySelectorAll(
     ".cm-analysis-item"
   );
-
-  /* =======================================================
-     EXTRAER INFORMACIÓN
-  ======================================================= */
 
   allArticles=shuffle(
     Array.from(articles)
@@ -1283,10 +842,6 @@ fetch(sourceUrl)
     .filter(a=>a.title.length>5)
   );
 
-  /* =======================================================
-     MOSTRAR ARTÍCULOS
-  ======================================================= */
-
   renderAll(allArticles);
 
 })
@@ -1299,27 +854,13 @@ fetch(sourceUrl)
 
 </script>
 
-
-
-
-
-   
-  <!-- ESPACIO PEQUEÑO FINAL -->
 <section class="py-28"></section>
 
-
-
-
-
-  <!--  Footer  -->
 <div class="footer-here"></div>
 
 <script src="https://codigomillonario.blog/assets/footer.js"></script>
 
-<!-- MENU COMPLETO -->
 <script src="../../assets/menu.js"></script>
-
-
 
     <script>
         lucide.createIcons();
