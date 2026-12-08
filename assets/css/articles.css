@@ -170,11 +170,26 @@
 
 
 /* =========================================================
-   H3
+   H3 · MANROPE
 ========================================================= */
 
 .forbes-article-body h3 {
-  margin: 20px 0 8px;
+  margin: 80px 0 16px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #1c1917;
+}
+
+
+/* =========================================================
+   H4 · ESTILO ANTERIOR DEL H3
+========================================================= */
+
+.forbes-article-body h4 {
+  margin: 38px 0 8px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 20px;
   line-height: 1.25;
@@ -328,7 +343,16 @@
   /* H3 */
 
   .forbes-article-body h3 {
-    margin-top: 20px;
+    margin-top: 64px;
+    margin-bottom: 14px;
+    font-size: 22px;
+  }
+
+
+  /* H4 */
+
+  .forbes-article-body h4 {
+    margin-top: 32px;
     font-size: 18px;
   }
 
