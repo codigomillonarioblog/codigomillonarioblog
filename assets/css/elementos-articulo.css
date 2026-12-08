@@ -1,0 +1,68 @@
+
+/* =========================================================
+  TABLA DE CONTENIDOS
+========================================================= */
+
+html{scroll-behavior:smooth;scroll-padding-top:140px}
+[id]{scroll-margin-top:140px}
+
+.cm-toc{
+  width:100%;max-width:100%;margin:50px 0 60px;
+  font-family:'Inter',sans-serif;box-sizing:border-box;overflow:hidden;
+}
+
+.cm-toc-title{
+  font-size:18px;font-weight:700;color:#111827;margin:0 0 18px;
+}
+
+.cm-toc-list{
+  list-style:none;width:100%;max-width:100%;
+  margin:0;padding:0;box-sizing:border-box;
+}
+
+.cm-toc-list li{
+  width:100%;max-width:100%;margin:0 0 12px;
+  padding:0;box-sizing:border-box;
+}
+
+.cm-toc-list a{
+  width:100%;max-width:100%;min-width:0;
+  color:#000;font-size:16px;line-height:1.5;font-weight:700;
+  text-decoration:none;display:flex;align-items:flex-start;
+  box-sizing:border-box;transition:text-decoration .2s ease;
+}
+
+.cm-toc-number{
+  flex:0 0 auto;color:#000;font-size:16px;
+  line-height:1.5;font-weight:700;margin-right:6px;
+}
+
+.cm-toc-text{
+  flex:1;min-width:0;color:#000;
+  overflow-wrap:anywhere;word-break:normal;
+  text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:2px;
+}
+
+.cm-toc-list a:hover{color:#000}
+.cm-toc-list a:hover .cm-toc-text{text-decoration:none}
+
+@media(max-width:480px){
+
+  .cm-toc{width:100%;max-width:100%;margin:40px 0 50px;overflow:hidden}
+
+  .cm-toc-title{font-size:17px;margin-bottom:12px}
+
+  .cm-toc-list li{margin-bottom:10px}
+
+  .cm-toc-list a{
+    width:100%;max-width:100%;min-width:0;
+    font-size:15px;line-height:1.45;
+  }
+
+  .cm-toc-number{
+    font-size:15px;line-height:1.45;margin-right:5px;
+  }
+
+  .cm-toc-text{min-width:0;overflow-wrap:anywhere}
+}
