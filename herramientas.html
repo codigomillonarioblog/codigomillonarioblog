@@ -18,7 +18,7 @@
     <meta property="og:site_name" content="Código Millonario">
     <meta property="og:locale" content="es_CO">
     <meta property="og:title" content="Calculadoras Financieras y Herramientas Online | Código Millonario">
-    <meta property="og:description" content="Usa calculadoras financieras para interés compuesto, presupuesto personal, libertad financiera y 4x1000 en Colombia. También convierte imágenes PNG, JPG y WebP gratis.">
+    <meta property="og:description" content="Accede a calculadoras financieras de Código Millonario, interés compuesto, presupuestos, tarifas freelance y 4x1000. Utilidades digitales y editores de imagen 100% gratis en Código Millonario.">
     <meta property="og:url" content="https://codigomillonario.blog/herramientas.html">
     <meta property="og:image" content="https://codigomillonario.blog/assets/png/dinero-negocios-y-patrimonio.webp">
     <meta property="og:image:alt" content="Dinero, negocios y patrimonio | Código Millonario">
@@ -27,7 +27,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@codigomillonarioblog">
     <meta name="twitter:title" content="Calculadoras Financieras y Herramientas Online | Código Millonario">
-    <meta name="twitter:description" content="Calculadoras financieras, herramientas online y recursos gratuitos para administrar mejor el dinero.">
+    <meta name="twitter:description" content="Accede a calculadoras financieras de Código Millonario, interés compuesto, presupuestos, tarifas freelance y 4x1000. Utilidades digitales y editores de imagen 100% gratis en Código Millonario.">
     <meta name="twitter:image" content="https://codigomillonario.blog/assets/png/dinero-negocios-y-patrimonio.webp">
     <meta name="twitter:image:alt" content="Dinero, negocios y patrimonio | Código Millonario">
 
@@ -40,9 +40,6 @@
       gtag('config', 'G-0826LEMPPY');
     </script>
 
-    <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
@@ -51,6 +48,934 @@
     <!-- Datos estructurados -->
     <script src="/assets/schema-articulos.js" defer></script>
 
+    <style>
+      :root {
+        --ink: #25251f;
+        --muted: #77776e;
+        --paper: #fffefa;
+        --cream: #f7f3e9;
+        --green: #dce7cb;
+        --green-dark: #334d38;
+        --orange: #e58c5a;
+        --line: #e8e4da;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: Arial, Helvetica, sans-serif;
+        --container: 1240px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 14px/1.6 var(--sans);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        font-weight: 600;
+        letter-spacing: -1px;
+      }
+
+      h2 {
+        margin-bottom: 12px;
+        font-size: clamp(29px, 3vw, 40px);
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 64px));
+        margin-inline: auto;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 13px;
+        color: var(--green-dark);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        line-height: 1.7;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 13px 19px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .button-dark {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .button-light {
+        background: #fff;
+        color: var(--ink);
+      }
+
+      .button-outline {
+        padding: 9px 15px;
+        border: 1px solid #d7d4ca;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .main-nav {
+        border-top: 1px solid #f0ede5;
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 36px;
+        min-height: 52px;
+      }
+
+      .nav-item {
+        display: inline-flex;
+        align-items: center;
+        min-height: 52px;
+        color: #44443d;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .nav-highlight {
+        border-bottom: 2px solid var(--green-dark);
+        color: var(--green-dark);
+      }
+
+      .hero-section {
+        padding: 30px 0 20px;
+      }
+
+      .hero-banner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 440px;
+        overflow: hidden;
+        background: #e8ebd9;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 58px 30px 58px 65px;
+      }
+
+      .hero-copy h1 {
+        margin-bottom: 20px;
+        font-size: clamp(37px, 4.3vw, 57px);
+        line-height: 1.08;
+      }
+
+      .hero-copy h1 em {
+        color: var(--green-dark);
+        font-weight: 500;
+      }
+
+      .hero-copy p {
+        max-width: 390px;
+        margin-bottom: 25px;
+        color: #65685a;
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .hero-art {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #d6dfc4;
+      }
+
+      .hero-decoration {
+        position: absolute;
+        border: 1px solid rgba(51, 77, 56, 0.18);
+        border-radius: 50%;
+      }
+
+      .decoration-one {
+        width: 320px;
+        height: 320px;
+      }
+
+      .decoration-two {
+        width: 420px;
+        height: 420px;
+      }
+
+      .hero-books {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 10px;
+        width: min(90%, 470px);
+        padding: 24px 0;
+      }
+
+      .book-cover {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+        min-height: 170px;
+        padding: 16px 12px;
+        border: 1px solid rgba(51, 77, 56, 0.16);
+        box-shadow: none;
+        font-family: var(--sans);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.25;
+        transform: none;
+      }
+
+      .book-cover span {
+        overflow-wrap: anywhere;
+      }
+
+      .book-cover small {
+        font-family: var(--sans);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        line-height: 1.5;
+      }
+
+      .book-cover-one {
+        background: #f4e8d9;
+        color: #452e24;
+      }
+
+      .book-cover-two {
+        background: #f7eddb;
+        color: var(--green-dark);
+      }
+
+      .book-cover-three {
+        background: #64795c;
+        color: #fff;
+      }
+
+      .benefits-section {
+        padding: 27px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .benefit {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .benefit-icon {
+        display: flex;
+        flex: 0 0 43px;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: var(--cream);
+        color: var(--green-dark);
+        font-size: 21px;
+      }
+
+      .benefit h3 {
+        margin-bottom: 4px;
+        font-size: 12px;
+      }
+
+      .benefit p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        margin-bottom: 32px;
+        max-width: 800px;
+        margin-inline: auto;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 9px;
+      }
+
+      .section-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .section-heading > .text-link {
+        margin-bottom: 7px;
+      }
+
+      .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .featured-card {
+        min-width: 0;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .featured-image {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 260px;
+        overflow: hidden;
+      }
+
+      .featured-bg-one {
+        background: #eee4d7;
+      }
+
+      .featured-bg-two {
+        background: #e5e8d8;
+      }
+
+      .featured-bg-three {
+        background: #e6dedb;
+      }
+
+      .featured-label {
+        position: absolute;
+        z-index: 1;
+        top: 15px;
+        left: 15px;
+        padding: 6px 9px;
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--green-dark);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      @media (min-width: 1024px) {
+        .featured-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          max-width: 1000px;
+          margin-left: auto;
+          margin-right: auto;
+          gap: 20px;
+        }
+
+        .featured-image {
+          height: 200px;
+        }
+      }
+
+      .mock-cover {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: min(72%, 280px);
+        min-height: 150px;
+        padding: 20px 22px;
+        border: 1px solid rgba(51, 77, 56, 0.13);
+        box-shadow: none;
+        font-family: var(--sans);
+        transform: none;
+      }
+
+      .mock-cover small,
+      .mock-cover > span {
+        font-family: var(--sans);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        line-height: 1.5;
+      }
+
+      .mock-cover strong {
+        margin: 15px 0;
+        font-family: var(--serif);
+        font-size: clamp(20px, 2vw, 27px);
+        line-height: 1.15;
+      }
+
+      .cover-a {
+        background: #f8f0e5;
+        color: #68432f;
+      }
+
+      .cover-b {
+        background: #f5f4e9;
+        color: #394b35;
+      }
+
+      .cover-c {
+        background: #e3e9df;
+        color: #3c5445;
+      }
+
+      .featured-content {
+        padding: 22px;
+      }
+
+      .book-category {
+        color: #74776a;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .featured-content h3 {
+        margin: 10px 0 5px;
+        font-family: var(--serif);
+        font-size: 21px;
+      }
+
+      .book-author {
+        margin-bottom: 12px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .book-description {
+        min-height: 57px;
+        margin-bottom: 18px;
+        color: #68685f;
+        font-size: 11px;
+        line-height: 1.8;
+      }
+
+      .featured-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+
+      .promo-section {
+        padding: 10px 0 30px;
+      }
+
+      .promo-banner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 330px;
+        overflow: hidden;
+        background: #354d3a;
+        color: #fff;
+      }
+
+      .promo-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 45px 30px 45px 55px;
+      }
+
+      .promo-copy .eyebrow {
+        color: #d4dfc7;
+      }
+
+      .promo-copy h2 {
+        margin-bottom: 16px;
+        font-size: clamp(32px, 3.5vw, 44px);
+      }
+
+      .promo-copy p {
+        max-width: 390px;
+        margin-bottom: 24px;
+        color: #e0e6d9;
+        font-size: 12px;
+        line-height: 1.9;
+      }
+
+      .promo-art {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        overflow: hidden;
+        background: #465d48;
+      }
+
+      .promo-circle {
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border: 1px solid #ffffff3b;
+        border-radius: 50%;
+        box-shadow: 0 0 0 35px #ffffff09;
+      }
+
+      .promo-book {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 155px;
+        min-height: 115px;
+        padding: 18px;
+        border: 1px solid #ffffff30;
+        box-shadow: none;
+        font-family: var(--sans);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: center;
+        transform: none;
+      }
+
+      .promo-book-one {
+        background: #d8a17b;
+        color: #3f2f27;
+      }
+
+      .promo-book-two {
+        background: #f4e8ce;
+        color: #354d3a;
+      }
+
+      .promo-sparkle {
+        position: absolute;
+        top: 35px;
+        right: 45px;
+        color: #f1d5a6;
+        font-size: 38px;
+      }
+
+      .cm-faq-details {
+        border-bottom: 1px solid #e8e4da;
+        background-color: transparent;
+      }
+
+      .cm-faq-details:last-child {
+        border-bottom: none;
+      }
+
+      .cm-faq-summary {
+        width: 100%;
+        background: transparent;
+        padding: 18px 20px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #25251f;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        list-style: none;
+        user-select: none;
+      }
+
+      .cm-faq-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .cm-faq-icon::after {
+        content: "+";
+        font-size: 18px;
+        font-weight: 400;
+        color: #77776e;
+      }
+
+      .cm-faq-details[open] .cm-faq-icon::after {
+        content: "−";
+      }
+
+      .cm-faq-content {
+        background-color: transparent;
+        padding: 0 20px 18px 20px;
+        font-size: 13px;
+        color: #55554e;
+        line-height: 1.7;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      @media (max-width: 1050px) {
+        .container {
+          width: calc(100% - 40px);
+        }
+
+        .nav-inner {
+          gap: 23px;
+        }
+
+        .hero-copy {
+          padding-left: 35px;
+        }
+
+        .hero-books {
+          gap: 7px;
+          width: 92%;
+        }
+
+        .book-cover {
+          min-height: 155px;
+          padding: 13px 9px;
+          font-size: 13px;
+        }
+
+        .featured-grid {
+          gap: 16px;
+        }
+
+        .featured-content {
+          padding: 17px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .container {
+          width: calc(100% - 32px);
+        }
+
+        .main-nav {
+          overflow: hidden;
+        }
+
+        .nav-inner {
+          justify-content: flex-start;
+          gap: 24px;
+          min-height: 45px;
+          overflow-x: auto;
+          overflow-y: hidden;
+          scrollbar-width: none;
+        }
+
+        .nav-inner::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav-item {
+          flex: 0 0 auto;
+          min-height: 45px;
+          font-size: 10px;
+        }
+
+        .hero-section {
+          padding-top: 18px;
+        }
+
+        .hero-banner {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy {
+          padding: 35px 25px 28px;
+        }
+
+        .hero-copy h1 {
+          font-size: clamp(37px, 9vw, 49px);
+        }
+
+        .hero-copy p {
+          font-size: 12px;
+        }
+
+        .hero-art {
+          min-height: 245px;
+        }
+
+        .hero-books {
+          width: calc(100% - 32px);
+          max-width: 440px;
+          gap: 8px;
+          padding: 24px 0;
+        }
+
+        .book-cover {
+          min-height: 135px;
+          padding: 12px 9px;
+          font-size: 12px;
+        }
+
+        .book-cover small {
+          font-size: 7px;
+          letter-spacing: 0.4px;
+        }
+
+        .benefits-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 23px 15px;
+        }
+
+        .benefit {
+          gap: 9px;
+        }
+
+        .benefit-icon {
+          flex-basis: 37px;
+          width: 37px;
+          height: 37px;
+          font-size: 18px;
+        }
+
+        .benefit h3 {
+          font-size: 11px;
+        }
+
+        .benefit p {
+          font-size: 9px;
+        }
+
+        .section {
+          padding: 50px 0;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 12px;
+          margin-bottom: 24px;
+        }
+
+        .section-heading h2 {
+          font-size: 31px;
+        }
+
+        .section-heading p {
+          line-height: 1.8;
+        }
+
+        .featured-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .featured-card {
+          display: grid;
+          grid-template-columns: minmax(110px, 0.8fr) 1.2fr;
+        }
+
+        .featured-image {
+          height: 100%;
+          min-height: 245px;
+        }
+
+        .mock-cover {
+          width: calc(100% - 20px);
+          min-height: 145px;
+          padding: 13px 10px;
+        }
+
+        .mock-cover strong {
+          font-size: 18px;
+        }
+
+        .mock-cover small,
+        .mock-cover > span {
+          font-size: 7px;
+          letter-spacing: 0.4px;
+        }
+
+        .featured-content {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 17px 13px;
+        }
+
+        .featured-content h3 {
+          font-size: 19px;
+        }
+
+        .book-description {
+          min-height: 0;
+          font-size: 10px;
+        }
+
+        .featured-bottom {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .featured-bottom .button {
+          padding: 8px 12px;
+        }
+
+        .promo-section {
+          padding: 0 0 15px;
+        }
+
+        .promo-banner {
+          grid-template-columns: 1fr;
+        }
+
+        .promo-copy {
+          padding: 35px 25px;
+        }
+
+        .promo-copy h2 {
+          font-size: 34px;
+        }
+
+        .promo-art {
+          min-height: 220px;
+          gap: 10px;
+        }
+
+        .promo-book {
+          width: min(40%, 155px);
+          min-height: 95px;
+          padding: 12px 8px;
+          font-size: 12px;
+        }
+
+        .promo-sparkle {
+          top: 16px;
+          right: 20px;
+          font-size: 30px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .container {
+          width: calc(100% - 24px);
+        }
+
+        .hero-copy {
+          padding-inline: 20px;
+        }
+
+        .hero-copy h1 {
+          font-size: 35px;
+        }
+
+        .hero-books {
+          width: calc(100% - 20px);
+          gap: 5px;
+        }
+
+        .book-cover {
+          min-height: 125px;
+          padding: 10px 7px;
+          font-size: 10px;
+        }
+
+        .book-cover small {
+          font-size: 6px;
+        }
+
+        .featured-card {
+          grid-template-columns: 0.85fr 1.15fr;
+        }
+
+        .featured-image {
+          min-height: 220px;
+        }
+
+        .featured-label {
+          top: 8px;
+          left: 7px;
+          padding: 5px 6px;
+          font-size: 7px;
+        }
+
+        .featured-content {
+          padding: 12px 9px;
+        }
+
+        .featured-content h3 {
+          font-size: 17px;
+        }
+
+        .book-description {
+          font-size: 9px;
+        }
+
+        .button-outline {
+          font-size: 10px;
+        }
+
+        .promo-copy {
+          padding: 30px 20px;
+        }
+
+        .promo-copy h2 {
+          font-size: 30px;
+        }
+
+        .promo-art {
+          min-height: 195px;
+        }
+
+        .promo-book {
+          font-size: 10px;
+        }
+      }
+    </style>
 </head>
 
 <body>
@@ -59,39 +984,13 @@
 
 <nav class="main-nav" aria-label="Navegación de herramientas">
   <div class="container nav-inner">
-
-    <span class="nav-item nav-highlight">
-      Explorar herramientas
-    </span>
-
-    <span class="nav-item">
-      Calculadoras financieras
-    </span>
-
-    <span class="nav-item">
-      Planificación financiera
-    </span>
-
-    <span class="nav-item">
-      Simuladores
-    </span>
-
-    <span class="nav-item">
-      Tests financieros
-    </span>
-
-    <span class="nav-item">
-      Juegos financieros
-    </span>
-
-    <span class="nav-item">
-      Recursos gratuitos
-    </span>
-
+    <a href="#emprendedores" class="nav-item nav-highlight">Emprendedores</a>
+    <a href="#herramientas-imagen" class="nav-item">Imágenes</a>
+    <a href="#finanzas" class="nav-item">Finanzas</a>
+    <a href="#juegos" class="nav-item">Juegos y tests</a>
+    <a href="#faq" class="nav-item">Preguntas frecuentes</a>
   </div>
 </nav>
-
-</header>
 
 <main>
 
@@ -100,40 +999,30 @@
     <div class="hero-banner">
 
       <div class="hero-copy">
-
-        <span class="eyebrow">
-          HERRAMIENTAS FINANCIERAS
-        </span>
-
+        <span class="eyebrow">HERRAMIENTAS FINANCIERAS</span>
         <h1>
-        Herramientas Código Millonario:<br>
-        mejores decisiones<br>
-       <em>buenos cálculos.</em>
+          Herramientas Código Millonario:<br>
+          mejores decisiones<br>
+          <em>buenos cálculos.</em>
         </h1>
-
         <p>
           Calculadoras, simuladores y recursos interactivos
           para analizar tus finanzas, organizar tu dinero
           y evaluar distintos escenarios antes de decidir.
         </p>
-
       </div>
 
       <div class="hero-art">
-
         <div class="hero-decoration decoration-one"></div>
         <div class="hero-decoration decoration-two"></div>
 
         <div class="hero-books">
-
           <div class="book-cover book-cover-one">
             <span>
               INTERÉS<br>
               COMPUESTO
             </span>
-            <small>
-              CALCULA EL CRECIMIENTO
-            </small>
+            <small>CALCULA EL CRECIMIENTO</small>
           </div>
 
           <div class="book-cover book-cover-two">
@@ -141,9 +1030,7 @@
               TU<br>
               PRESUPUESTO
             </span>
-            <small>
-              ORGANIZA TU DINERO
-            </small>
+            <small>ORGANIZA TU DINERO</small>
           </div>
 
           <div class="book-cover book-cover-three">
@@ -151,25 +1038,19 @@
               LIBERTAD<br>
               FINANCIERA
             </span>
-            <small>
-              PROYECTA TUS OBJETIVOS
-            </small>
+            <small>PROYECTA TUS OBJETIVOS</small>
           </div>
-
         </div>
-
       </div>
+
     </div>
   </div>
-
 </section>
 
 <section class="benefits-section">
   <div class="container benefits-grid">
-
     <div class="benefit">
       <span class="benefit-icon">↗</span>
-
       <div>
         <h3>Calcula escenarios</h3>
         <p>Compara cifras y proyecciones financieras.</p>
@@ -178,7 +1059,6 @@
 
     <div class="benefit">
       <span class="benefit-icon">◎</span>
-
       <div>
         <h3>Organiza tus finanzas</h3>
         <p>Controla ingresos, gastos y objetivos.</p>
@@ -187,7 +1067,6 @@
 
     <div class="benefit">
       <span class="benefit-icon">✳</span>
-
       <div>
         <h3>Explora posibilidades</h3>
         <p>Prueba distintos escenarios con tus datos.</p>
@@ -196,31 +1075,20 @@
 
     <div class="benefit">
       <span class="benefit-icon">✓</span>
-
       <div>
         <h3>Acceso gratuito</h3>
         <p>Utiliza los recursos disponibles en línea.</p>
       </div>
     </div>
-
   </div>
 </section>
 
-<section class="section featured-section">
-
+<section id="emprendedores" class="section featured-section">
   <div class="container">
-
     <div class="section-heading">
-
       <div>
-        <span class="eyebrow">
-          Herramientas para emprendedores y negocios
-        </span>
-
-        <h2>
-          Herramientas para emprendedores
-        </h2>
-
+        <span class="eyebrow">Herramientas para emprendedores y negocios</span>
+        <h2>Herramientas para emprendedores</h2>
         <p>
           Utiliza calculadoras y recursos gratuitos para
           gestionar tus finanzas, calcular precios de venta,
@@ -228,144 +1096,74 @@
           administrar y hacer crecer tu negocio.
         </p>
       </div>
-
     </div>
 
     <div class="featured-grid">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-one">
+          <span class="featured-label">CALCULADORA</span>
+          <div class="mock-cover cover-a">
+            <small>GESTIÓN DE NEGOCIOS</small>
+            <strong>
+              Precios<br>
+              e inflación
+            </strong>
+            <span>AJUSTA TUS PRECIOS</span>
+          </div>
+        </div>
 
-<article class="featured-card">
+        <div class="featured-content">
+          <span class="book-category">PRECIOS Y RENTABILIDAD</span>
+          <h3>Calculadora de precios por inflación para negocios</h3>
+          <p class="book-author">Actualiza tus precios de venta según la inflación</p>
+          <p class="book-description">
+            Calcula cuánto debes ajustar los precios de tus productos
+            o servicios según la inflación acumulada para mantener
+            el poder adquisitivo de tus ingresos y tomar mejores
+            decisiones en tu negocio.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/calculadora-precios-inflacion.html" class="button button-outline">
+              Calcular
+            </a>
+          </div>
+        </div>
+      </article>
 
-  <div class="featured-image featured-bg-one">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-two">
+          <span class="featured-label">HERRAMIENTA GRATUITA</span>
+          <div class="mock-cover cover-b">
+            <small>TARIFAS FREELANCE</small>
+            <strong>TU TARIFA</strong>
+            <span>CALCULA CUÁNTO COBRAR POR HORA</span>
+          </div>
+        </div>
 
-    <span class="featured-label">
-      CALCULADORA
-    </span>
-
-    <div class="mock-cover cover-a">
-
-      <small>
-        GESTIÓN DE NEGOCIOS
-      </small>
-
-      <strong>
-        Precios<br>
-        e inflación
-      </strong>
-
-      <span>
-        AJUSTA TUS PRECIOS
-      </span>
-
+        <div class="featured-content">
+          <span class="book-category">NEGOCIOS Y FINANZAS</span>
+          <h3>Calculadora de tarifa por hora para freelancers</h3>
+          <p class="book-author">Calcula cuánto cobrar por tu trabajo independiente</p>
+          <p class="book-description">
+            Calcula tu tarifa por hora como freelancer teniendo en cuenta tus ingresos deseados, gastos y tiempo de trabajo para establecer un precio acorde con tus objetivos financieros.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/calculadora-de-tarifa-freelance.html" class="button button-outline">
+              Calcular mi tarifa
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
-
   </div>
+</section>
 
-  <div class="featured-content">
-
-    <span class="book-category">
-      PRECIOS Y RENTABILIDAD
-    </span>
-
-    <h3>Calculadora de precios por inflación para negocios</h3>
-
-    <p class="book-author">
-      Actualiza tus precios de venta según la inflación
-    </p>
-
-    <p class="book-description">
-      Calcula cuánto debes ajustar los precios de tus productos
-      o servicios según la inflación acumulada para mantener
-      el poder adquisitivo de tus ingresos y tomar mejores
-      decisiones en tu negocio.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/calculadora-precios-inflacion.html"
-        class="button button-outline">
-        Calcular
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
-
-<article class="featured-card">
-
-  <div class="featured-image featured-bg-two">
-
-    <span class="featured-label">
-      HERRAMIENTA GRATUITA
-    </span>
-
-    <div class="mock-cover cover-b">
-
-      <small>
-        TARIFAS FREELANCE
-      </small>
-
-      <strong>
-        TU TARIFA
-      </strong>
-
-      <span>
-        CALCULA CUÁNTO COBRAR POR HORA
-      </span>
-
-    </div>
-
-  </div>
-
-  <div class="featured-content">
-
-    <span class="book-category">
-      NEGOCIOS Y FINANZAS
-    </span>
-
-    <h3>Calculadora de tarifa por hora para freelancers</h3>
-
-    <p class="book-author">
-      Calcula cuánto cobrar por tu trabajo independiente
-    </p>
-
-    <p class="book-description">
-      Calcula tu tarifa por hora como freelancer teniendo en cuenta tus ingresos deseados, gastos y tiempo de trabajo para establecer un precio acorde con tus objetivos financieros.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/calculadora-de-tarifa-freelance.html"
-        class="button button-outline">
-        Calcular mi tarifa
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
-
-      </section>
-
-<section class="section featured-section">
-
+<section id="herramientas-imagen" class="section featured-section">
   <div class="container">
-
     <div class="section-heading">
-
       <div>
-        <span class="eyebrow">
-          Herramientas para editar y optimizar imágenes
-        </span>
-
-        <h2>
-          Herramientas de imagen
-        </h2>
-
+        <span class="eyebrow">Herramientas para editar y optimizar imágenes</span>
+        <h2>Herramientas de imagen</h2>
         <p>
           Redimensiona, optimiza y convierte imágenes
           fácilmente con herramientas gratuitas para
@@ -373,640 +1171,328 @@
           preparar tus archivos para diferentes usos.
         </p>
       </div>
-
     </div>
 
     <div class="featured-grid">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-one">
+          <span class="featured-label">COMPRESOR</span>
+          <div class="mock-cover cover-a">
+            <small>COMPRESIÓN DE IMÁGENES</small>
+            <strong>
+              JPG · PNG<br>
+              WEBP
+            </strong>
+            <span>MENOS PESO · MÁS OPTIMIZACIÓN</span>
+          </div>
+        </div>
 
-<article class="featured-card">
+        <div class="featured-content">
+          <span class="book-category">UTILIDADES DIGITALES</span>
+          <h3>Compresor de imágenes online gratis</h3>
+          <p class="book-author">Reduce el tamaño de tus imágenes al máximo</p>
+          <p class="book-description">
+            Comprime imágenes JPG, PNG y WEBP para reducir su peso
+            en KB o MB y optimizar tus archivos para la web.
+            Una herramienta potente para disminuir el tamaño de
+            tus imágenes y facilitar su almacenamiento y publicación,
+            procurando conservar la mejor calidad visual posible.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/compresor-de-imagenes.html" class="button button-outline">
+              Comprimir imágenes
+            </a>
+          </div>
+        </div>
+      </article>
 
-  <div class="featured-image featured-bg-one">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-two">
+          <span class="featured-label">HERRAMIENTA GRATUITA</span>
+          <div class="mock-cover cover-b">
+            <small>ANIMACIÓN DE IMÁGENES</small>
+            <strong>IMÁGENES</strong>
+            <span>ANIMA ZONAS ESPECÍFICAS</span>
+          </div>
+        </div>
 
-    <span class="featured-label">
-      COMPRESOR
-    </span>
+        <div class="featured-content">
+          <span class="book-category">IMAGEN Y DISEÑO</span>
+          <h3>Animador de imágenes gratis online</h3>
+          <p class="book-author">Anima una parte de tu imagen y deja el resto inmóvil</p>
+          <p class="book-description">
+            Anima partes de tus imágenes, ajusta el movimiento y crea videos cortos fácilmente.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/studio-ai-image-video.html" class="button button-outline">
+              Animar imágenes
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="mock-cover cover-a">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-one">
+          <span class="featured-label">CONVERSOR</span>
+          <div class="mock-cover cover-a">
+            <small>FORMATOS DE IMAGEN</small>
+            <strong>
+              PNG · JPG<br>
+              WEBP
+            </strong>
+            <span>CONVIERTE TUS IMÁGENES</span>
+          </div>
+        </div>
 
-      <small>
-        COMPRESIÓN DE IMÁGENES
-      </small>
+        <div class="featured-content">
+          <span class="book-category">UTILIDADES DIGITALES</span>
+          <h3>Convertidor de imágenes online</h3>
+          <p class="book-author">Convierte imágenes entre distintos formatos</p>
+          <p class="book-description">
+            Convierte tus imágenes entre PNG, JPG y WEBP
+            para adaptar sus formatos según tus necesidades
+            y facilitar su uso en diferentes plataformas.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/convertidor-de-imagenes.html" class="button button-outline">
+              Convertir imágenes
+            </a>
+          </div>
+        </div>
+      </article>
 
-      <strong>
-        JPG · PNG<br>
-        WEBP
-      </strong>
+      <article class="featured-card">
+        <div class="featured-image featured-bg-two">
+          <span class="featured-label">HERRAMIENTA GRATUITA</span>
+          <div class="mock-cover cover-b">
+            <small>EDICIÓN DE IMÁGENES</small>
+            <strong>IMÁGENES</strong>
+            <span>REDIMENSIONA Y OPTIMIZA</span>
+          </div>
+        </div>
 
-      <span>
-        MENOS PESO · MÁS OPTIMIZACIÓN
-      </span>
-
+        <div class="featured-content">
+          <span class="book-category">IMAGEN Y DISEÑO</span>
+          <h3>Redimensionador y optimizador de imágenes</h3>
+          <p class="book-author">Ajusta dimensiones, calidad y formato de tus imágenes</p>
+          <p class="book-description">
+            Redimensiona, optimiza y convierte imágenes para
+            WhatsApp, Instagram, YouTube, TikTok y currículum.
+            Ajusta sus dimensiones y calidad gratis, directamente
+            en tu navegador y sin instalar programas.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/redimensionador-optimizador-de-imagen.html" class="button button-outline">
+              Optimizar imágenes
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
-
   </div>
+</section>
 
-  <div class="featured-content">
-
-    <span class="book-category">
-      UTILIDADES DIGITALES
-    </span>
-
-    <h3>Compresor de imágenes online gratis</h3>
-
-    <p class="book-author">
-      Reduce el tamaño de tus imágenes al máximo
-    </p>
-
-    <p class="book-description">
-      Comprime imágenes JPG, PNG y WEBP para reducir su peso
-      en KB o MB y optimizar tus archivos para la web.
-      Una herramienta potente para disminuir el tamaño de
-      tus imágenes y facilitar su almacenamiento y publicación,
-      procurando conservar la mejor calidad visual posible.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/compresor-de-imagenes.html"
-        class="button button-outline">
-        Comprimir imágenes
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
-
-<article class="featured-card">
-
-  <div class="featured-image featured-bg-two">
-
-    <span class="featured-label">
-      HERRAMIENTA GRATUITA
-    </span>
-
-    <div class="mock-cover cover-b">
-
-      <small>
-        ANIMACIÓN DE IMÁGENES
-      </small>
-
-      <strong>
-        IMÁGENES
-      </strong>
-
-      <span>
-        ANIMA ZONAS ESPECÍFICAS
-      </span>
-
-    </div>
-
-  </div>
-
-  <div class="featured-content">
-
-    <span class="book-category">
-      IMAGEN Y DISEÑO
-    </span>
-
-    <h3>Animador de imágenes gratis online</h3>
-
-    <p class="book-author">
-      Anima una parte de tu imagen y deja el resto inmóvil
-    </p>
-
-    <p class="book-description">
-   Anima partes de tus imágenes, ajusta el movimiento y crea videos cortos fácilmente.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/studio-ai-image-video.html"
-        class="button button-outline">
-        Animar imágenes
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
-
-<article class="featured-card">
-
-  <div class="featured-image featured-bg-one">
-
-    <span class="featured-label">
-      CONVERSOR
-    </span>
-
-    <div class="mock-cover cover-a">
-
-      <small>
-        FORMATOS DE IMAGEN
-      </small>
-
-      <strong>
-        PNG · JPG<br>
-        WEBP
-      </strong>
-
-      <span>
-        CONVIERTE TUS IMÁGENES
-      </span>
-
-    </div>
-
-  </div>
-
-  <div class="featured-content">
-
-    <span class="book-category">
-      UTILIDADES DIGITALES
-    </span>
-
-    <h3>Convertidor de imágenes online</h3>
-
-    <p class="book-author">
-      Convierte imágenes entre distintos formatos
-    </p>
-
-    <p class="book-description">
-      Convierte tus imágenes entre PNG, JPG y WEBP
-      para adaptar sus formatos según tus necesidades
-      y facilitar su uso en diferentes plataformas.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/convertidor-de-imagenes.html"
-        class="button button-outline">
-        Convertir imágenes
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
-
-<article class="featured-card">
-
-  <div class="featured-image featured-bg-two">
-
-    <span class="featured-label">
-      HERRAMIENTA GRATUITA
-    </span>
-
-    <div class="mock-cover cover-b">
-
-      <small>
-        EDICIÓN DE IMÁGENES
-      </small>
-
-      <strong>
-        IMÁGENES
-      </strong>
-
-      <span>
-        REDIMENSIONA Y OPTIMIZA
-      </span>
-
-    </div>
-
-  </div>
-
-  <div class="featured-content">
-
-    <span class="book-category">
-      IMAGEN Y DISEÑO
-    </span>
-
-    <h3>Redimensionador y optimizador de imágenes</h3>
-
-    <p class="book-author">
-      Ajusta dimensiones, calidad y formato de tus imágenes
-    </p>
-
-    <p class="book-description">
-      Redimensiona, optimiza y convierte imágenes para
-      WhatsApp, Instagram, YouTube, TikTok y currículum.
-      Ajusta sus dimensiones y calidad gratis, directamente
-      en tu navegador y sin instalar programas.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/redimensionador-optimizador-de-imagen.html"
-        class="button button-outline">
-        Optimizar imágenes
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
-
-    </section>
-
-<section class="section featured-section">
-
+<section id="finanzas" class="section featured-section">
   <div class="container">
-
     <div class="section-heading">
-
       <div>
-        <span class="eyebrow">
-          RECURSOS DESTACADOS
-        </span>
-
+        <span class="eyebrow">RECURSOS DESTACADOS</span>
         <h2>Herramientas para tus finanzas</h2>
-
         <p>
           Recursos prácticos para analizar tu dinero,
           organizar tus finanzas y evaluar distintos
           escenarios antes de tomar decisiones.
         </p>
       </div>
-
     </div>
 
     <div class="featured-grid">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-two">
+          <span class="featured-label">CALCULADORA</span>
+          <div class="mock-cover cover-b">
+            <small>IMPUESTOS EN COLOMBIA</small>
+            <strong>4 × 1000</strong>
+            <span>CALCULA EL GRAVAMEN</span>
+          </div>
+        </div>
 
-<article class="featured-card">
-
-  <div class="featured-image featured-bg-two">
-
-    <span class="featured-label">
-      CALCULADORA
-    </span>
-
-    <div class="mock-cover cover-b">
-
-      <small>
-        IMPUESTOS EN COLOMBIA
-      </small>
-
-      <strong>
-        4 × 1000
-      </strong>
-
-      <span>
-        CALCULA EL GRAVAMEN
-      </span>
-
-    </div>
-
-  </div>
-
-  <div class="featured-content">
-
-    <span class="book-category">
-      FINANZAS PERSONALES
-    </span>
-
-    <h3>Calculadora del 4×1000 en Colombia</h3>
-
-    <p class="book-author">
-      Calcula el gravamen sobre tus movimientos financieros
-    </p>
-
-    <p class="book-description">
-      Estima cuánto pagarías por el Gravamen a los
-      Movimientos Financieros (GMF) al aplicar la tarifa
-      general del 4×1000 sobre un valor determinado.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/calculadora-4x1000.html"
-        class="button button-outline">
-        Calcular impuesto
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
+        <div class="featured-content">
+          <span class="book-category">FINANZAS PERSONALES</span>
+          <h3>Calculadora del 4×1000 en Colombia</h3>
+          <p class="book-author">Calcula el gravamen sobre tus movimientos financieros</p>
+          <p class="book-description">
+            Estima cuánto pagarías por el Gravamen a los
+            Movimientos Financieros (GMF) al aplicar la tarifa
+            general del 4×1000 sobre un valor determinado.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/calculadora-4x1000.html" class="button button-outline">
+              Calcular impuesto
+            </a>
+          </div>
+        </div>
+      </article>
 
       <article class="featured-card">
-
         <div class="featured-image featured-bg-one">
-
-          <span class="featured-label">
-            CALCULADORA
-          </span>
-
+          <span class="featured-label">CALCULADORA</span>
           <div class="mock-cover cover-a">
-
-            <small>
-              PROYECCIÓN FINANCIERA
-            </small>
-
+            <small>PROYECCIÓN FINANCIERA</small>
             <strong>
               Interés<br>
               compuesto
             </strong>
-
-            <span>
-              CALCULA Y PROYECTA
-            </span>
-
+            <span>CALCULA Y PROYECTA</span>
           </div>
-
         </div>
 
         <div class="featured-content">
-
-          <span class="book-category">
-            CRECIMIENTO DEL DINERO
-          </span>
-
+          <span class="book-category">CRECIMIENTO DEL DINERO</span>
           <h3>Calculadora de interés compuesto</h3>
-
-          <p class="book-author">
-            Simula el crecimiento de tu capital
-          </p>
-
+          <p class="book-author">Simula el crecimiento de tu capital</p>
           <p class="book-description">
             Calcula cuánto podría crecer una inversión
             según el capital inicial, los aportes periódicos,
             la rentabilidad estimada y el tiempo.
           </p>
-
           <div class="featured-bottom">
-
-            <a
-              href="herramientas/interes-compuesto.html"
-              class="button button-outline">
+            <a href="herramientas/interes-compuesto.html" class="button button-outline">
               Calcular
             </a>
-
           </div>
-
         </div>
-
       </article>
 
       <article class="featured-card">
-
         <div class="featured-image featured-bg-two">
-
-          <span class="featured-label">
-            PLANIFICADOR
-          </span>
-
+          <span class="featured-label">PLANIFICADOR</span>
           <div class="mock-cover cover-b">
-
-            <small>
-              ORGANIZACIÓN PERSONAL
-            </small>
-
+            <small>ORGANIZACIÓN PERSONAL</small>
             <strong>
               Presupuesto<br>
               personal
             </strong>
-
-            <span>
-              INGRESOS Y GASTOS
-            </span>
-
+            <span>INGRESOS Y GASTOS</span>
           </div>
-
         </div>
 
         <div class="featured-content">
-
-          <span class="book-category">
-            ADMINISTRACIÓN DEL DINERO
-          </span>
-
+          <span class="book-category">ADMINISTRACIÓN DEL DINERO</span>
           <h3>Presupuesto personal</h3>
-
-          <p class="book-author">
-            Organiza tus ingresos y gastos
-          </p>
-
+          <p class="book-author">Organiza tus ingresos y gastos</p>
           <p class="book-description">
             Distribuye tus ingresos, identifica tus gastos
             y evalúa cómo administrar mejor el dinero
             disponible cada mes.
           </p>
-
           <div class="featured-bottom">
-
-            <a
-              href="herramientas/presupuesto-financiero.html"
-              class="button button-outline">
+            <a href="herramientas/presupuesto-financiero.html" class="button button-outline">
               Organizar
             </a>
-
           </div>
-
         </div>
-
       </article>
 
       <article class="featured-card">
-
         <div class="featured-image featured-bg-three">
-
-          <span class="featured-label">
-            PLANIFICACIÓN
-          </span>
-
+          <span class="featured-label">PLANIFICACIÓN</span>
           <div class="mock-cover cover-c">
-
-            <small>
-              OBJETIVOS FINANCIEROS
-            </small>
-
+            <small>OBJETIVOS FINANCIEROS</small>
             <strong>
               Libertad<br>
               financiera
             </strong>
-
-            <span>
-              PROYECTA TU META
-            </span>
-
+            <span>PROYECTA TU META</span>
           </div>
-
         </div>
 
         <div class="featured-content">
-
-          <span class="book-category">
-            PATRIMONIO Y OBJETIVOS
-          </span>
-
+          <span class="book-category">PATRIMONIO Y OBJETIVOS</span>
           <h3>Calculadora de libertad financiera</h3>
-
-          <p class="book-author">
-            Estima el patrimonio que necesitas
-          </p>
-
+          <p class="book-author">Estima el patrimonio que necesitas</p>
           <p class="book-description">
             Explora cuánto capital podrías necesitar
             para cubrir tus gastos y evalúa el camino
             hacia tus objetivos financieros.
           </p>
-
           <div class="featured-bottom">
-
-            <a
-              href="herramientas/libertad-financiera.html"
-              class="button button-outline">
+            <a href="herramientas/libertad-financiera.html" class="button button-outline">
               Calcular
             </a>
-
           </div>
-
         </div>
-
       </article>
 
       <article class="featured-card">
-
         <div class="featured-image featured-bg-one">
-
-          <span class="featured-label">
-            SIMULADOR
-          </span>
-
+          <span class="featured-label">SIMULADOR</span>
           <div class="mock-cover cover-a">
-
-            <small>
-              ESCENARIOS FINANCIEROS
-            </small>
-
+            <small>ESCENARIOS FINANCIEROS</small>
             <strong>
               Simulador<br>
               de inversión
             </strong>
-
-            <span>
-              COMPARA ESCENARIOS
-            </span>
-
+            <span>COMPARA ESCENARIOS</span>
           </div>
-
         </div>
 
         <div class="featured-content">
-
-          <span class="book-category">
-            INVERSIÓN Y PROYECCIONES
-          </span>
-
+          <span class="book-category">INVERSIÓN Y PROYECCIONES</span>
           <h3>Simulador de inversión</h3>
-
-          <p class="book-author">
-            Evalúa distintos escenarios
-          </p>
-
+          <p class="book-author">Evalúa distintos escenarios</p>
           <p class="book-description">
             Experimenta con diferentes escenarios de inversión
             para analizar posibles resultados antes de tomar
             decisiones con dinero real.
           </p>
-
           <div class="featured-bottom">
-
-            <a
-              href="herramientas/simulador-de-invercion.html"
-              class="button button-outline">
+            <a href="herramientas/simulador-de-invercion.html" class="button button-outline">
               Simular
             </a>
-
           </div>
-
         </div>
-
       </article>
 
-<article class="featured-card">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-two">
+          <span class="featured-label">PLANIFICADOR</span>
+          <div class="mock-cover cover-b">
+            <small>SEGURIDAD FINANCIERA</small>
+            <strong>
+              Fondo de<br>
+              emergencia
+            </strong>
+            <span>AHORRO Y PREVISIÓN</span>
+          </div>
+        </div>
 
-  <div class="featured-image featured-bg-two">
-
-    <span class="featured-label">
-      PLANIFICADOR
-    </span>
-
-    <div class="mock-cover cover-b">
-
-      <small>
-        SEGURIDAD FINANCIERA
-      </small>
-
-      <strong>
-        Fondo de<br>
-        emergencia
-      </strong>
-
-      <span>
-        AHORRO Y PREVISIÓN
-      </span>
-
+        <div class="featured-content">
+          <span class="book-category">PLANIFICACIÓN FINANCIERA</span>
+          <h3>Fondo de emergencia</h3>
+          <p class="book-author">Calcula cuánto necesitas ahorrar</p>
+          <p class="book-description">
+            Calcula cuántos meses puedes cubrir con tus ahorros,
+            establece una meta financiera y proyecta cuánto
+            tiempo duraría tu dinero ante una pérdida de ingresos.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/calculadora-fondo-de-emergencia.html" class="button button-outline">
+              Calcular
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
-
   </div>
-
-  <div class="featured-content">
-
-    <span class="book-category">
-      PLANIFICACIÓN FINANCIERA
-    </span>
-
-    <h3>Fondo de emergencia</h3>
-
-    <p class="book-author">
-      Calcula cuánto necesitas ahorrar
-    </p>
-
-    <p class="book-description">
-      Calcula cuántos meses puedes cubrir con tus ahorros,
-      establece una meta financiera y proyecta cuánto
-      tiempo duraría tu dinero ante una pérdida de ingresos.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/calculadora-fondo-de-emergencia.html"
-        class="button button-outline">
-        Calcular
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
-
 </section>
 
-  <section class="section featured-section">
-
+<section id="juegos" class="section featured-section">
   <div class="container">
-
     <div class="section-heading">
-
       <div>
-        <span class="eyebrow">
-          Aprende jugando con el dinero
-        </span>
-
+        <span class="eyebrow">Aprende jugando con el dinero</span>
         <h2>Juegos financieros</h2>
-
         <p>
           Juegos interactivos para poner a prueba tus
           decisiones financieras, explorar situaciones
@@ -1014,343 +1500,184 @@
           pueden influir en el manejo del dinero.
         </p>
       </div>
-
     </div>
 
     <div class="featured-grid">
-
       <article class="featured-card">
-
         <div class="featured-image featured-bg-one">
-
-          <span class="featured-label">
-            JUEGO FINANCIERO
-          </span>
-
+          <span class="featured-label">JUEGO FINANCIERO</span>
           <div class="mock-cover cover-a">
-
-            <small>
-              EDUCACIÓN FINANCIERA
-            </small>
-
+            <small>EDUCACIÓN FINANCIERA</small>
             <strong>
               El desafío<br>
               del dinero
             </strong>
-
-            <span>
-              DECIDE Y DESCUBRE
-            </span>
-
+            <span>DECIDE Y DESCUBRE</span>
           </div>
-
         </div>
 
         <div class="featured-content">
-
-          <span class="book-category">
-            DECISIONES FINANCIERAS
-          </span>
-
+          <span class="book-category">DECISIONES FINANCIERAS</span>
           <h3>El desafío del dinero</h3>
-
-          <p class="book-author">
-            Pon a prueba tus decisiones financieras
-          </p>
-
+          <p class="book-author">Pon a prueba tus decisiones financieras</p>
           <p class="book-description">
             Enfrenta situaciones cotidianas relacionadas
             con el dinero y descubre las consecuencias
             de tus decisiones al ahorrar, gastar,
             endeudarte o invertir.
           </p>
-
           <div class="featured-bottom">
-
-            <a
-              href="herramientas/el-desafio-del-dinero-codigo-millonario.html"
-              class="button button-outline">
+            <a href="herramientas/el-desafio-del-dinero-codigo-millonario.html" class="button button-outline">
               Jugar ahora
             </a>
-
           </div>
-
         </div>
-
       </article>
 
-<article class="featured-card">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-two">
+          <span class="featured-label">JUEGO FINANCIERO</span>
+          <div class="mock-cover cover-b">
+            <small>MITOS SOBRE EL DINERO</small>
+            <strong>
+              Mito o<br>
+              realidad
+            </strong>
+            <span>PON A PRUEBA TUS CONOCIMIENTOS</span>
+          </div>
+        </div>
 
-  <div class="featured-image featured-bg-two">
-
-    <span class="featured-label">
-      JUEGO FINANCIERO
-    </span>
-
-    <div class="mock-cover cover-b">
-
-      <small>
-        MITOS SOBRE EL DINERO
-      </small>
-
-      <strong>
-        Mito o<br>
-        realidad
-      </strong>
-
-      <span>
-        PON A PRUEBA TUS CONOCIMIENTOS
-      </span>
-
-    </div>
-
-  </div>
-
-  <div class="featured-content">
-
-    <span class="book-category">
-      EDUCACIÓN FINANCIERA
-    </span>
-
-    <h3>Mito o Realidad Financiera</h3>
-
-    <p class="book-author">
-      Descubre cuánto sabes realmente sobre el dinero
-    </p>
-
-    <p class="book-description">
-      Pon a prueba tus conocimientos sobre ahorro,
-      deudas, inversiones y finanzas personales.
-      Distingue los mitos de la realidad y descubre
-      qué hay detrás de las creencias más comunes
-      sobre el dinero.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/juego-mito-o-realidad-financiera.html"
-        class="button button-outline">
-        Jugar ahora
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
+        <div class="featured-content">
+          <span class="book-category">EDUCACIÓN FINANCIERA</span>
+          <h3>Mito o Realidad Financiera</h3>
+          <p class="book-author">Descubre cuánto sabes realmente sobre el dinero</p>
+          <p class="book-description">
+            Pon a prueba tus conocimientos sobre ahorro,
+            deudas, inversiones y finanzas personales.
+            Distingue los mitos de la realidad y descubre
+            qué hay detrás de las creencias más comunes
+            sobre el dinero.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/juego-mito-o-realidad-financiera.html" class="button button-outline">
+              Jugar ahora
+            </a>
+          </div>
+        </div>
+      </article>
 
       <article class="featured-card">
-
         <div class="featured-image featured-bg-three">
-
-          <span class="featured-label">
-            EXPLORACIÓN
-          </span>
-
+          <span class="featured-label">EXPLORACIÓN</span>
           <div class="mock-cover cover-c">
-
-            <small>
-              REFLEXIÓN FINANCIERA
-            </small>
-
+            <small>REFLEXIÓN FINANCIERA</small>
             <strong>
               Oráculo<br>
               financiero
             </strong>
-
-            <span>
-              UNA IDEA PARA REFLEXIONAR
-            </span>
-
+            <span>UNA IDEA PARA REFLEXIONAR</span>
           </div>
-
         </div>
 
         <div class="featured-content">
-
-          <span class="book-category">
-            DECISIONES Y MENTALIDAD
-          </span>
-
+          <span class="book-category">DECISIONES Y MENTALIDAD</span>
           <h3>Oráculo financiero</h3>
-
-          <p class="book-author">
-            Explora diferentes reflexiones sobre el dinero
-          </p>
-
+          <p class="book-author">Explora diferentes reflexiones sobre el dinero</p>
           <p class="book-description">
             Obtén reflexiones financieras aleatorias
             para examinar tus hábitos, cuestionar decisiones
             y pensar de otra manera sobre la administración
             de tu dinero.
           </p>
-
           <div class="featured-bottom">
-
-            <a
-              href="herramientas/oraculo-financiero.html"
-              class="button button-outline">
+            <a href="herramientas/oraculo-financiero.html" class="button button-outline">
               Explorar
             </a>
-
           </div>
-
         </div>
-
       </article>
 
-<article class="featured-card">
+      <article class="featured-card">
+        <div class="featured-image featured-bg-two">
+          <span class="featured-label">JUEGO FINANCIERO</span>
+          <div class="mock-cover cover-b">
+            <small>DESAFÍO FINANCIERO</small>
+            <strong>
+              Duelo<br>
+              financiero
+            </strong>
+            <span>PREPARA TU JUGADA</span>
+          </div>
+        </div>
 
-  <div class="featured-image featured-bg-two">
-
-    <span class="featured-label">
-      JUEGO FINANCIERO
-    </span>
-
-    <div class="mock-cover cover-b">
-
-      <small>
-        DESAFÍO FINANCIERO
-      </small>
-
-      <strong>
-        Duelo<br>
-        financiero
-      </strong>
-
-      <span>
-        PREPARA TU JUGADA
-      </span>
-
-    </div>
-
-  </div>
-
-  <div class="featured-content">
-
-    <span class="book-category">
-      VIDEOJUEGO FINANCIERO
-    </span>
-
-    <h3>Terminal de Duelo Financiero Pong</h3>
-
-    <p class="book-author">
-      Pon a prueba tus reflejos en este duelo digital
-    </p>
-
-    <p class="book-description">
-      Disfruta una versión financiera del clásico Pong.
-      Entra en la partida, controla la pelota y reta
-      tus reflejos en un juego interactivo que combina
-      entretenimiento digital con la temática financiera.
-    </p>
-
-    <div class="featured-bottom">
-
-      <a
-        href="herramientas/pong-financiero.html"
-        class="button button-outline">
-        Jugar ahora
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
+        <div class="featured-content">
+          <span class="book-category">VIDEOJUEGO FINANCIERO</span>
+          <h3>Terminal de Duelo Financiero Pong</h3>
+          <p class="book-author">Pon a prueba tus reflejos en este duelo digital</p>
+          <p class="book-description">
+            Disfruta una versión financiera del clásico Pong.
+            Entra en la partida, controla la pelota y reta
+            tus reflejos en un juego interactivo que combina
+            entretenimiento digital con la temática financiera.
+          </p>
+          <div class="featured-bottom">
+            <a href="herramientas/pong-financiero.html" class="button button-outline">
+              Jugar ahora
+            </a>
+          </div>
+        </div>
+      </article>
 
       <article class="featured-card">
-
         <div class="featured-image featured-bg-two">
-
-          <span class="featured-label">
-            EVALUACIÓN
-          </span>
-
+          <span class="featured-label">EVALUACIÓN</span>
           <div class="mock-cover cover-b">
-
-            <small>
-              CONOCIMIENTOS FINANCIEROS
-            </small>
-
+            <small>CONOCIMIENTOS FINANCIEROS</small>
             <strong>
               Examen<br>
               financiero
             </strong>
-
-            <span>
-              EVALÚA TUS CONOCIMIENTOS
-            </span>
-
+            <span>EVALÚA TUS CONOCIMIENTOS</span>
           </div>
-
         </div>
 
         <div class="featured-content">
-
-          <span class="book-category">
-            EDUCACIÓN FINANCIERA
-          </span>
-
+          <span class="book-category">EDUCACIÓN FINANCIERA</span>
           <h3>Examen financiero</h3>
-
-          <p class="book-author">
-            Evalúa tus conocimientos sobre dinero
-          </p>
-
+          <p class="book-author">Evalúa tus conocimientos sobre dinero</p>
           <p class="book-description">
             Pon a prueba tus conocimientos financieros
             e identifica los temas en los que puedes
             profundizar para comprender mejor tus finanzas.
           </p>
-
           <div class="featured-bottom">
-
-            <a
-              href="herramientas/examen-financiero.html"
-              class="button button-outline">
+            <a href="herramientas/examen-financiero.html" class="button button-outline">
               Evaluar
             </a>
-
           </div>
-
         </div>
-
       </article>
-
     </div>
-
-</div>
-
+  </div>
 </section>
 
 <section class="promo-section">
   <div class="container">
-
     <div class="promo-banner">
-
       <div class="promo-copy">
-
-        <span class="eyebrow">
-          MÁS RECURSOS PARA TUS FINANZAS
-        </span>
-
+        <span class="eyebrow">MÁS RECURSOS PARA TUS FINANZAS</span>
         <h2>
           Analiza tus opciones.<br>
           Decide con información.
         </h2>
-
         <p>
           Explora calculadoras, simuladores y recursos
           interactivos para organizar tu dinero, proyectar
           escenarios y evaluar tus objetivos financieros.
         </p>
-
       </div>
 
       <div class="promo-art">
-
         <div class="promo-circle"></div>
 
         <div class="promo-book promo-book-one">
@@ -1364,952 +1691,22 @@
         </div>
 
         <div class="promo-sparkle">✳</div>
-
       </div>
-
     </div>
-
   </div>
 </section>
 
-<style>
-
-:root {
-  --ink: #25251f;
-  --muted: #77776e;
-  --paper: #fffefa;
-  --cream: #f7f3e9;
-  --green: #dce7cb;
-  --green-dark: #334d38;
-  --orange: #e58c5a;
-  --line: #e8e4da;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: Arial, Helvetica, sans-serif;
-  --container: 1240px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 14px/1.6 var(--sans);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.2;
-}
-
-h1,
-h2 {
-  font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: -1px;
-}
-
-h2 {
-  margin-bottom: 12px;
-  font-size: clamp(29px, 3vw, 40px);
-}
-
-.container {
-  width: min(var(--container), calc(100% - 64px));
-  margin-inline: auto;
-}
-
-.eyebrow {
-  display: inline-block;
-  margin-bottom: 13px;
-  color: var(--green-dark);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  line-height: 1.7;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  padding: 13px 19px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.button-dark {
-  background: var(--ink);
-  color: #fff;
-}
-
-.button-light {
-  background: #fff;
-  color: var(--ink);
-}
-
-.button-outline {
-  padding: 9px 15px;
-  border: 1px solid #d7d4ca;
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.main-nav {
-  border-top: 1px solid #f0ede5;
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 36px;
-  min-height: 52px;
-}
-
-.nav-item {
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-  color: #44443d;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.nav-highlight {
-  border-bottom: 2px solid var(--green-dark);
-  color: var(--green-dark);
-}
-
-.hero-section {
-  padding: 30px 0 20px;
-}
-
-.hero-banner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 440px;
-  overflow: hidden;
-  background: #e8ebd9;
-}
-
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 58px 30px 58px 65px;
-}
-
-.hero-copy h1 {
-  margin-bottom: 20px;
-  font-size: clamp(37px, 4.3vw, 57px);
-  line-height: 1.08;
-}
-
-.hero-copy h1 em {
-  color: var(--green-dark);
-  font-weight: 500;
-}
-
-.hero-copy p {
-  max-width: 390px;
-  margin-bottom: 25px;
-  color: #65685a;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.hero-art {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #d6dfc4;
-}
-
-.hero-decoration {
-  position: absolute;
-  border: 1px solid rgba(51, 77, 56, 0.18);
-  border-radius: 50%;
-}
-
-.decoration-one {
-  width: 320px;
-  height: 320px;
-}
-
-.decoration-two {
-  width: 420px;
-  height: 420px;
-}
-
-.hero-books {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 10px;
-  width: min(90%, 470px);
-  padding: 24px 0;
-}
-
-.book-cover {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
-  min-height: 170px;
-  padding: 16px 12px;
-  border: 1px solid rgba(51, 77, 56, 0.16);
-  box-shadow: none;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.25;
-  transform: none;
-}
-
-.book-cover span {
-  overflow-wrap: anywhere;
-}
-
-.book-cover small {
-  font-family: var(--sans);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  line-height: 1.5;
-}
-
-.book-cover-one {
-  background: #f4e8d9;
-  color: #452e24;
-}
-
-.book-cover-two {
-  background: #f7eddb;
-  color: var(--green-dark);
-}
-
-.book-cover-three {
-  background: #64795c;
-  color: #fff;
-}
-
-.benefits-section {
-  padding: 27px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.benefit {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.benefit-icon {
-  display: flex;
-  flex: 0 0 43px;
-  align-items: center;
-  justify-content: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--green-dark);
-  font-size: 21px;
-}
-
-.benefit h3 {
-  margin-bottom: 4px;
-  font-size: 12px;
-}
-
-.benefit p {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.section {
-  padding: 76px 0;
-}
-
-.section-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: center; /* Centra los elementos horizontalmente */
-  text-align: center;   /* Centra los textos de los títulos y párrafos */
-  gap: 12px;
-  margin-bottom: 32px;
-  max-width: 800px;     /* Evita que el párrafo se estire demasiado y sea incosteable de leer */
-  margin-inline: auto;  /* Centra todo el bloque en la página */
-}
-
-.section-heading h2 {
-  margin-bottom: 9px;
-}
-
-.section-heading p {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.section-heading > .text-link {
-  margin-bottom: 7px;
-}
-
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.featured-card {
-  min-width: 0;
-  border: 1px solid var(--line);
-  background: #fff;
-}
-
-.featured-image {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 260px;
-  overflow: hidden;
-}
-
-.featured-bg-one {
-  background: #eee4d7;
-}
-
-.featured-bg-two {
-  background: #e5e8d8;
-}
-
-.featured-bg-three {
-  background: #e6dedb;
-}
-
-.featured-label {
-  position: absolute;
-  z-index: 1;
-  top: 15px;
-  left: 15px;
-  padding: 6px 9px;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--green-dark);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-@media (min-width: 1024px) {
-
-  .featured-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
-    gap: 20px;
-  }
-
-  .featured-image {
-    height: 200px;
-  }
-
-}
-
-.mock-cover {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: min(72%, 280px);
-  min-height: 150px;
-  padding: 20px 22px;
-  border: 1px solid rgba(51, 77, 56, 0.13);
-  box-shadow: none;
-  font-family: var(--sans);
-  transform: none;
-}
-
-.mock-cover small,
-.mock-cover > span {
-  font-family: var(--sans);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  line-height: 1.5;
-}
-
-.mock-cover strong {
-  margin: 15px 0;
-  font-family: var(--serif);
-  font-size: clamp(20px, 2vw, 27px);
-  line-height: 1.15;
-}
-
-.cover-a {
-  background: #f8f0e5;
-  color: #68432f;
-}
-
-.cover-b {
-  background: #f5f4e9;
-  color: #394b35;
-}
-
-.cover-c {
-  background: #e3e9df;
-  color: #3c5445;
-}
-
-.featured-content {
-  padding: 22px;
-}
-
-.book-category {
-  color: #74776a;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.featured-content h3 {
-  margin: 10px 0 5px;
-  font-family: var(--serif);
-  font-size: 21px;
-}
-
-.book-author {
-  margin-bottom: 12px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.book-description {
-  min-height: 57px;
-  margin-bottom: 18px;
-  color: #68685f;
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.featured-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 15px;
-  border-top: 1px solid var(--line);
-}
-
-.promo-section {
-  padding: 10px 0 30px;
-}
-
-.promo-banner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 330px;
-  overflow: hidden;
-  background: #354d3a;
-  color: #fff;
-}
-
-.promo-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 45px 30px 45px 55px;
-}
-
-.promo-copy .eyebrow {
-  color: #d4dfc7;
-}
-
-.promo-copy h2 {
-  margin-bottom: 16px;
-  font-size: clamp(32px, 3.5vw, 44px);
-}
-
-.promo-copy p {
-  max-width: 390px;
-  margin-bottom: 24px;
-  color: #e0e6d9;
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-.promo-art {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  overflow: hidden;
-  background: #465d48;
-}
-
-.promo-circle {
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  border: 1px solid #ffffff3b;
-  border-radius: 50%;
-  box-shadow: 0 0 0 35px #ffffff09;
-}
-
-.promo-book {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 155px;
-  min-height: 115px;
-  padding: 18px;
-  border: 1px solid #ffffff30;
-  box-shadow: none;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: center;
-  transform: none;
-}
-
-.promo-book-one {
-  background: #d8a17b;
-  color: #3f2f27;
-}
-
-.promo-book-two {
-  background: #f4e8ce;
-  color: #354d3a;
-}
-
-.promo-sparkle {
-  position: absolute;
-  top: 35px;
-  right: 45px;
-  color: #f1d5a6;
-  font-size: 38px;
-}
-
-@media (max-width: 1050px) {
-  .container {
-    width: calc(100% - 40px);
-  }
-
-  .nav-inner {
-    gap: 23px;
-  }
-
-  .hero-copy {
-    padding-left: 35px;
-  }
-
-  .hero-books {
-    gap: 7px;
-    width: 92%;
-  }
-
-  .book-cover {
-    min-height: 155px;
-    padding: 13px 9px;
-    font-size: 13px;
-  }
-
-  .featured-grid {
-    gap: 16px;
-  }
-
-  .featured-content {
-    padding: 17px;
-  }
-}
-
-@media (max-width: 760px) {
-  .container {
-    width: calc(100% - 32px);
-  }
-
-  .main-nav {
-    overflow: hidden;
-  }
-
-  .nav-inner {
-    justify-content: flex-start;
-    gap: 24px;
-    min-height: 45px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-  }
-
-  .nav-inner::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-item {
-    flex: 0 0 auto;
-    min-height: 45px;
-    font-size: 10px;
-  }
-
-  .hero-section {
-    padding-top: 18px;
-  }
-
-  .hero-banner {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-copy {
-    padding: 35px 25px 28px;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(37px, 9vw, 49px);
-  }
-
-  .hero-copy p {
-    font-size: 12px;
-  }
-
-  .hero-art {
-    min-height: 245px;
-  }
-
-  .hero-books {
-    width: calc(100% - 32px);
-    max-width: 440px;
-    gap: 8px;
-    padding: 24px 0;
-  }
-
-  .book-cover {
-    min-height: 135px;
-    padding: 12px 9px;
-    font-size: 12px;
-  }
-
-  .book-cover small {
-    font-size: 7px;
-    letter-spacing: 0.4px;
-  }
-
-  .benefits-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 23px 15px;
-  }
-
-  .benefit {
-    gap: 9px;
-  }
-
-  .benefit-icon {
-    flex-basis: 37px;
-    width: 37px;
-    height: 37px;
-    font-size: 18px;
-  }
-
-  .benefit h3 {
-    font-size: 11px;
-  }
-
-  .benefit p {
-    font-size: 9px;
-  }
-
-  .section {
-    padding: 50px 0;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-
-  .section-heading h2 {
-    font-size: 31px;
-  }
-
-  .section-heading p {
-    line-height: 1.8;
-  }
-
-  .featured-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .featured-card {
-    display: grid;
-    grid-template-columns: minmax(110px, 0.8fr) 1.2fr;
-  }
-
-  .featured-image {
-    height: 100%;
-    min-height: 245px;
-  }
-
-  .mock-cover {
-    width: calc(100% - 20px);
-    min-height: 145px;
-    padding: 13px 10px;
-  }
-
-  .mock-cover strong {
-    font-size: 18px;
-  }
-
-  .mock-cover small,
-  .mock-cover > span {
-    font-size: 7px;
-    letter-spacing: 0.4px;
-  }
-
-  .featured-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 17px 13px;
-  }
-
-  .featured-content h3 {
-    font-size: 19px;
-  }
-
-  .book-description {
-    min-height: 0;
-    font-size: 10px;
-  }
-
-  .featured-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .featured-bottom .button {
-    padding: 8px 12px;
-  }
-
-  .promo-section {
-    padding: 0 0 15px;
-  }
-
-  .promo-banner {
-    grid-template-columns: 1fr;
-  }
-
-  .promo-copy {
-    padding: 35px 25px;
-  }
-
-  .promo-copy h2 {
-    font-size: 34px;
-  }
-
-  .promo-art {
-    min-height: 220px;
-    gap: 10px;
-  }
-
-  .promo-book {
-    width: min(40%, 155px);
-    min-height: 95px;
-    padding: 12px 8px;
-    font-size: 12px;
-  }
-
-  .promo-sparkle {
-    top: 16px;
-    right: 20px;
-    font-size: 30px;
-  }
-}
-
-@media (max-width: 380px) {
-  .container {
-    width: calc(100% - 24px);
-  }
-
-  .hero-copy {
-    padding-inline: 20px;
-  }
-
-  .hero-copy h1 {
-    font-size: 35px;
-  }
-
-  .hero-books {
-    width: calc(100% - 20px);
-    gap: 5px;
-  }
-
-  .book-cover {
-    min-height: 125px;
-    padding: 10px 7px;
-    font-size: 10px;
-  }
-
-  .book-cover small {
-    font-size: 6px;
-  }
-
-  .featured-card {
-    grid-template-columns: 0.85fr 1.15fr;
-  }
-
-  .featured-image {
-    min-height: 220px;
-  }
-
-  .featured-label {
-    top: 8px;
-    left: 7px;
-    padding: 5px 6px;
-    font-size: 7px;
-  }
-
-  .featured-content {
-    padding: 12px 9px;
-  }
-
-  .featured-content h3 {
-    font-size: 17px;
-  }
-
-  .book-description {
-    font-size: 9px;
-  }
-
-  .button-outline {
-    font-size: 10px;
-  }
-
-  .promo-copy {
-    padding: 30px 20px;
-  }
-
-  .promo-copy h2 {
-    font-size: 30px;
-  }
-
-  .promo-art {
-    min-height: 195px;
-  }
-
-  .promo-book {
-    font-size: 10px;
-  }
-}
-
-</style>
-
-<style>
-  .cm-faq-details {
-    border-bottom: 1px solid #e8e4da;
-    background-color: transparent;
-  }
-  .cm-faq-details:last-child {
-    border-bottom: none;
-  }
-  .cm-faq-summary {
-    width: 100%;
-    background: transparent;
-    padding: 18px 20px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #25251f;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: Arial, Helvetica, sans-serif;
-    list-style: none;
-    user-select: none;
-  }
-  .cm-faq-summary::-webkit-details-marker {
-    display: none;
-  }
-  .cm-faq-icon::after {
-    content: "+";
-    font-size: 18px;
-    font-weight: 400;
-    color: #77776e;
-  }
-  .cm-faq-details[open] .cm-faq-icon::after {
-    content: "−";
-  }
-  .cm-faq-content {
-    background-color: transparent;
-    padding: 0 20px 18px 20px;
-    font-size: 13px;
-    color: #55554e;
-    line-height: 1.7;
-    font-family: Arial, Helvetica, sans-serif;
-  }
-</style>
-
-<section style="padding: 50px 0;">
-
+<section id="faq" style="padding: 50px 0;">
   <div class="container" style="max-width: 900px; margin: 0 auto;">
-    
+
     <div style="margin-bottom: 40px; text-align: center; padding: 0 10px;">
       <span class="eyebrow" style="color: #334d38; font-size: 10px; font-weight: 700; letter-spacing: 2px;">CENTRAL DE UTILIDADES DIGITALES</span>
       <h2 style="font-size: clamp(24px, 2.5vw, 34px); font-family: Georgia, serif; margin-top: 8px; margin-bottom: 12px;">Tecnología y educación financiera en un solo medio</h2>
-      <p style="color: #55554e; font-size: 13px; line-height: 1.8; max-width: 750px; margin: 0 auto;">
+      <p style="color: #55554e; font-size: 13px; line-height: 1.8; max-width: 750px; margin: 0 auto 14px;">
         En <strong>Código Millonario</strong> entendemos que tomar mejores decisiones con el dinero requiere algo más que teoría. Por ello, hemos desarrollado este ecosistema digital que fusiona simuladores financieros avanzados, calculadoras de negocio y herramientas de optimización web gratuitas. Como medio de comunicación independiente, creamos tecnología accesible para potenciar las finanzas personales y profesionales de nuestra comunidad.
+      </p>
+      <p style="color: #77776e; font-size: 11px; line-height: 1.7; max-width: 750px; margin: 0 auto;">
+        Nota: Las calculadoras y simuladores muestran proyecciones orientativas según los supuestos que ingreses y fines educativos; no constituyen asesoría financiera, fiscal ni de inversión personalizada.
       </p>
     </div>
 
@@ -2318,8 +1715,7 @@ h2 {
       <p style="color: #77776e; font-size: 12px; margin: 0;">Todo lo que necesitas saber sobre el uso de nuestras herramientas y recursos en línea.</p>
     </div>
 
-<div style="padding: 50px 0;">
-    
+    <div style="padding: 20px 0 50px;">
       <details class="cm-faq-details">
         <summary class="cm-faq-summary">
           <span>¿Qué tipo de recursos y herramientas ofrece el medio Código Millonario?</span>
@@ -2379,11 +1775,12 @@ h2 {
           Código Millonario es un medio digital enfocado en la divulgación de hábitos, educación financiera y crecimiento personal. Mantenemos nuestros recursos abiertos y gratuitos como parte de nuestro compromiso de democratizar el acceso a herramientas de análisis y gestión para la comunidad hispanohablante.
         </div>
       </details>
-
     </div>
 
   </div>
 </section>
+
+</main>
 
 <script type="application/ld+json">
 {
@@ -2444,10 +1841,7 @@ h2 {
 
 <div class="footer-here"></div>
 <script src="https://codigomillonario.blog/assets/footer.js"></script>
-
 <script src="./assets/menu.js"></script>
-
-    <script>lucide.createIcons();</script>
 
 </body>
 </html>
