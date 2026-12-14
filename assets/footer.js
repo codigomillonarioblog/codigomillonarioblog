@@ -118,11 +118,10 @@ onclick="this.href+=encodeURIComponent(window.location.href)">
 </a>
 
 </div>
-
       <div class="footer-bottom">
         <p>
-          © 2026 Código Millonario — Todos los derechos reservados.
-          Medio digital especializado en educación financiera, construcción de patrimonio, economía, negocios y psicología del dinero.
+        © 2027 Código Millonario — Todos los derechos reservados.
+        Medio digital de educación financiera y análisis del dinero, economía, negocios, construcción de patrimonio, psicología del dinero y toma de decisiones.
         </p>
       </div>
 
