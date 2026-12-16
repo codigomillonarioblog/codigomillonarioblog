@@ -82,10 +82,6 @@
             <a href="/blog/inversiones/index.html">
               Inversiones
             </a>
-
-            <a href="/herramientas.html">
-              Herramientas
-            </a>
             
             <a href="/blog/negocios/index.html">
               Negocios
@@ -138,6 +134,14 @@
 
             <a href="/index.html">
               Portada
+            </a>
+
+            <a href="/herramientas.html">
+              Herramientas
+            </a>
+
+            <a href="/diccionario/index.html">
+              Diccionario
             </a>
 
             <a href="/educacion-financiera.html">
@@ -242,10 +246,6 @@
           <a href="/blog/inversiones/index.html">
             Inversiones
           </a>
-
-          <a href="/herramientas.html">
-            Herramientas
-          </a>
           
           <a href="/blog/negocios/index.html">
             Negocios
@@ -303,6 +303,14 @@
           <a href="/index.html">
             Portada
           </a>
+
+           <a href="/herramientas.html">
+              Herramientas
+            </a>
+
+            <a href="/diccionario/index.html">
+              Diccionario
+            </a>
 
           <a href="/educacion-financiera.html">
             Contenidos
