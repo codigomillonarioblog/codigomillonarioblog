@@ -140,7 +140,7 @@
               Herramientas
             </a>
 
-            <a href="/diccionario/index.html">
+            <a href="/diccionario/">
               Diccionario
             </a>
 
@@ -308,7 +308,7 @@
               Herramientas
             </a>
 
-            <a href="/diccionario/index.html">
+            <a href="/diccionario/">
               Diccionario
             </a>
 
