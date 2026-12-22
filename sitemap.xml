@@ -475,6 +475,9 @@
     <loc>https://codigomillonario.blog/diccionario/</loc>
   </url>
   <url>
+    <loc>https://codigomillonario.blog/diccionario/acciones.html</loc>
+  </url>
+  <url>
     <loc>https://codigomillonario.blog/diccionario/activo-financiero.html</loc>
   </url>
   <url>
@@ -482,6 +485,9 @@
   </url>
   <url>
     <loc>https://codigomillonario.blog/diccionario/balance-general.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/bonos.html</loc>
   </url>
   <url>
     <loc>https://codigomillonario.blog/diccionario/capacidad-de-pago.html</loc>
@@ -493,7 +499,22 @@
     <loc>https://codigomillonario.blog/diccionario/capital.html</loc>
   </url>
   <url>
+    <loc>https://codigomillonario.blog/diccionario/capitalizacion-bursatil.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/crecimiento-economico.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/deflacion.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/depreciacion.html</loc>
+  </url>
+  <url>
     <loc>https://codigomillonario.blog/diccionario/diversificacion.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/dividendos.html</loc>
   </url>
   <url>
     <loc>https://codigomillonario.blog/diccionario/egresos.html</loc>
@@ -505,10 +526,16 @@
     <loc>https://codigomillonario.blog/diccionario/estado-de-resultados.html</loc>
   </url>
   <url>
+    <loc>https://codigomillonario.blog/diccionario/estanflacion.html</loc>
+  </url>
+  <url>
     <loc>https://codigomillonario.blog/diccionario/flujo-de-caja.html</loc>
   </url>
   <url>
     <loc>https://codigomillonario.blog/diccionario/fondo-de-emergencia.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/fondos-cotizados-etf.html</loc>
   </url>
   <url>
     <loc>https://codigomillonario.blog/diccionario/gastos-fijos.html</loc>
@@ -529,6 +556,9 @@
     <loc>https://codigomillonario.blog/diccionario/interes-compuesto.html</loc>
   </url>
   <url>
+    <loc>https://codigomillonario.blog/diccionario/interes-simple.html</loc>
+  </url>
+  <url>
     <loc>https://codigomillonario.blog/diccionario/inversion.html</loc>
   </url>
   <url>
@@ -538,19 +568,49 @@
     <loc>https://codigomillonario.blog/diccionario/margen-de-beneficio.html</loc>
   </url>
   <url>
+    <loc>https://codigomillonario.blog/diccionario/oferta-y-demanda.html</loc>
+  </url>
+  <url>
     <loc>https://codigomillonario.blog/diccionario/pasivo.html</loc>
   </url>
   <url>
     <loc>https://codigomillonario.blog/diccionario/patrimonio-neto.html</loc>
   </url>
   <url>
+    <loc>https://codigomillonario.blog/diccionario/plusvalia.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/poder-adquisitivo.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/politica-fiscal.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/politica-monetaria.html</loc>
+  </url>
+  <url>
     <loc>https://codigomillonario.blog/diccionario/presupuesto-personal.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/producto-interno-bruto-pib.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/recesion-economica.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/rendimiento.html</loc>
   </url>
   <url>
     <loc>https://codigomillonario.blog/diccionario/renta-fija.html</loc>
   </url>
   <url>
+    <loc>https://codigomillonario.blog/diccionario/renta-variable.html</loc>
+  </url>
+  <url>
     <loc>https://codigomillonario.blog/diccionario/rentabilidad.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/retorno-sobre-la-inversion-roi.html</loc>
   </url>
   <url>
     <loc>https://codigomillonario.blog/diccionario/riesgo-financiero.html</loc>
@@ -559,7 +619,25 @@
     <loc>https://codigomillonario.blog/diccionario/solvencia-financiera.html</loc>
   </url>
   <url>
+    <loc>https://codigomillonario.blog/diccionario/tasa-de-interes.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/tipo-de-cambio.html</loc>
+  </url>
+  <url>
     <loc>https://codigomillonario.blog/diccionario/utilidad-neta.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/valor-de-mercado.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/valor-intrinseco.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/valor-nominal.html</loc>
+  </url>
+  <url>
+    <loc>https://codigomillonario.blog/diccionario/volatilidad.html</loc>
   </url>
   <url>
     <loc>https://codigomillonario.blog/educacion-financiera.html</loc>
