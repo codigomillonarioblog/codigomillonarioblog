@@ -64,7 +64,8 @@
 
           <button
             class="cm-nav-link cm-dropdown-btn"
-            type="button">
+            type="button"
+            aria-expanded="false">
             FINANZAS
           </button>
 
@@ -82,7 +83,7 @@
             <a href="/blog/inversiones/index.html">
               Inversiones
             </a>
-            
+
             <a href="/blog/negocios/index.html">
               Negocios
             </a>
@@ -99,7 +100,8 @@
         <div class="cm-nav-dropdown">
           <button
             class="cm-nav-link cm-dropdown-btn"
-            type="button">
+            type="button"
+            aria-expanded="false">
             MUNDO MILLONARIO
           </button>
 
@@ -126,7 +128,8 @@
         <div class="cm-nav-dropdown">
           <button
             class="cm-nav-link cm-dropdown-btn"
-            type="button">
+            type="button"
+            aria-expanded="false">
             EL MEDIO
           </button>
 
@@ -223,7 +226,8 @@
 
         <button
           class="cm-mobile-title"
-          type="button">
+          type="button"
+          aria-expanded="false">
           <span>
             FINANZAS
           </span>
@@ -246,7 +250,7 @@
           <a href="/blog/inversiones/index.html">
             Inversiones
           </a>
-          
+
           <a href="/blog/negocios/index.html">
             Negocios
           </a>
@@ -261,7 +265,8 @@
 
         <button
           class="cm-mobile-title"
-          type="button">
+          type="button"
+          aria-expanded="false">
 
           <span>
             MUNDO MILLONARIO
@@ -290,7 +295,8 @@
       <div class="cm-mobile-section">
         <button
           class="cm-mobile-title"
-          type="button">
+          type="button"
+          aria-expanded="false">
           <span>
             EL MEDIO
           </span>
@@ -304,13 +310,13 @@
             Portada
           </a>
 
-           <a href="/herramientas.html">
-              Herramientas
-            </a>
+          <a href="/herramientas.html">
+            Herramientas
+          </a>
 
-            <a href="/diccionario/">
-              Diccionario
-            </a>
+          <a href="/diccionario/">
+            Diccionario
+          </a>
 
           <a href="/educacion-financiera.html">
             Contenidos
@@ -399,7 +405,7 @@
       <div class="cm-secciones-heading">
 
         <span class="cm-secciones-heading-text">
-        NUESTRAS ÁREAS
+          NUESTRAS ÁREAS
         </span>
 
       </div>
@@ -442,7 +448,7 @@
         </a>
 
         <a href="/tienda.html">
-          biblioteca
+          Biblioteca
         </a>
 
       </nav>
@@ -535,6 +541,10 @@
 
   const menuCSS = `
 
+html {
+  scroll-padding-top: 80px;
+}
+
 /* =====================================================
    CÓDIGO MILLONARIO · HEADER
 ===================================================== */
@@ -607,7 +617,7 @@
     margin-left: 2px;
   }
 }
-  
+
 /* Menú central */
 .cm-nav {
   display: flex;
@@ -638,8 +648,10 @@
   transition: color .2s ease;
 }
 
-.cm-nav-link:hover {
+.cm-nav-link:hover,
+.cm-nav-link:focus-visible {
   color: #ccc;
+  outline: none;
 }
 
 .cm-nav-divider {
@@ -653,12 +665,6 @@
   position: relative;
 }
 
-.cm-dropdown-btn span {
-  font-size: 16px;
-  line-height: 1;
-  color: #ffffff;
-}
-
 .cm-dropdown-menu {
   position: absolute;
   top: calc(100% - 4px);
@@ -670,13 +676,17 @@
   padding: 10px 0;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(7px);
   transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
 }
 
-.cm-nav-dropdown:hover .cm-dropdown-menu {
+.cm-nav-dropdown:hover .cm-dropdown-menu,
+.cm-nav-dropdown:focus-within .cm-dropdown-menu,
+.cm-nav-dropdown.cm-open .cm-dropdown-menu {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateY(0);
 }
 
@@ -691,9 +701,11 @@
   transition: background .18s ease, color .18s ease;
 }
 
-.cm-dropdown-menu a:hover {
+.cm-dropdown-menu a:hover,
+.cm-dropdown-menu a:focus-visible {
   background: #1a1a1a;
   color: #ccc;
+  outline: none;
 }
 
 /* Controles de la derecha */
@@ -1015,7 +1027,7 @@ body.theme-sage {
     background: #000000;
     border-top: 1px solid #1f1f1f;
     border-bottom: 1px solid #292929;
-    padding: 66px 20px 26px;
+    padding: 20px 20px 26px;
     display: block;
     opacity: 0;
     visibility: hidden;
@@ -1081,7 +1093,6 @@ body.theme-sage {
     transform: rotate(180deg);
   }
 
-  /* Contenedor centrado al final del listado de secciones en móvil */
   .cm-mobile-newsletter-wrap {
     display: flex;
     justify-content: center;
@@ -1301,32 +1312,88 @@ body.theme-sage {
 
 
   /* =====================================================
-     LÓGICA DEL SCROLL Y BLOQUEO ANTI-SALTO
+     LÓGICA DEL SCROLL Y BLOQUEO ANTI-SALTO (CON CONTADOR)
   ===================================================== */
+
+  let scrollLockCount = 0;
 
   function getScrollbarWidth() {
     return window.innerWidth - document.documentElement.clientWidth;
   }
 
   function lockScroll() {
-    const scrollbarWidth = getScrollbarWidth();
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = scrollbarWidth + 'px';
-      const header = document.querySelector('.cm-header');
-      if (header) {
-        header.style.paddingRight = scrollbarWidth + 'px';
+    if (scrollLockCount === 0) {
+      const scrollbarWidth = getScrollbarWidth();
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = scrollbarWidth + 'px';
+        const header = document.querySelector('.cm-header');
+        if (header) {
+          header.style.paddingRight = scrollbarWidth + 'px';
+        }
       }
+      document.body.style.overflow = 'hidden';
     }
-    document.body.style.overflow = 'hidden';
+    scrollLockCount += 1;
   }
 
   function unlockScroll() {
-    document.body.style.overflow = '';
-    document.body.style.paddingRight = '';
-    const header = document.querySelector('.cm-header');
-    if (header) {
-      header.style.paddingRight = '';
+    if (scrollLockCount === 0) return;
+    scrollLockCount -= 1;
+    if (scrollLockCount === 0) {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      const header = document.querySelector('.cm-header');
+      if (header) {
+        header.style.paddingRight = '';
+      }
     }
+  }
+
+
+  /* =====================================================
+     DESPLEGABLES DESKTOP (HOVER + CLIC + ESCAPE)
+  ===================================================== */
+
+  function initializeDesktopDropdowns() {
+    const header = document.querySelector('.cm-header');
+    if (!header) return;
+
+    const dropdowns = Array.from(header.querySelectorAll('.cm-nav-dropdown'));
+
+    function closeAllDropdowns(exceptDropdown) {
+      dropdowns.forEach(function (dd) {
+        if (dd === exceptDropdown) return;
+        dd.classList.remove('cm-open');
+        const btn = dd.querySelector('.cm-dropdown-btn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    dropdowns.forEach(function (dd) {
+      const btn = dd.querySelector('.cm-dropdown-btn');
+      if (!btn) return;
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = dd.classList.contains('cm-open');
+        closeAllDropdowns(dd);
+        dd.classList.toggle('cm-open', !isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!header.contains(e.target)) {
+        closeAllDropdowns(null);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeAllDropdowns(null);
+      }
+    });
   }
 
 
@@ -1345,7 +1412,8 @@ body.theme-sage {
 
     if (!searchButton || !sideMenu || !overlay || !closeButton) return;
 
-    // Recuperar preferencia de tema al cargar
+    let isCategoriesOpen = false;
+
     const bulbBtn = document.getElementById('cmBulbBtn');
     const savedTheme = localStorage.getItem('cm_reader_theme');
 
@@ -1357,81 +1425,26 @@ body.theme-sage {
       if (bulbBtn) bulbBtn.classList.add('cm-active');
     }
 
-    // Lógica Cíclica del Bombillo (Normal ➔ Crema ➔ Verde Salvia ➔ Normal)
     if (bulbBtn) {
       bulbBtn.addEventListener('click', function (e) {
         e.stopPropagation();
 
         if (!document.body.classList.contains('theme-cream') && !document.body.classList.contains('theme-sage')) {
-          // Estado 1: Pasar a Crema
           document.body.classList.add('theme-cream');
           bulbBtn.classList.add('cm-active');
           localStorage.setItem('cm_reader_theme', 'cream');
         } else if (document.body.classList.contains('theme-cream')) {
-          // Estado 2: Pasar a Verde Salvia
           document.body.classList.remove('theme-cream');
           document.body.classList.add('theme-sage');
           bulbBtn.classList.add('cm-active');
           localStorage.setItem('cm_reader_theme', 'sage');
         } else {
-          // Estado 3: Regresar a Blanco Natural / Original
           document.body.classList.remove('theme-cream', 'theme-sage');
           bulbBtn.classList.remove('cm-active');
           localStorage.removeItem('cm_reader_theme');
         }
       });
     }
-
-    function closeCategoriesMenu() {
-      sideMenu.classList.remove('cm-active');
-      overlay.classList.remove('cm-active');
-      sideMenu.setAttribute('aria-hidden', 'true');
-      searchButton.setAttribute('aria-expanded', 'false');
-      unlockScroll();
-    }
-
-    function openCategoriesMenu() {
-      closeMobileMenuIfOpen();
-      lockScroll();
-      sideMenu.classList.add('cm-active');
-      overlay.classList.add('cm-active');
-      sideMenu.setAttribute('aria-hidden', 'false');
-      searchButton.setAttribute('aria-expanded', 'true');
-    }
-
-    searchButton.addEventListener('click', function (event) {
-      event.preventDefault();
-      event.stopPropagation();
-      const isOpen = sideMenu.classList.contains('cm-active');
-      if (isOpen) {
-        closeCategoriesMenu();
-      } else {
-        openCategoriesMenu();
-      }
-    });
-
-    closeButton.addEventListener('click', function () {
-      closeCategoriesMenu();
-    });
-
-    overlay.addEventListener('click', function () {
-      closeCategoriesMenu();
-    });
-
-    sideMenu.querySelectorAll('.cm-secciones-links a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        closeCategoriesMenu();
-      });
-    });
-
-    window.openCategoriasMenu = openCategoriesMenu;
-    window.closeCategoriasMenu = closeCategoriesMenu;
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        closeCategoriesMenu();
-      }
-    });
 
     function closeMobileMenuIfOpen() {
       const mobileMenuButton = header.querySelector('.cm-menu-mobile');
@@ -1448,9 +1461,58 @@ body.theme-sage {
         }
         header.querySelectorAll('.cm-mobile-section').forEach(function (section) {
           section.classList.remove('cm-open');
+          const titleBtn = section.querySelector('.cm-mobile-title');
+          if (titleBtn) titleBtn.setAttribute('aria-expanded', 'false');
         });
       }
     }
+
+    function closeCategoriesMenu() {
+      if (!isCategoriesOpen) return;
+      isCategoriesOpen = false;
+      sideMenu.classList.remove('cm-active');
+      overlay.classList.remove('cm-active');
+      sideMenu.setAttribute('aria-hidden', 'true');
+      searchButton.setAttribute('aria-expanded', 'false');
+      unlockScroll();
+    }
+
+    function openCategoriesMenu() {
+      if (isCategoriesOpen) return;
+      closeMobileMenuIfOpen();
+      isCategoriesOpen = true;
+      lockScroll();
+      sideMenu.classList.add('cm-active');
+      overlay.classList.add('cm-active');
+      sideMenu.setAttribute('aria-hidden', 'false');
+      searchButton.setAttribute('aria-expanded', 'true');
+    }
+
+    searchButton.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (isCategoriesOpen) {
+        closeCategoriesMenu();
+      } else {
+        openCategoriesMenu();
+      }
+    });
+
+    closeButton.addEventListener('click', closeCategoriesMenu);
+    overlay.addEventListener('click', closeCategoriesMenu);
+
+    sideMenu.querySelectorAll('.cm-secciones-links a').forEach(function (link) {
+      link.addEventListener('click', closeCategoriesMenu);
+    });
+
+    window.openCategoriasMenu = openCategoriesMenu;
+    window.closeCategoriasMenu = closeCategoriesMenu;
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isCategoriesOpen) {
+        closeCategoriesMenu();
+      }
+    });
   }
 
 
@@ -1466,7 +1528,10 @@ body.theme-sage {
 
     if (!modal || !triggers.length) return;
 
+    let isModalOpen = false;
+
     function openNewsletterModal() {
+      if (isModalOpen) return;
       if (typeof window.closeCategoriasMenu === 'function') {
         window.closeCategoriasMenu();
       }
@@ -1485,6 +1550,7 @@ body.theme-sage {
         }
       }
 
+      isModalOpen = true;
       lockScroll();
       modal.classList.add('cm-active');
       modal.setAttribute('aria-hidden', 'false');
@@ -1495,6 +1561,8 @@ body.theme-sage {
     }
 
     function closeNewsletterModal() {
+      if (!isModalOpen) return;
+      isModalOpen = false;
       modal.classList.remove('cm-active');
       modal.setAttribute('aria-hidden', 'true');
       unlockScroll();
@@ -1519,7 +1587,7 @@ body.theme-sage {
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('cm-active')) {
+      if (e.key === 'Escape' && isModalOpen) {
         closeNewsletterModal();
       }
     });
@@ -1542,6 +1610,7 @@ body.theme-sage {
     if (!mobileButton || !mobileMenu) return;
 
     function closeMobileMenu() {
+      if (!header.classList.contains('cm-mobile-open')) return;
       header.classList.remove('cm-mobile-open');
       mobileButton.setAttribute('aria-expanded', 'false');
       mobileButton.setAttribute('aria-label', 'Abrir menú');
@@ -1551,6 +1620,8 @@ body.theme-sage {
       }
       mobileSections.forEach(function (section) {
         section.classList.remove('cm-open');
+        const titleBtn = section.querySelector('.cm-mobile-title');
+        if (titleBtn) titleBtn.setAttribute('aria-expanded', 'false');
       });
     }
 
@@ -1580,16 +1651,17 @@ body.theme-sage {
         mobileSections.forEach(function (otherSection) {
           if (otherSection !== section) {
             otherSection.classList.remove('cm-open');
+            const otherBtn = otherSection.querySelector('.cm-mobile-title');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
           }
         });
         section.classList.toggle('cm-open', !isOpen);
+        title.setAttribute('aria-expanded', String(!isOpen));
       });
     });
 
     header.querySelectorAll('.cm-mobile-links a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        closeMobileMenu();
-      });
+      link.addEventListener('click', closeMobileMenu);
     });
 
     document.addEventListener('keydown', function (event) {
@@ -1656,6 +1728,7 @@ body.theme-sage {
   function init() {
     insertStyles();
     insertMenu();
+    initializeDesktopDropdowns();
     initializeCategoriesMenu();
     initializeNewsletterModal();
     initializeMenu();
