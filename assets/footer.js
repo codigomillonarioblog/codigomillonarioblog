@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="footer-bottom">
             <p>
               © 2027 Código Millonario — Todos los derechos reservados.
-              Medio digital de educación financiera y análisis del dinero, economía, negocios, construcción de patrimonio, psicología del dinero y toma de decisiones.
+              Medio Digital Especializado en Finanzas, Psicología del Dinero y Toma de Decisiones.
             </p>
           </div>
 
