@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>¿Qué es un activo subyacente? Definición, derivados y riesgos | Código Millonario</title>
+  <meta name="description" content="Qué es un activo subyacente en finanzas y mercados, su rol en futuros, opciones, ETFs y swaps, diferencias con el derivado, liquidez, expiración y riesgos.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://codigomillonario.blog/diccionario/activo-subyacente.html">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/img/codigo-millonario-medio-digital.png" type="image/png">
+
+  <!-- Metadatos para redes sociales -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Código Millonario">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Activo subyacente | El Diccionario de Código Millonario">
+  <meta property="og:description" content="La base real o financiera sobre la que se construyen futuros, opciones, swaps y ETFs: cómo se comporta y qué riesgos traslada.">
+  <meta property="og:url" content="https://codigomillonario.blog/diccionario/activo-subyacente.html">
+  <meta property="og:image" content="https://codigomillonario.blog/assets/png/dinero-negocios-y-patrimonio.webp">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@codigomillonarioblog">
+  <meta name="twitter:title" content="Activo subyacente | El Diccionario de Código Millonario">
+  <meta name="twitter:description" content="Definición clara y directa en El Diccionario de Código Millonario.">
+  <meta name="twitter:image" content="https://codigomillonario.blog/assets/png/dinero-negocios-y-patrimonio.webp">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0826LEMPPY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0826LEMPPY');
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Datos estructurados -->
+  <script src="/assets/schema-articulos.js" defer></script>
+
+  <!-- Schema Definición Enciclopédica -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "Activo subyacente",
+    "description": "Bien, instrumento financiero, índice, tasa o variable de referencia sobre la cual se cotiza, liquida o estructura un contrato derivado o producto vinculado (como futuros, opciones, swaps o ETFs).",
+    "inDefinedTermSet": {
+      "@type": "DefinedTermSet",
+      "name": "El Diccionario de Código Millonario",
+      "url": "https://codigomillonario.blog/diccionario/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/diccionario.css">
+
+</head>
+
+<body>
+
+<div style="height:110px;"></div>
+
+<main class="cm-clasico-wrapper">
+
+  <nav class="cm-clasico-migas" aria-label="Ruta de navegación">
+    <a href="../index.html">Inicio</a>
+    <span>/</span>
+    <a href="../diccionario/index.html">El Diccionario de Código Millonario</a>
+    <span>/</span>
+    <span>Mercados y Derivados</span>
+  </nav>
+
+  <header class="cm-clasico-cabecera">
+    <div class="cm-clasico-antetitulo">EL DICCIONARIO DE CÓDIGO MILLONARIO • DEFINICIÓN</div>
+    <h1 class="cm-clasico-titulo">Activo subyacente</h1>
+    <p class="cm-clasico-definicion">
+      Un <strong>activo subyacente</strong> es el activo, instrumento financiero, índice o variable de referencia sobre el que se construye un contrato derivado y cuyo comportamiento influye en su valoración; si el subyacente se mueve, el instrumento vinculado reacciona —a menudo con apalancamiento o asimetría.
+    </p>
+  </header>
+
+  <div class="cm-clasico-cuerpo">
+
+    <article class="cm-clasico-articulo" id="cmArticuloEntrada">
+
+      <div class="cm-clasico-indice" id="cmIndiceClasico">
+        <div class="cm-indice-cabecera">Índice</div>
+        <ol id="cmListaIndice"></ol>
+      </div>
+
+      <h2>Funcionamiento general</h2>
+      <p>
+        En los mercados financieros, un derivado no vive en el vacío: su valor se ancla en un subyacente observable al contado (<em>spot</em>) o en un parámetro de referencia. Al negociar futuros u opciones, muchas veces no compras ni entregas el bien físico de inmediato, sino que intercambias exposición a su trayectoria.
+      </p>
+      <p>
+        La conexión entre ambos se cierra mediante arbitraje, costo de financiamiento, dividendos o rendimientos esperados y, al vencimiento, por entrega física o liquidación en efectivo.
+      </p>
+
+      <blockquote class="cm-clasico-nota">
+        <strong>Ejemplo práctico:</strong> Supongamos que una acción cotiza a <strong>$100</strong> y compras una opción <em>call</em> con precio de ejercicio en <strong>$105</strong>. La acción es el <strong>activo subyacente</strong>; si sube a <strong>$115</strong> antes del vencimiento, el contrato gana valor intrínseco sin que hayas tenido que desembolsar los $100 por acción al inicio.
+      </blockquote>
+
+      <h2>Tipos habituales de subyacentes</h2>
+      <p>
+        Casi cualquier variable con precio o medición verificable puede servir de base:
+      </p>
+      <ul>
+        <li><strong>Renta variable y canastas:</strong> Acciones individuales, índices bursátiles o cestas sectoriales.</li>
+        <li><strong>Materias primas (<em>commodities</em>):</strong> Petróleo, oro, cobre, café o gas natural.</li>
+        <li><strong>Divisas y tasas:</strong> Pares cambiarios (como USD/COP o EUR/USD), curvas soberanas o tasas de referencia.</li>
+        <li><strong>Crédito y variables alternativas:</strong> Bonos, canastas de préstamos, volatilidad implícita o índices climáticos/energéticos.</li>
+      </ul>
+
+      <h2>Activo subyacente frente a instrumento derivado</h2>
+      <p>
+        Confundir ambos planos suele llevar a dimensionar mal el riesgo:
+      </p>
+      <ul>
+        <li><strong>Activo subyacente:</strong> Es la base original (por ejemplo, la acción o el barril); existe independientemente del vencimiento del contrato derivado y no está sujeto a sus ajustes de margen.</li>
+        <li><strong>Derivado o producto vinculado:</strong> Es un contrato o vehículo encima del subyacente; añade vencimiento, convexidad, apalancamiento, riesgo de contraparte o <em>tracking error</em>.</li>
+      </ul>
+
+      <h2>Riesgos y fricciones al operar</h2>
+      <p>
+        El mayor error es asumir que un derivado replica al subyacente con precisión eterna. Pesan el <strong>riesgo de base</strong> (desacople entre el contrato y el precio <em>spot</em>), el decaimiento temporal en opciones, los costos de rol en futuros y las brechas de liquidez cuando el mercado de contado se congela.
+      </p>
+      <p>
+        Antes de operar cualquier instrumento vinculado, verifica la profundidad del mercado al contado, el horario de cotización compartido y la fórmula exacta de liquidación.
+      </p>
+
+      <section class="cm-clasico-relaciones">
+        <h3>Véase también en el diccionario</h3>
+        <ul class="cm-relaciones-lista">
+          <li><a href="../diccionario/activo-libre-de-riesgo.html">Activo libre de riesgo</a></li>
+          <li><a href="../diccionario/accion-comun-ordinaria.html">Acción común (ordinaria)</a></li>
+          <li><a href="../diccionario/apalancamiento-financiero.html">Apalancamiento financiero</a></li>
+          <li><a href="../diccionario/liquidez.html">Liquidez</a></li>
+        </ul>
+      </section>
+
+    </article>
+
+    <aside class="cm-clasico-ficha" aria-label="Datos enciclopédicos del término">
+      <div class="cm-ficha-titulo">Activo subyacente</div>
+      <div class="cm-ficha-subtitulo">Base de referencia para derivados</div>
+
+      <table class="cm-ficha-tabla">
+        <tbody>
+          <tr>
+            <th>Disciplina</th>
+            <td>Mercados financieros, derivados y estructuración</td>
+          </tr>
+          <tr>
+            <th>Término en inglés</th>
+            <td><em>Underlying asset</em></td>
+          </tr>
+          <tr>
+            <th>Ejemplos</th>
+            <td>Acciones, índices, FX, <em>commodities</em>, tasas</td>
+          </tr>
+          <tr>
+            <th>Enlace de precio</th>
+            <td>Arbitraje, <em>spot</em> y liquidación al vencimiento</td>
+          </tr>
+          <tr>
+            <th>Contraste</th>
+            <td>Derivado / Opción / Futuro</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cm-ficha-pie">
+        <a href="../diccionario/index.html">← Volver al diccionario</a>
+      </div>
+    </aside>
+
+  </div>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const articulo = document.getElementById("cmArticuloEntrada");
+  const indiceBox = document.getElementById("cmIndiceClasico");
+  const listaIndice = document.getElementById("cmListaIndice");
+  if (!articulo || !listaIndice) return;
+
+  const subtitulos = Array.from(articulo.querySelectorAll("h2"));
+  if (subtitulos.length < 2) {
+    indiceBox.style.display = "none";
+    return;
+  }
+
+  subtitulos.forEach((h2, i) => {
+    const id = "apartado-" + (i + 1);
+    h2.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = h2.textContent;
+    li.appendChild(a);
+    listaIndice.appendChild(li);
+  });
+});
+</script>
+
+<link rel="stylesheet" href="../assets/css/portada.css">
+
+<section class="py-12"></section>
+
+<div class="footer-here"></div>
+<script src="https://codigomillonario.blog/assets/footer.js"></script>
+
+<script src="../assets/menu.js"></script>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>
