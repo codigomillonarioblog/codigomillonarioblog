@@ -112,6 +112,10 @@
               Mundo Millonario
             </a>
 
+            <a href="/blog/hechos-lujos-curiosidades/index.html">
+              Los secretos del lujo
+            </a>
+
             <a href="/blog/biografia-de-millonarios/index.html">
               Biografías de Millonarios
             </a>
@@ -259,7 +263,6 @@
 
       </div>
 
-
       <!-- MUNDO MILLONARIO -->
       <div class="cm-mobile-section">
 
@@ -280,6 +283,10 @@
 
           <a href="/blog/mundo-millonario/index.html">
             Mundo Millonario
+          </a>
+
+          <a href="/blog/hechos-lujos-curiosidades/index.html">
+            Los secretos del lujo
           </a>
 
           <a href="/blog/biografia-de-millonarios/index.html">
@@ -342,9 +349,7 @@
         </button>
       </div>
 
-
     </div>
-
 
     <!-- =====================================================
          OVERLAY
@@ -354,7 +359,6 @@
       class="cm-secciones-overlay"
       id="cmMenuOverlay">
     </div>
-
 
     <!-- PANEL -->
 
