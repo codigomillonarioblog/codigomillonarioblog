@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Organizador Maestro de PDF: Unir, Dividir y Rotar | Código Millonario</title>
+  <meta name="description" content="Une, divide por rangos o ZIP, reordena y gira páginas de PDF gratis en tu navegador. Sin subir documentos a servidores externos.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://codigomillonario.blog/herramientas/unir-y-organizar-pdf.html">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/img/codigo-millonario-medio-digital.png" type="image/png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Código Millonario">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Organizador Maestro de PDF | Código Millonario">
+  <meta property="og:description" content="Unifica, separa y organiza tus PDF en segundos directamente en tu navegador.">
+  <meta property="og:url" content="https://codigomillonario.blog/herramientas/unir-y-organizar-pdf.html">
+  <meta property="og:image" content="https://codigomillonario.blog/assets/png/mentalidad-y-desarrollo-personal.webp">
+  <meta property="og:image:alt" content="Organizador Maestro de PDF de Código Millonario">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@codigomillonarioblog">
+  <meta name="twitter:title" content="Organizador Maestro de PDF | Código Millonario">
+  <meta name="twitter:description" content="Une, divide y rota páginas PDF gratis y 100% en tu navegador.">
+  <meta name="twitter:image" content="https://codigomillonario.blog/assets/png/mentalidad-y-desarrollo-personal.webp">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0826LEMPPY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0826LEMPPY');
+  </script>
+
+  <!-- Tailwind (consistencia con el resto del medio) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Estilos del sitio -->
+  <link rel="stylesheet" href="../../assets/css/portada.css">
+
+  <!-- PDF-LIB para manipulación de PDFs client-side -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <!-- PDF.js para renderizar páginas a canvas/miniaturas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  </script>
+
+  <!-- JSZip para exportación ZIP de imágenes/páginas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Datos estructurados: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Organizador Maestro de PDF",
+    "url": "https://codigomillonario.blog/herramientas/unir-y-organizar-pdf/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Herramienta gratuita para unir, dividir, reordenar y rotar archivos PDF directamente en el navegador.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Código Millonario",
+      "url": "https://codigomillonario.blog/"
+    }
+  }
+  </script>
+
+  <!-- Datos estructurados: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Mis archivos PDF se suben a servidores externos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Unir, dividir, rotar y reordenar se ejecutan localmente en tu navegador usando PDF-LIB, PDF.js y JSZip."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo funciona la extracción por rangos al dividir un PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Escribe páginas sueltas o intervalos separados por comas, por ejemplo 1-3, 5, 7-10, y se generará un nuevo PDF con ese orden exacto."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué hace la opción de separar todo a ZIP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Convierte cada página del documento en un archivo PDF independiente y descarga todos agrupados en un solo ZIP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Los giros y eliminaciones se guardan de forma permanente en el nuevo PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Al pulsar Guardar Nuevo PDF se reconstruye el documento con el orden, las rotaciones y las páginas conservadas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Hay límite de archivos para unir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No hay límite impuesto por la herramienta; el tope práctico depende de la memoria disponible en tu navegador o dispositivo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Funciona con PDFs escaneados o con formularios?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Funciona con PDFs estándar y escaneados. Si un archivo tiene contraseña o restricciones de edición, puede requerir desbloquearlo antes."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Layout único para PDF: índice editorial subrayado + columnas abiertas sin cajas pesadas */
+    .cm-pdf-page {
+      width: min(100% - 32px, 1080px);
+      margin: 0 auto;
+      padding: 36px 0 80px;
+      box-sizing: border-box;
+      font-family: "Open Sans", sans-serif;
+      color: #111111;
+    }
+
+    .cm-pdf-page *,
+    .cm-pdf-page *::before,
+    .cm-pdf-page *::after {
+      box-sizing: border-box;
+    }
+
+    .cm-pdf-hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .cm-pdf-kicker {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #111111;
+      margin-bottom: 10px;
+    }
+
+    .cm-pdf-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(26px, 3.8vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #111111;
+      margin: 0 0 12px;
+    }
+
+    .cm-pdf-lead {
+      font-family: "Open Sans", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #111111;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* Navegación tipo índice editorial (diferente a tabs y barras) */
+    .cm-pdf-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 28px;
+      border-bottom: 1.5px solid #111111;
+      margin-bottom: 32px;
+    }
+
+    .cm-pdf-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 14px 4px;
+      margin-bottom: -1.5px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #111111;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.65;
+    }
+
+    .cm-pdf-tab:hover {
+      opacity: 1;
+    }
+
+    .cm-pdf-tab.active {
+      opacity: 1;
+      border-bottom-color: #111111;
+    }
+
+    .cm-pdf-drop {
+      border: 1.5px dashed #111111;
+      border-radius: 12px;
+      padding: 44px 24px;
+      text-align: center;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .cm-pdf-drop.dragover {
+      border-style: solid;
+      background: #f5f4f0;
+    }
+
+    .cm-pdf-drop-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #111111;
+      margin: 12px 0 6px;
+    }
+
+    .cm-pdf-drop-sub {
+      font-size: 13.5px;
+      color: #111111;
+      margin: 0 0 18px;
+    }
+
+    .cm-pdf-btn-dark {
+      background: #111111;
+      color: #ffffff;
+      border: 1.5px solid #111111;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cm-pdf-btn-dark:hover:not(:disabled) {
+      background: #2b2b2b;
+    }
+
+    .cm-pdf-btn-dark:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .cm-pdf-btn-line {
+      background: transparent;
+      color: #111111;
+      border: 1.5px solid #111111;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cm-pdf-btn-line:hover {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .cm-pdf-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #111111;
+    }
+
+    .cm-pdf-icon-del {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #111111;
+      background: transparent;
+      color: #111111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cm-pdf-icon-del:hover {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .cm-pdf-split-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .cm-pdf-split-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cm-pdf-split-col {
+      border-top: 2px solid #111111;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cm-pdf-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #111111;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111111;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .cm-pdf-org-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 2px solid #111111;
+      border-bottom: 1.5px solid #111111;
+      margin-bottom: 28px;
+    }
+
+    .cm-pdf-mini-btn {
+      border: 1px solid #111111;
+      background: #ffffff;
+      color: #111111;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cm-pdf-mini-btn:hover:not(:disabled) {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .spinner {
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      border-top-color: #ffffff;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* FAQ desplegable centrado, títulos centrados, respuestas a la izquierda */
+    .cm-pdf-faq {
+      max-width: 720px;
+      margin: 64px auto 0;
+    }
+
+    .cm-pdf-faq-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .cm-pdf-faq-kicker {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .cm-pdf-faq-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #111111;
+      margin: 0 0 8px;
+    }
+
+    .cm-pdf-faq-sub {
+      font-family: "Open Sans", sans-serif;
+      font-size: 14.5px;
+      color: #111111;
+      margin: 0;
+    }
+
+    .cm-faq-list {
+      border-top: 1.5px solid #111111;
+    }
+
+    .cm-faq-item {
+      border-bottom: 1px solid #111111;
+    }
+
+    .cm-faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 36px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      font-family: "Montserrat", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #111111;
+    }
+
+    .cm-faq-trigger:hover {
+      opacity: 0.78;
+    }
+
+    .cm-faq-icon {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      color: #111111;
+      transition: transform 0.2s ease;
+    }
+
+    .cm-faq-item.is-open .cm-faq-icon {
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .cm-faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .cm-faq-panel-inner {
+      padding: 0 18px 20px;
+      text-align: left;
+      font-family: "Open Sans", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #111111;
+    }
+
+    .cm-faq-panel-inner p {
+      margin: 0 0 10px;
+    }
+
+    .cm-faq-panel-inner p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div style="height:110px;"></div>
+
+  <main class="cm-pdf-page">
+    <header class="cm-pdf-hero">
+      <span class="cm-pdf-kicker">Herramientas · Código Millonario</span>
+      <h1 class="cm-pdf-title">Organizador Maestro de PDF</h1>
+      <p class="cm-pdf-lead">
+        Unifica, separa y reordena tus documentos en segundos. Todo el procesamiento se realiza de forma local dentro de tu navegador.
+      </p>
+    </header>
+
+    <nav class="cm-pdf-nav" aria-label="Modos del organizador PDF">
+      <button onclick="pdfApp.switchTab('merge')" id="tab-merge" type="button" class="cm-pdf-tab active">
+        <i class="fa-solid fa-object-group"></i> Unir PDF
+      </button>
+      <button onclick="pdfApp.switchTab('split')" id="tab-split" type="button" class="cm-pdf-tab">
+        <i class="fa-solid fa-scissors"></i> Dividir PDF
+      </button>
+      <button onclick="pdfApp.switchTab('organize')" id="tab-organize" type="button" class="cm-pdf-tab">
+        <i class="fa-solid fa-rotate"></i> Organizar y Rotar
+      </button>
+    </nav>
+
+    <!-- Pestaña 1: UNIR PDF -->
+    <section id="section-merge">
+      <div id="merge-dropzone" class="cm-pdf-drop">
+        <i class="fa-solid fa-cloud-arrow-up text-4xl text-[#111111]"></i>
+        <p class="cm-pdf-drop-title">Arrastra y suelta varios archivos PDF aquí</p>
+        <p class="cm-pdf-drop-sub">O selecciona archivos desde tu dispositivo</p>
+        <label class="cm-pdf-btn-dark">
+          Seleccionar Archivos
+          <input type="file" id="merge-file-input" multiple accept="application/pdf" class="hidden" onchange="pdfApp.handleMergeFiles(this.files)">
+        </label>
+      </div>
+
+      <div id="merge-list-container" class="mt-8 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-[#111111]">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#111111]">
+            Archivos Seleccionados (<span id="merge-count">0</span>)
+          </h2>
+          <button onclick="pdfApp.clearMergeFiles()" type="button" class="cm-pdf-btn-line">
+            <i class="fa-solid fa-trash-can"></i> Vaciar Lista
+          </button>
+        </div>
+
+        <div id="merge-file-list" class="max-h-80 overflow-y-auto pr-1"></div>
+
+        <div class="mt-6 flex justify-end">
+          <button id="btn-merge-action" onclick="pdfApp.processMerge()" type="button" class="cm-pdf-btn-dark">
+            <i class="fa-solid fa-file-export"></i> Unir PDFs Ahora
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pestaña 2: DIVIDIR PDF -->
+    <section id="section-split" class="hidden">
+      <div id="split-dropzone" class="cm-pdf-drop">
+        <i class="fa-solid fa-file-circle-plus text-4xl text-[#111111]"></i>
+        <p class="cm-pdf-drop-title">Selecciona un archivo PDF para dividir</p>
+        <p class="cm-pdf-drop-sub">Admite un archivo por operación</p>
+        <label class="cm-pdf-btn-dark">
+          Cargar Documento PDF
+          <input type="file" id="split-file-input" accept="application/pdf" class="hidden" onchange="pdfApp.handleSplitFile(this.files[0])">
+        </label>
+      </div>
+
+      <div id="split-controls-container" class="hidden">
+        <div class="py-4 border-b-2 border-[#111111] flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 border border-[#111111] font-extrabold text-xs text-[#111111]">PDF</span>
+            <div class="min-w-0">
+              <p id="split-filename" class="font-bold text-sm text-[#111111] truncate"></p>
+              <p class="text-xs font-semibold text-[#111111]"><span id="split-page-count">0</span> páginas en total</p>
+            </div>
+          </div>
+          <button onclick="pdfApp.clearSplitFile()" type="button" class="cm-pdf-icon-del" title="Cambiar archivo">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="cm-pdf-split-cols">
+          <div class="cm-pdf-split-col">
+            <div>
+              <h2 class="font-extrabold text-sm uppercase tracking-wide text-[#111111] mb-2">
+                <i class="fa-solid fa-list-ol mr-1"></i> Extraer por Rango Específico
+              </h2>
+              <p class="text-xs text-[#111111] mb-3 leading-relaxed">
+                Especifica números de página o rangos separados por comas. Ej: <code class="border border-[#111111] px-1">1-3, 5, 7-10</code>
+              </p>
+              <input type="text" id="split-range-input" placeholder="Ej: 1-2, 4, 6-8" class="cm-pdf-input">
+            </div>
+            <button onclick="pdfApp.processSplitRange()" type="button" class="cm-pdf-btn-dark w-full mt-4">
+              <i class="fa-solid fa-download"></i> Extraer Rango
+            </button>
+          </div>
+
+          <div class="cm-pdf-split-col">
+            <div>
+              <h2 class="font-extrabold text-sm uppercase tracking-wide text-[#111111] mb-2">
+                <i class="fa-solid fa-boxes-stacked mr-1"></i> Separar Todo en Páginas Individuales
+              </h2>
+              <p class="text-xs text-[#111111] leading-relaxed">
+                Divide el documento en PDFs independientes de una página cada uno y descárgalos agrupados en un ZIP.
+              </p>
+            </div>
+            <button onclick="pdfApp.processSplitAll()" type="button" class="cm-pdf-btn-line w-full mt-4">
+              <i class="fa-solid fa-file-zipper"></i> Extraer Todas a ZIP
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pestaña 3: ORGANIZAR Y ROTAR PDF -->
+    <section id="section-organize" class="hidden">
+      <div id="organize-dropzone" class="cm-pdf-drop">
+        <i class="fa-solid fa-table-cells-large text-4xl text-[#111111]"></i>
+        <p class="cm-pdf-drop-title">Carga un PDF para organizar y girar sus páginas</p>
+        <p class="cm-pdf-drop-sub">Podrás reordenar, girar individualmente o eliminar páginas sobre el fondo limpio</p>
+        <label class="cm-pdf-btn-dark">
+          Cargar Documento
+          <input type="file" id="organize-file-input" accept="application/pdf" class="hidden" onchange="pdfApp.handleOrganizeFile(this.files[0])">
+        </label>
+      </div>
+
+      <div id="organize-workspace" class="hidden">
+        <div class="cm-pdf-org-bar">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="text-sm font-extrabold text-[#111111] flex items-center gap-2">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span id="organize-page-count">0</span> Páginas
+            </span>
+            <button onclick="pdfApp.rotateAllPages(90)" type="button" class="cm-pdf-btn-line">
+              <i class="fa-solid fa-rotate-right"></i> Rotar Todas (+90°)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="pdfApp.clearOrganize()" type="button" class="cm-pdf-btn-line">
+              <i class="fa-solid fa-arrow-left"></i> Cambiar PDF
+            </button>
+            <button id="btn-save-organize" onclick="pdfApp.saveOrganizedPdf()" type="button" class="cm-pdf-btn-dark">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Nuevo PDF
+            </button>
+          </div>
+        </div>
+
+        <div id="pages-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <section class="cm-pdf-faq" aria-label="Preguntas frecuentes sobre PDF">
+      <div class="cm-pdf-faq-header">
+        <span class="cm-pdf-faq-kicker">Preguntas frecuentes</span>
+        <h2 class="cm-pdf-faq-title">Todo lo que debes saber antes de organizar tu PDF</h2>
+        <p class="cm-pdf-faq-sub">Respuestas directas sobre privacidad, rangos, ZIP y exportación.</p>
+      </div>
+
+      <div class="cm-faq-list" id="cmPdfFaq">
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Mis archivos PDF se suben a servidores externos?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>No. Todo el procesamiento se ejecuta dentro de tu navegador mediante PDF-LIB, PDF.js y JSZip.</p>
+              <p>Es práctico para contratos, facturas, propuestas o expedientes internos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Cómo funciona la extracción por rangos al dividir un PDF?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Ingresa números de página o intervalos separados por comas, por ejemplo <strong>1-3, 5, 7-10</strong>, y se generará un nuevo archivo con esas páginas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Qué hace la opción de separar todo a ZIP?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Crea un PDF independiente por cada página y descarga todos agrupados en un solo archivo ZIP.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Los giros y eliminaciones se guardan de forma permanente en el nuevo PDF?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Sí. Al pulsar <strong>Guardar Nuevo PDF</strong> se reconstruye el documento con el orden final, las rotaciones aplicadas y las páginas conservadas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Hay límite de archivos para unir?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>No hay límite fijo por código; el volumen máximo depende de la memoria disponible en tu navegador.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Funciona con PDFs escaneados o protegidos?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Funciona con PDFs estándar y escaneados. Si un documento está cifrado o bloqueado contra edición, deberás desbloquearlo primero.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-[#111111] text-white px-4 py-3 rounded-lg shadow-lg text-sm flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    <i id="toast-icon" class="fa-solid fa-circle-info"></i>
+    <span id="toast-msg">Mensaje de notificación</span>
+  </div>
+
+  <div class="footer-here"></div>
+  <script src="https://codigomillonario.blog/assets/footer.js"></script>
+  <script src="../assets/menu.js"></script>
+
+  <script>
+    const pdfApp = (function () {
+      const state = {
+        activeTab: 'merge',
+        mergeFiles: [],
+        splitFile: null,
+        organizePages: [],
+        organizePdfBytes: null,
+      };
+
+      function init() {
+        setupDragAndDrop('merge-dropzone', handleMergeFiles);
+        setupDragAndDrop('split-dropzone', (files) => files[0] && handleSplitFile(files[0]));
+        setupDragAndDrop('organize-dropzone', (files) => files[0] && handleOrganizeFile(files[0]));
+      }
+
+      function setupDragAndDrop(elementId, callback) {
+        const zone = document.getElementById(elementId);
+        if (!zone) return;
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+          zone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zone.classList.add('dragover');
+          }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+          zone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zone.classList.remove('dragover');
+          }, false);
+        });
+
+        zone.addEventListener('drop', (e) => {
+          const dt = e.dataTransfer;
+          const files = dt.files;
+          if (files && files.length > 0) {
+            callback(files);
+          }
+        }, false);
+      }
+
+      function showToast(message, type = 'info') {
+        const toast = document.getElementById('toast');
+        const msgSpan = document.getElementById('toast-msg');
+        const icon = document.getElementById('toast-icon');
+
+        msgSpan.innerText = message;
+        if (type === 'error') {
+          icon.className = 'fa-solid fa-circle-exclamation text-red-400';
+        } else if (type === 'success') {
+          icon.className = 'fa-solid fa-circle-check text-emerald-400';
+        } else {
+          icon.className = 'fa-solid fa-circle-info text-white';
+        }
+
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0');
+        }, 3500);
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        ['merge', 'split', 'organize'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+          document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+        });
+      }
+
+      async function handleMergeFiles(files) {
+        const validFiles = Array.from(files).filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+        if (validFiles.length === 0) {
+          showToast('Por favor, selecciona archivos PDF válidos.', 'error');
+          return;
+        }
+
+        for (let file of validFiles) {
+          state.mergeFiles.push({
+            id: 'file-' + Math.random().toString(36).substr(2, 9),
+            file: file,
+            size: (file.size / (1024 * 1024)).toFixed(2)
+          });
+        }
+
+        renderMergeList();
+      }
+
+      function renderMergeList() {
+        const container = document.getElementById('merge-list-container');
+        const list = document.getElementById('merge-file-list');
+        const countSpan = document.getElementById('merge-count');
+
+        if (state.mergeFiles.length === 0) {
+          container.classList.add('hidden');
+          return;
+        }
+
+        container.classList.remove('hidden');
+        countSpan.innerText = state.mergeFiles.length;
+
+        list.innerHTML = state.mergeFiles.map((item, index) => `
+          <div class="cm-pdf-row-item">
+            <div class="flex items-center gap-3 overflow-hidden">
+              <span class="text-xs font-extrabold text-[#111111] w-5">${index + 1}.</span>
+              <i class="fa-solid fa-file-pdf text-[#111111] text-lg"></i>
+              <div class="truncate">
+                <p class="text-sm font-bold text-[#111111] truncate">${item.file.name}</p>
+                <p class="text-xs text-[#111111]">${item.size} MB</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="pdfApp.moveMergeFile(${index}, -1)" type="button" ${index === 0 ? 'disabled class="opacity-30"' : ''} class="cm-pdf-mini-btn">
+                <i class="fa-solid fa-arrow-up"></i>
+              </button>
+              <button onclick="pdfApp.moveMergeFile(${index}, 1)" type="button" ${index === state.mergeFiles.length - 1 ? 'disabled class="opacity-30"' : ''} class="cm-pdf-mini-btn">
+                <i class="fa-solid fa-arrow-down"></i>
+              </button>
+              <button onclick="pdfApp.removeMergeFile('${item.id}')" type="button" class="cm-pdf-icon-del" title="Eliminar archivo">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function moveMergeFile(index, direction) {
+        const newIndex = index + direction;
+        if (newIndex < 0 || newIndex >= state.mergeFiles.length) return;
+        const temp = state.mergeFiles[index];
+        state.mergeFiles[index] = state.mergeFiles[newIndex];
+        state.mergeFiles[newIndex] = temp;
+        renderMergeList();
+      }
+
+      function removeMergeFile(id) {
+        state.mergeFiles = state.mergeFiles.filter(item => item.id !== id);
+        renderMergeList();
+      }
+
+      function clearMergeFiles() {
+        state.mergeFiles = [];
+        renderMergeList();
+      }
+
+      async function processMerge() {
+        if (state.mergeFiles.length < 2) {
+          showToast('Añade al menos 2 archivos PDF para poder unirlos.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('btn-merge-action');
+        btn.disabled = true;
+        btn.innerHTML = `<div class="spinner"></div> Uniendo PDFs...`;
+
+        try {
+          const mergedPdf = await PDFLib.PDFDocument.create();
+
+          for (let item of state.mergeFiles) {
+            const arrayBuffer = await item.file.arrayBuffer();
+            const pdf = await PDFLib.PDFDocument.load(arrayBuffer);
+            const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+            copiedPages.forEach(page => mergedPdf.addPage(page));
+          }
+
+          const pdfBytes = await mergedPdf.save();
+          downloadFile(pdfBytes, 'documento_unificado.pdf', 'application/pdf');
+          showToast('PDFs unidos con éxito.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Error al procesar los archivos PDF.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-file-export"></i> Unir PDFs Ahora`;
+        }
+      }
+
+      async function handleSplitFile(file) {
+        if (!file || (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+          showToast('Carga un archivo PDF válido.', 'error');
+          return;
+        }
+
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
+
+          state.splitFile = {
+            file: file,
+            bytes: arrayBuffer,
+            pdfDoc: pdfDoc,
+            pageCount: pdfDoc.getPageCount()
+          };
+
+          document.getElementById('split-filename').innerText = file.name;
+          document.getElementById('split-page-count').innerText = state.splitFile.pageCount;
+          document.getElementById('split-dropzone').classList.add('hidden');
+          document.getElementById('split-controls-container').classList.remove('hidden');
+        } catch (err) {
+          console.error(err);
+          showToast('No se pudo abrir el PDF.', 'error');
+        }
+      }
+
+      function clearSplitFile() {
+        state.splitFile = null;
+        document.getElementById('split-file-input').value = '';
+        document.getElementById('split-range-input').value = '';
+        document.getElementById('split-dropzone').classList.remove('hidden');
+        document.getElementById('split-controls-container').classList.add('hidden');
+      }
+
+      async function processSplitRange() {
+        if (!state.splitFile) return;
+
+        const inputStr = document.getElementById('split-range-input').value.trim();
+        if (!inputStr) {
+          showToast('Ingresa un rango válido (Ej: 1-3, 5).', 'error');
+          return;
+        }
+
+        const pageIndices = parsePageRanges(inputStr, state.splitFile.pageCount);
+        if (pageIndices.length === 0) {
+          showToast('El rango especificado no es válido para este documento.', 'error');
+          return;
+        }
+
+        try {
+          const srcPdf = await PDFLib.PDFDocument.load(state.splitFile.bytes);
+          const newPdf = await PDFLib.PDFDocument.create();
+
+          const copiedPages = await newPdf.copyPages(srcPdf, pageIndices);
+          copiedPages.forEach(p => newPdf.addPage(p));
+
+          const pdfBytes = await newPdf.save();
+          downloadFile(pdfBytes, `extraido_${state.splitFile.file.name}`, 'application/pdf');
+          showToast('Páginas extraídas correctamente.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Error al extraer las páginas.', 'error');
+        }
+      }
+
+      async function processSplitAll() {
+        if (!state.splitFile) return;
+
+        try {
+          const zip = new JSZip();
+          const srcPdf = await PDFLib.PDFDocument.load(state.splitFile.bytes);
+          const total = state.splitFile.pageCount;
+
+          for (let i = 0; i < total; i++) {
+            const singlePdf = await PDFLib.PDFDocument.create();
+            const [page] = await singlePdf.copyPages(srcPdf, [i]);
+            singlePdf.addPage(page);
+            const pdfBytes = await singlePdf.save();
+            zip.file(`pagina_${i + 1}.pdf`, pdfBytes);
+          }
+
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          downloadBlob(zipBlob, `paginas_divididas.zip`);
+          showToast('ZIP generado con todas las páginas.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Error al empaquetar las páginas en ZIP.', 'error');
+        }
+      }
+
+      function parsePageRanges(rangeStr, maxPages) {
+        const indices = new Set();
+        const parts = rangeStr.split(',');
+
+        for (let part of parts) {
+          part = part.trim();
+          if (part.includes('-')) {
+            const [startStr, endStr] = part.split('-');
+            const start = parseInt(startStr, 10);
+            const end = parseInt(endStr, 10);
+            if (!isNaN(start) && !isNaN(end)) {
+              const min = Math.max(1, Math.min(start, end));
+              const max = Math.min(maxPages, Math.max(start, end));
+              for (let i = min; i <= max; i++) {
+                indices.add(i - 1);
+              }
+            }
+          } else {
+            const page = parseInt(part, 10);
+            if (!isNaN(page) && page >= 1 && page <= maxPages) {
+              indices.add(page - 1);
+            }
+          }
+        }
+        return Array.from(indices).sort((a, b) => a - b);
+      }
+
+      async function handleOrganizeFile(file) {
+        if (!file || (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+          showToast('Carga un archivo PDF válido.', 'error');
+          return;
+        }
+
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          state.organizePdfBytes = arrayBuffer;
+
+          const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const numPages = pdfDoc.numPages;
+
+          state.organizePages = [];
+
+          for (let i = 1; i <= numPages; i++) {
+            const page = await pdfDoc.getPage(i);
+            const viewport = page.getViewport({ scale: 1.3 });
+
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+
+            await page.render({ canvasContext: context, viewport: viewport }).promise;
+
+            const pageItem = {
+              id: 'page-' + i + '-' + Math.random().toString(36).substr(2, 5),
+              originalIndex: i - 1,
+              rotation: 0,
+              canvasDataUrl: canvas.toDataURL()
+            };
+
+            state.organizePages.push(pageItem);
+          }
+
+          document.getElementById('organize-page-count').innerText = numPages;
+          document.getElementById('organize-dropzone').classList.add('hidden');
+          document.getElementById('organize-workspace').classList.remove('hidden');
+
+          renderOrganizeGrid();
+        } catch (err) {
+          console.error(err);
+          showToast('Error al procesar la vista previa de páginas.', 'error');
+        }
+      }
+
+      function renderOrganizeGrid() {
+        const grid = document.getElementById('pages-grid');
+        grid.innerHTML = state.organizePages.map((page, idx) => `
+          <div class="flex flex-col items-center relative py-2">
+            <div class="absolute top-4 left-4 bg-[#111827] text-white text-xs px-3 py-1 rounded-md font-bold z-10">
+              Página ${idx + 1}
+            </div>
+
+            <button onclick="pdfApp.removeOrganizePage('${page.id}')" type="button" class="cm-pdf-icon-del absolute top-4 right-4 z-10 bg-white" title="Eliminar esta página">
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+
+            <div class="w-full h-[400px] flex items-center justify-center overflow-hidden my-2 bg-white p-3 border border-[#111111] rounded-xl">
+              <img src="${page.canvasDataUrl}" class="max-h-full max-w-full object-contain transition-transform duration-300" style="transform: rotate(${page.rotation}deg);" alt="Página ${idx + 1}" />
+            </div>
+
+            <div class="flex items-center justify-between gap-2 w-full px-2 pt-2">
+              <div class="flex items-center gap-1.5">
+                <button onclick="pdfApp.rotatePage('${page.id}', -90)" type="button" class="cm-pdf-mini-btn" title="Girar 90° a la Izquierda">
+                  <i class="fa-solid fa-rotate-left"></i> -90°
+                </button>
+                <button onclick="pdfApp.rotatePage('${page.id}', 90)" type="button" class="cm-pdf-mini-btn" title="Girar 90° a la Derecha">
+                  <i class="fa-solid fa-rotate-right"></i> +90°
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="pdfApp.moveOrganizePage(${idx}, -1)" type="button" ${idx === 0 ? 'disabled class="opacity-25 cursor-not-allowed"' : ''} class="cm-pdf-mini-btn" title="Mover antes">
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button onclick="pdfApp.moveOrganizePage(${idx}, 1)" type="button" ${idx === state.organizePages.length - 1 ? 'disabled class="opacity-25 cursor-not-allowed"' : ''} class="cm-pdf-mini-btn" title="Mover después">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function rotatePage(id, angle) {
+        const page = state.organizePages.find(p => p.id === id);
+        if (page) {
+          page.rotation = (page.rotation + angle) % 360;
+          renderOrganizeGrid();
+        }
+      }
+
+      function rotateAllPages(angle) {
+        state.organizePages.forEach(p => {
+          p.rotation = (p.rotation + angle) % 360;
+        });
+        renderOrganizeGrid();
+      }
+
+      function moveOrganizePage(index, direction) {
+        const newIndex = index + direction;
+        if (newIndex < 0 || newIndex >= state.organizePages.length) return;
+        const temp = state.organizePages[index];
+        state.organizePages[index] = state.organizePages[newIndex];
+        state.organizePages[newIndex] = temp;
+        renderOrganizeGrid();
+      }
+
+      function removeOrganizePage(id) {
+        state.organizePages = state.organizePages.filter(p => p.id !== id);
+        document.getElementById('organize-page-count').innerText = state.organizePages.length;
+        renderOrganizeGrid();
+      }
+
+      function clearOrganize() {
+        state.organizePages = [];
+        state.organizePdfBytes = null;
+        document.getElementById('organize-file-input').value = '';
+        document.getElementById('organize-dropzone').classList.remove('hidden');
+        document.getElementById('organize-workspace').classList.add('hidden');
+      }
+
+      async function saveOrganizedPdf() {
+        if (state.organizePages.length === 0) {
+          showToast('No hay páginas para guardar en el PDF.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('btn-save-organize');
+        btn.disabled = true;
+        btn.innerHTML = `<div class="spinner"></div> Guardando...`;
+
+        try {
+          const srcPdf = await PDFLib.PDFDocument.load(state.organizePdfBytes);
+          const newPdf = await PDFLib.PDFDocument.create();
+
+          for (let pageItem of state.organizePages) {
+            const [copiedPage] = await newPdf.copyPages(srcPdf, [pageItem.originalIndex]);
+
+            if (pageItem.rotation !== 0) {
+              const currentAngle = copiedPage.getRotation().angle;
+              copiedPage.setRotation(PDFLib.degrees((currentAngle + pageItem.rotation) % 360));
+            }
+
+            newPdf.addPage(copiedPage);
+          }
+
+          const pdfBytes = await newPdf.save();
+          downloadFile(pdfBytes, 'documento_organizado.pdf', 'application/pdf');
+          showToast('Nuevo PDF guardado correctamente.', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Error al reordenar y guardar el PDF.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Guardar Nuevo PDF`;
+        }
+      }
+
+      function downloadFile(bytes, filename, mimeType) {
+        const blob = new Blob([bytes], { type: mimeType });
+        downloadBlob(blob, filename);
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      return {
+        init,
+        switchTab,
+        handleMergeFiles,
+        moveMergeFile,
+        removeMergeFile,
+        clearMergeFiles,
+        processMerge,
+        handleSplitFile,
+        clearSplitFile,
+        processSplitRange,
+        processSplitAll,
+        handleOrganizeFile,
+        rotatePage,
+        rotateAllPages,
+        moveOrganizePage,
+        removeOrganizePage,
+        clearOrganize,
+        saveOrganizedPdf
+      };
+    })();
+
+    document.addEventListener('DOMContentLoaded', pdfApp.init);
+  </script>
+
+  <!-- Acordeón FAQ -->
+  <script>
+    (function() {
+      const items = document.querySelectorAll('#cmPdfFaq .cm-faq-item');
+      items.forEach((item) => {
+        const btn = item.querySelector('.cm-faq-trigger');
+        const panel = item.querySelector('.cm-faq-panel');
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+          items.forEach((other) => {
+            other.classList.remove('is-open');
+            other.querySelector('.cm-faq-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.cm-faq-panel').style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

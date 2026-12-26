@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Generador de Códigos QR Gratis y Personalizados | Código Millonario</title>
+  <meta name="description" content="Genera códigos QR personalizados de alta resolución en PNG o SVG al instante. Procesamiento local en tu navegador, ideal para negocios, pagos, menús y enlaces.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://codigomillonario.blog/herramientas/generar-codigos-qr.html">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/img/codigo-millonario-medio-digital.png" type="image/png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Código Millonario">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Generador de Códigos QR Gratis | Código Millonario">
+  <meta property="og:description" content="Convierte cualquier enlace o texto en un código QR de alta resolución en PNG o SVG. 100% en tu navegador.">
+  <meta property="og:url" content="https://codigomillonario.blog/herramientas/generar-codigos-qr.html">
+  <meta property="og:image" content="https://codigomillonario.blog/assets/png/mentalidad-y-desarrollo-personal.webp">
+  <meta property="og:image:alt" content="Generador de Códigos QR de Código Millonario">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@codigomillonarioblog">
+  <meta name="twitter:title" content="Generador de Códigos QR Gratis | Código Millonario">
+  <meta name="twitter:description" content="Crea códigos QR personalizados en PNG o SVG al instante sin subir datos a ningún servidor.">
+  <meta name="twitter:image" content="https://codigomillonario.blog/assets/png/mentalidad-y-desarrollo-personal.webp">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0826LEMPPY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0826LEMPPY');
+  </script>
+
+  <!-- Tailwind (consistencia con el resto del medio) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts del medio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos del sitio -->
+  <link rel="stylesheet" href="../../assets/css/portada.css">
+
+  <!-- Librería ligera para códigos QR (100% cliente / navegador) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Datos estructurados: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Generador de Códigos QR Personalizados",
+    "url": "https://codigomillonario.blog/herramientas/generar-codigos-qr/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Herramienta gratuita para generar códigos QR personalizados en formato PNG o SVG directamente en el navegador.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Código Millonario",
+      "url": "https://codigomillonario.blog/"
+    }
+  }
+  </script>
+
+  <!-- Datos estructurados: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Los códigos QR generados tienen vencimiento o límite de escaneos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Al ser códigos QR estáticos generados directamente desde tu enlace o texto, no caducan ni dependen de servidores intermedios para seguir funcionando."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Mis enlaces o datos se envían a algún servidor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Todo el renderizado ocurre de forma local en tu navegador mediante JavaScript."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cuándo conviene descargar en PNG y cuándo en SVG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usa PNG para compartir rápido en web, redes o WhatsApp (600 px o 1200 px), y SVG cuando necesites escalar sin pérdida en imprenta, empaques, vallas o diseño vectorial."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué nivel de corrección de errores debo elegir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El nivel Medio (15%) sirve para la mayoría de usos. Si el QR va a estar en exteriores, etiquetas con roce o superficies irregulares, usa Alto (25%) o Máximo (30%)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué a veces un QR de colores no escanea bien?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Los lectores ópticos necesitan alto contraste entre módulos oscuros y fondo claro. Evita fondos muy saturados, colores invertidos o combinaciones de bajo contraste."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué buenas prácticas aplicar antes de imprimir en un negocio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Respeta siempre una zona blanca limpia alrededor del código, evita estirarlo de forma asimétrica y escanéalo con al menos dos teléfonos distintos."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Elementos sueltos, tipografía moderna y negro sólido; aislado de menú y footer */
+    .cm-qr-page {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+      box-sizing: border-box;
+      font-family: "Open Sans", sans-serif;
+      color: #111111;
+    }
+
+    .cm-qr-page *,
+    .cm-qr-page *::before,
+    .cm-qr-page *::after {
+      box-sizing: border-box;
+    }
+
+    .cm-qr-hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .cm-qr-kicker {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #111111;
+      margin-bottom: 10px;
+    }
+
+    .cm-qr-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(26px, 3.8vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #111111;
+      margin: 0 0 12px;
+    }
+
+    .cm-qr-lead {
+      font-family: "Open Sans", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #111111;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Sin caja contenedora enorme: solo los controles y la vista previa sueltos */
+    .cm-qr-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #111111;
+    }
+
+    @media (min-width: 768px) {
+      .cm-qr-workspace {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+      }
+    }
+
+    .cm-qr-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cm-qr-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .cm-qr-group label {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      color: #111111;
+    }
+
+    .cm-qr-input,
+    .cm-qr-select {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: #ffffff;
+      border: 1.5px solid #111111;
+      border-radius: 8px;
+      font-family: "Open Sans", sans-serif;
+      font-size: 15px;
+      color: #111111;
+      outline: none;
+    }
+
+    .cm-qr-input:focus,
+    .cm-qr-select:focus {
+      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
+    }
+
+    .cm-qr-colors-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .cm-qr-colors-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cm-qr-color-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #ffffff;
+      border: 1.5px solid #111111;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: "Open Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .cm-qr-color-picker input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      background: none;
+      padding: 0;
+    }
+
+    .cm-qr-color-picker input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .cm-qr-color-picker input[type="color"]::-webkit-color-swatch {
+      border: 1px solid #111111;
+      border-radius: 6px;
+    }
+
+    .cm-qr-clear-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cm-qr-btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #111111;
+      background-color: transparent;
+      color: #111111;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+    }
+
+    .cm-qr-btn-danger:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    .cm-qr-preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+    }
+
+    .cm-qr-canvas-box {
+      background: #ffffff;
+      padding: 14px;
+      border: 1.5px solid #111111;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      width: 100%;
+      max-width: 256px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .cm-qr-canvas-box canvas,
+    .cm-qr-canvas-box img {
+      max-width: 100%;
+      height: auto !important;
+      display: block;
+    }
+
+    .cm-qr-actions {
+      width: 100%;
+      max-width: 256px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cm-qr-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cm-qr-btn-primary {
+      background-color: #111111;
+      color: #ffffff;
+      border: 1.5px solid #111111;
+    }
+
+    .cm-qr-btn-primary:hover {
+      background-color: #2b2b2b;
+    }
+
+    .cm-qr-btn-secondary {
+      background-color: transparent;
+      border: 1.5px solid #111111;
+      color: #111111;
+    }
+
+    .cm-qr-btn-secondary:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    /* FAQ desplegable centrado, con ancho controlado y títulos centrados */
+    .cm-qr-faq {
+      max-width: 720px;
+      margin: 56px auto 0;
+    }
+
+    .cm-qr-faq-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .cm-qr-faq-kicker {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .cm-qr-faq-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #111111;
+      margin: 0 0 8px;
+    }
+
+    .cm-qr-faq-sub {
+      font-family: "Open Sans", sans-serif;
+      font-size: 14.5px;
+      color: #111111;
+      margin: 0;
+    }
+
+    .cm-faq-list {
+      border-top: 1.5px solid #111111;
+    }
+
+    .cm-faq-item {
+      border-bottom: 1px solid #111111;
+    }
+
+    .cm-faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 36px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      font-family: "Montserrat", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #111111;
+    }
+
+    .cm-faq-trigger:hover {
+      opacity: 0.78;
+    }
+
+    .cm-faq-icon {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      color: #111111;
+      transition: transform 0.2s ease;
+    }
+
+    .cm-faq-item.is-open .cm-faq-icon {
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .cm-faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .cm-faq-panel-inner {
+      padding: 0 18px 20px;
+      text-align: left;
+      font-family: "Open Sans", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #111111;
+    }
+
+    .cm-faq-panel-inner p {
+      margin: 0 0 10px;
+    }
+
+    .cm-faq-panel-inner p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div style="height:110px;"></div>
+
+  <main class="cm-qr-page">
+    <header class="cm-qr-hero">
+      <span class="cm-qr-kicker">Herramientas · Código Millonario</span>
+      <h1 class="cm-qr-title">Generador de Códigos QR Personalizados</h1>
+      <p class="cm-qr-lead">
+        Convierte cualquier enlace, cobro o texto en un código QR de alta resolución al instante. Todo se procesa en tu navegador sin subir archivos a ningún servidor.
+      </p>
+    </header>
+
+    <section class="cm-qr-workspace" aria-label="Generador de códigos QR">
+      <div class="cm-qr-controls">
+        <div class="cm-qr-group">
+          <label for="qrInputText">Contenido o Enlace (URL)</label>
+          <input type="text" id="qrInputText" class="cm-qr-input" placeholder="Escribe tu enlace o texto aquí..." value="" autocomplete="off">
+        </div>
+
+        <div class="cm-qr-colors-row">
+          <div class="cm-qr-group">
+            <label for="qrColorDark">Color de Módulos</label>
+            <div class="cm-qr-color-picker">
+              <input type="color" id="qrColorDark" value="#000000">
+              <span id="qrColorDarkHex">#000000</span>
+            </div>
+          </div>
+          <div class="cm-qr-group">
+            <label for="qrColorLight">Color de Fondo</label>
+            <div class="cm-qr-color-picker">
+              <input type="color" id="qrColorLight" value="#ffffff">
+              <span id="qrColorLightHex">#FFFFFF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-qr-group">
+          <label for="qrSize">Resolución / Tamaño de Salida</label>
+          <select id="qrSize" class="cm-qr-select">
+            <option value="300">300 x 300 px (Estándar Web)</option>
+            <option value="600" selected>600 x 600 px (Alta Definición)</option>
+            <option value="1200">1200 x 1200 px (Imprenta / Alta Resolución)</option>
+          </select>
+        </div>
+
+        <div class="cm-qr-group">
+          <label for="qrCorrection">Nivel de Corrección de Errores</label>
+          <select id="qrCorrection" class="cm-qr-select">
+            <option value="L">Bajo (7% recuperable)</option>
+            <option value="M" selected>Medio (15% recuperable)</option>
+            <option value="Q">Alto (25% recuperable)</option>
+            <option value="H">Máximo (30% recuperable)</option>
+          </select>
+        </div>
+
+        <div class="cm-qr-clear-row">
+          <button type="button" id="qrBtnClear" class="cm-qr-btn-danger" title="Vaciar Contenido">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+            Limpiar campo
+          </button>
+        </div>
+      </div>
+
+      <div class="cm-qr-preview-area">
+        <div class="cm-qr-canvas-box" id="qrCodeContainer" aria-live="polite"></div>
+
+        <div class="cm-qr-actions">
+          <button type="button" id="qrBtnDownloadPng" class="cm-qr-btn cm-qr-btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            Descargar Imagen PNG
+          </button>
+
+          <button type="button" id="qrBtnDownloadSvg" class="cm-qr-btn cm-qr-btn-secondary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            Descargar Vector SVG
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-qr-faq" aria-label="Preguntas frecuentes sobre códigos QR">
+      <div class="cm-qr-faq-header">
+        <span class="cm-qr-faq-kicker">Preguntas frecuentes</span>
+        <h2 class="cm-qr-faq-title">Todo lo que debes saber antes de imprimir o compartir tu QR</h2>
+        <p class="cm-qr-faq-sub">Respuestas directas sobre validez, privacidad, formatos y lectura en cámara.</p>
+      </div>
+
+      <div class="cm-faq-list" id="cmQrFaq">
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Los códigos QR generados tienen vencimiento o límite de escaneos?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>No. La herramienta genera códigos QR estáticos que codifican directamente tu enlace o texto, por lo que no caducan ni dependen de un servidor de redirección para seguir activos.</p>
+              <p>Lo único que debes cuidar es que el destino final (tu web, catálogo, formulario o enlace de pago) siga funcionando con el tiempo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Mis enlaces, textos o datos se envían a algún servidor?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>No. Todo el cálculo y el dibujo del código QR se ejecutan de forma local dentro de tu navegador mediante JavaScript.</p>
+              <p>Eso lo hace práctico para borradores internos, enlaces privados de clientes o pruebas previas a publicar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Cuándo conviene descargar en PNG y cuándo en SVG?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p><strong>PNG:</strong> ideal para envíos rápidos por WhatsApp, presentaciones, correos o inserciones web (600 px o 1200 px).</p>
+              <p><strong>SVG:</strong> recomendado cuando el código irá en piezas gráficas, tarjetas, empaques, lonas o rotulación donde necesitas escalar sin perder nitidez en los bordes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Qué nivel de corrección de errores debo elegir?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p><strong>Medio (15%)</strong> es el punto equilibrado para la mayoría de enlaces y pantallas. <strong>Bajo (7%)</strong> sirve para URLs cortas en superficies limpias.</p>
+              <p><strong>Alto (25%)</strong> o <strong>Máximo (30%)</strong> convienen cuando el código estará expuesto a roces, humedad, dobleces o impresiones pequeñas.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Por qué a veces un QR personalizado no escanea a la primera?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>La causa más común es el bajo contraste entre módulos y fondo, o invertir colores (módulos claros sobre fondo oscuro), algo que algunos lectores no interpretan bien.</p>
+              <p>También influye la densidad: un enlace demasiado largo genera módulos diminutos. Acortar parámetros innecesarios mejora la lectura.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Qué buenas prácticas aplicar antes de imprimir en un negocio?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Respeta siempre una zona blanca limpia alrededor del código (margen de quietud), evita estirarlo de forma asimétrica y escanéalo con al menos dos teléfonos distintos.</p>
+              <p>Si es para cobros o reservas, verifica que el enlace abra sin pedir inicios de sesión rotos en el navegador móvil.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-here"></div>
+  <script src="https://codigomillonario.blog/assets/footer.js"></script>
+  <script src="../assets/menu.js"></script>
+
+  <!-- Lógica del generador (idéntica a la original) -->
+  <script>
+    (function() {
+      const qrInputText = document.getElementById('qrInputText');
+      const qrColorDark = document.getElementById('qrColorDark');
+      const qrColorLight = document.getElementById('qrColorLight');
+      const qrColorDarkHex = document.getElementById('qrColorDarkHex');
+      const qrColorLightHex = document.getElementById('qrColorLightHex');
+      const qrSize = document.getElementById('qrSize');
+      const qrCorrection = document.getElementById('qrCorrection');
+      const qrContainer = document.getElementById('qrCodeContainer');
+      const qrBtnClear = document.getElementById('qrBtnClear');
+      const qrBtnDownloadPng = document.getElementById('qrBtnDownloadPng');
+      const qrBtnDownloadSvg = document.getElementById('qrBtnDownloadSvg');
+
+      let qrcodeObj = null;
+
+      const getCorrectLevel = (level) => {
+        switch(level) {
+          case 'L': return QRCode.CorrectLevel.L;
+          case 'M': return QRCode.CorrectLevel.M;
+          case 'Q': return QRCode.CorrectLevel.Q;
+          case 'H': return QRCode.CorrectLevel.H;
+          default: return QRCode.CorrectLevel.M;
+        }
+      };
+
+      function renderQR() {
+        const text = qrInputText.value.trim() || 'https://';
+        const size = parseInt(qrSize.value, 10);
+
+        qrContainer.innerHTML = '';
+
+        qrcodeObj = new QRCode(qrContainer, {
+          text: text,
+          width: size,
+          height: size,
+          colorDark: qrColorDark.value,
+          colorLight: qrColorLight.value,
+          correctLevel: getCorrectLevel(qrCorrection.value)
+        });
+      }
+
+      qrInputText.addEventListener('input', renderQR);
+      qrColorDark.addEventListener('input', (e) => {
+        qrColorDarkHex.textContent = e.target.value.toUpperCase();
+        renderQR();
+      });
+      qrColorLight.addEventListener('input', (e) => {
+        qrColorLightHex.textContent = e.target.value.toUpperCase();
+        renderQR();
+      });
+      qrSize.addEventListener('change', renderQR);
+      qrCorrection.addEventListener('change', renderQR);
+
+      qrBtnClear.addEventListener('click', () => {
+        qrInputText.value = '';
+        renderQR();
+        qrInputText.focus();
+      });
+
+      qrBtnDownloadPng.addEventListener('click', () => {
+        const img = qrContainer.querySelector('img');
+        const canvas = qrContainer.querySelector('canvas');
+        let imageSrc = '';
+
+        if (canvas) {
+          imageSrc = canvas.toDataURL('image/png');
+        } else if (img) {
+          imageSrc = img.src;
+        }
+
+        if (imageSrc) {
+          const a = document.createElement('a');
+          a.download = 'codigo-qr.png';
+          a.href = imageSrc;
+          a.click();
+        }
+      });
+
+      qrBtnDownloadSvg.addEventListener('click', () => {
+        const canvas = qrContainer.querySelector('canvas');
+        const img = qrContainer.querySelector('img');
+        let dataUrl = '';
+
+        if (canvas) {
+          dataUrl = canvas.toDataURL('image/png');
+        } else if (img) {
+          dataUrl = img.src;
+        }
+
+        if (!dataUrl) return;
+
+        const size = parseInt(qrSize.value, 10);
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+          <rect width="100%" height="100%" fill="${qrColorLight.value}"/>
+          <image width="100%" height="100%" xlink:href="${dataUrl}"/>
+        </svg>`;
+
+        const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.download = 'codigo-qr.svg';
+        a.href = url;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 100);
+      });
+
+      renderQR();
+    })();
+  </script>
+
+  <!-- Acordeón FAQ -->
+  <script>
+    (function() {
+      const items = document.querySelectorAll('#cmQrFaq .cm-faq-item');
+      items.forEach((item) => {
+        const btn = item.querySelector('.cm-faq-trigger');
+        const panel = item.querySelector('.cm-faq-panel');
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+          items.forEach((other) => {
+            other.classList.remove('is-open');
+            other.querySelector('.cm-faq-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.cm-faq-panel').style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

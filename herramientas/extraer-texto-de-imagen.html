@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Extractor de Texto de Imagen (OCR) Gratis | Código Millonario</title>
+  <meta name="description" content="Extrae texto de imágenes, capturas, facturas o notas en español, inglés, portugués y francés. Procesamiento local con OCR en tu navegador.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://codigomillonario.blog/herramientas/extraer-texto-de-imagen.html">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../../assets/img/codigo-millonario-medio-digital.png" type="image/png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Código Millonario">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Extractor de Texto de Imagen (OCR) | Código Millonario">
+  <meta property="og:description" content="Convierte fotos, facturas y capturas en texto editable al instante sin subir archivos a ningún servidor.">
+  <meta property="og:url" content="https://codigomillonario.blog/herramientas/extraer-texto-de-imagen.html">
+  <meta property="og:image" content="https://codigomillonario.blog/assets/png/mentalidad-y-desarrollo-personal.webp">
+  <meta property="og:image:alt" content="Extractor de Texto de Imagen de Código Millonario">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@codigomillonarioblog">
+  <meta name="twitter:title" content="Extractor de Texto de Imagen (OCR) | Código Millonario">
+  <meta name="twitter:description" content="Extrae texto de imágenes gratis y 100% en tu navegador.">
+  <meta name="twitter:image" content="https://codigomillonario.blog/assets/png/mentalidad-y-desarrollo-personal.webp">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0826LEMPPY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0826LEMPPY');
+  </script>
+
+  <!-- Tailwind (consistencia con el resto del medio) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Estilos del sitio -->
+  <link rel="stylesheet" href="../../assets/css/portada.css">
+
+  <!-- Tesseract.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- Datos estructurados: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Extractor de Texto de Imagen (OCR)",
+    "url": "https://codigomillonario.blog/herramientas/extraer-texto-de-imagen/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "description": "Herramienta gratuita para extraer texto de imágenes mediante OCR directamente en el navegador.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Código Millonario",
+      "url": "https://codigomillonario.blog/"
+    }
+  }
+  </script>
+
+  <!-- Datos estructurados: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Mis imágenes o documentos se suben a un servidor externo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. El preprocesado y el reconocimiento OCR se ejecutan localmente en tu navegador con Tesseract.js."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué tipos de imágenes dan mejores resultados en OCR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Capturas nítidas, escaneos rectos y fotos bien iluminadas con contraste claro entre letras y fondo. Evita desenfoques, sombras fuertes o inclinaciones extremas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Funciona con texto escrito a mano?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Puede reconocer caligrafía muy legible y ordenada, pero su precisión más alta está en tipografía impresa, facturas, recibos, libros y capturas de pantalla."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué idiomas soporta este extractor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Español, inglés, portugués y francés. Elegir el idioma correcto antes de procesar mejora acentos, caracteres especiales y vocabulario."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Por qué tarda un poco la primera vez que proceso?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Porque el navegador descarga e inicializa el modelo de idioma del motor OCR. Las siguientes ejecuciones suelen sentirse más ágiles."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Puedo editar el texto después de extraerlo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Una vez extraído, puedes revisar, corregir o copiar el resultado directamente desde el área de texto."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Layout distinto al QR: barra horizontal de control + columnas abiertas con línea superior */
+    .cm-ocr-page {
+      width: min(100% - 32px, 1020px);
+      margin: 0 auto;
+      padding: 36px 0 76px;
+      box-sizing: border-box;
+      font-family: "Open Sans", sans-serif;
+      color: #111111;
+    }
+
+    .cm-ocr-page *,
+    .cm-ocr-page *::before,
+    .cm-ocr-page *::after {
+      box-sizing: border-box;
+    }
+
+    .cm-ocr-hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .cm-ocr-kicker {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #111111;
+      margin-bottom: 10px;
+    }
+
+    .cm-ocr-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(26px, 3.8vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #111111;
+      margin: 0 0 12px;
+    }
+
+    .cm-ocr-lead {
+      font-family: "Open Sans", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #111111;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cm-ocr-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 2px solid #111111;
+      border-bottom: 1px solid #111111;
+    }
+
+    .cm-ocr-lang {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cm-ocr-lang label {
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    .cm-ocr-select {
+      height: 40px;
+      padding: 0 14px;
+      background: #ffffff;
+      color: #111111;
+      border: 1.5px solid #111111;
+      border-radius: 8px;
+      font-family: "Open Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .cm-ocr-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .cm-ocr-btn-clear {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid #111111;
+      background: transparent;
+      color: #111111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cm-ocr-btn-clear:hover {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .cm-ocr-btn-run {
+      height: 40px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1.5px solid #111111;
+      background: #111111;
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cm-ocr-btn-run:hover:not(:disabled) {
+      background: #2b2b2b;
+    }
+
+    .cm-ocr-btn-run:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .cm-ocr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 28px;
+      padding-bottom: 44px;
+      border-bottom: 1.5px solid #111111;
+      align-items: stretch;
+    }
+
+    @media (max-width: 768px) {
+      .cm-ocr-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .cm-ocr-col-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #111111;
+      margin: 0 0 12px;
+    }
+
+    .cm-ocr-dropzone {
+      min-height: 300px;
+      height: calc(100% - 28px);
+      border: 1.5px dashed #111111;
+      border-radius: 10px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+    }
+
+    .cm-ocr-dropzone.is-dragover {
+      background: #f5f4f0;
+      border-style: solid;
+    }
+
+    .cm-ocr-dropzone svg {
+      width: 44px;
+      height: 44px;
+      color: #111111;
+      margin-bottom: 12px;
+    }
+
+    .cm-ocr-dropzone p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #111111;
+      margin: 0;
+    }
+
+    .cm-ocr-preview {
+      display: none;
+      min-height: 300px;
+      height: calc(100% - 28px);
+      border: 1.5px solid #111111;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cm-ocr-preview img {
+      max-width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cm-ocr-result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .cm-ocr-copy {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #111111;
+      background: transparent;
+      color: #111111;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+    }
+
+    .cm-ocr-copy:hover {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .cm-ocr-textarea {
+      width: 100%;
+      min-height: 300px;
+      padding: 14px;
+      border: 1.5px solid #111111;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #111111;
+      font-family: "Open Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+    }
+
+    .cm-ocr-textarea:focus {
+      box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.12);
+    }
+
+    .cm-ocr-progress {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .cm-ocr-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .cm-ocr-progress-track {
+      width: 100%;
+      height: 7px;
+      border: 1px solid #111111;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .cm-ocr-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #111111;
+      transition: width 0.2s ease;
+    }
+
+    /* FAQ desplegable centrado, títulos centrados, contenido alineado a la izquierda */
+    .cm-ocr-faq {
+      max-width: 720px;
+      margin: 56px auto 0;
+    }
+
+    .cm-ocr-faq-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .cm-ocr-faq-kicker {
+      display: block;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #111111;
+      margin-bottom: 6px;
+    }
+
+    .cm-ocr-faq-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #111111;
+      margin: 0 0 8px;
+    }
+
+    .cm-ocr-faq-sub {
+      font-family: "Open Sans", sans-serif;
+      font-size: 14.5px;
+      color: #111111;
+      margin: 0;
+    }
+
+    .cm-faq-list {
+      border-top: 1.5px solid #111111;
+    }
+
+    .cm-faq-item {
+      border-bottom: 1px solid #111111;
+    }
+
+    .cm-faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 36px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      font-family: "Montserrat", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #111111;
+    }
+
+    .cm-faq-trigger:hover {
+      opacity: 0.78;
+    }
+
+    .cm-faq-icon {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: "Montserrat", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      color: #111111;
+      transition: transform 0.2s ease;
+    }
+
+    .cm-faq-item.is-open .cm-faq-icon {
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .cm-faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .cm-faq-panel-inner {
+      padding: 0 18px 20px;
+      text-align: left;
+      font-family: "Open Sans", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #111111;
+    }
+
+    .cm-faq-panel-inner p {
+      margin: 0 0 10px;
+    }
+
+    .cm-faq-panel-inner p:last-child {
+      margin-bottom: 0;
+    }
+
+    #file-input {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div style="height:110px;"></div>
+
+  <main class="cm-ocr-page">
+    <header class="cm-ocr-hero">
+      <span class="cm-ocr-kicker">Herramientas · Código Millonario</span>
+      <h1 class="cm-ocr-title">Convertidor de Imagen a Texto</h1>
+      <p class="cm-ocr-lead">
+        Extrae texto de fotos, capturas, facturas o notas con motor OCR local. Gratis y directo en tu navegador.
+      </p>
+    </header>
+
+    <section class="cm-ocr-bar" aria-label="Controles del extractor">
+      <div class="cm-ocr-lang">
+        <label for="language-select">Idioma:</label>
+        <select id="language-select" class="cm-ocr-select">
+          <option value="spa">Español</option>
+          <option value="eng">Inglés</option>
+          <option value="por">Portugués</option>
+          <option value="fra">Francés</option>
+        </select>
+      </div>
+
+      <div class="cm-ocr-actions">
+        <button id="clear-btn" type="button" class="cm-ocr-btn-clear" style="display: none;" title="Vaciar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/>
+          </svg>
+        </button>
+        <button id="process-btn" type="button" class="cm-ocr-btn-run" disabled>Procesar Imagen</button>
+      </div>
+    </section>
+
+    <section class="cm-ocr-grid" aria-label="Área de trabajo OCR">
+      <div>
+        <h2 class="cm-ocr-col-title">Imagen origen</h2>
+        <div id="dropzone-box" class="cm-ocr-dropzone">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+          </svg>
+          <p>Arrastra tu imagen aquí o<br><strong>Seleccionar Imagen</strong></p>
+          <input type="file" id="file-input" accept="image/png, image/jpeg, image/webp, image/bmp">
+        </div>
+
+        <div id="preview-container" class="cm-ocr-preview">
+          <img id="image-preview" src="" alt="Previsualización">
+        </div>
+      </div>
+
+      <div>
+        <div class="cm-ocr-result-head">
+          <h2 class="cm-ocr-col-title" style="margin:0;">Texto extraído</h2>
+          <button id="copy-btn" type="button" class="cm-ocr-copy" style="display: none;">Copiar Texto</button>
+        </div>
+
+        <textarea id="text-output" class="cm-ocr-textarea" placeholder="El texto reconocido aparecerá aquí..." readonly></textarea>
+
+        <div id="progress-container" class="cm-ocr-progress">
+          <div class="cm-ocr-progress-meta">
+            <span id="progress-text">Iniciando...</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="cm-ocr-progress-track">
+            <div id="progress-bar-fill" class="cm-ocr-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-ocr-faq" aria-label="Preguntas frecuentes sobre OCR">
+      <div class="cm-ocr-faq-header">
+        <span class="cm-ocr-faq-kicker">Preguntas frecuentes</span>
+        <h2 class="cm-ocr-faq-title">Todo lo que debes saber antes de extraer texto</h2>
+        <p class="cm-ocr-faq-sub">Respuestas directas sobre privacidad, precisión, idiomas y edición.</p>
+      </div>
+
+      <div class="cm-faq-list" id="cmOcrFaq">
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Mis imágenes o documentos se suben a un servidor externo?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>No. Tanto la mejora de contraste previa como el reconocimiento óptico de caracteres corren dentro de tu navegador con Tesseract.js.</p>
+              <p>Es ideal para facturas internas, recibos, capturas de trabajo o notas que no quieres enviar a terceros.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Qué tipos de imágenes dan mejores resultados?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Capturas nítidas, documentos escaneados de frente y fotografías con iluminación pareja.</p>
+              <p>Evita fotos movidas, reflejos sobre vidrio o fondos con texturas que se confundan con los trazos.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Funciona con texto escrito a mano?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Puede leer letra imprenta o manuscrita muy clara, pero su mayor precisión está en tipografía impresa, tablas, libros y capturas digitales.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Qué idiomas soporta esta herramienta?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Español, inglés, portugués y francés. Seleccionar el idioma correcto antes de procesar reduce errores en tildes, eñes y términos propios.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Por qué tarda un poco la primera lectura?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>La primera vez que eliges un idioma se carga el paquete de reconocimiento en caché local. Después suele responder más rápido.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cm-faq-item">
+          <button type="button" class="cm-faq-trigger" aria-expanded="false">
+            <span>¿Puedo corregir el resultado antes de copiarlo?</span>
+            <span class="cm-faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="cm-faq-panel">
+            <div class="cm-faq-panel-inner">
+              <p>Sí. El área de texto es editable: ajusta saltos de línea, cifras o nombres y luego usa el botón <strong>Copiar Texto</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="processing-canvas" style="display:none;"></canvas>
+
+  <div class="footer-here"></div>
+  <script src="https://codigomillonario.blog/assets/footer.js"></script>
+  <script src="../assets/menu.js"></script>
+
+  <!-- Lógica OCR (idéntica a la original) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const dropzoneBox = document.getElementById('dropzone-box');
+      const fileInput = document.getElementById('file-input');
+      const previewContainer = document.getElementById('preview-container');
+      const imagePreview = document.getElementById('image-preview');
+
+      const processBtn = document.getElementById('process-btn');
+      const clearBtn = document.getElementById('clear-btn');
+      const copyBtn = document.getElementById('copy-btn');
+
+      const languageSelect = document.getElementById('language-select');
+      const textOutput = document.getElementById('text-output');
+
+      const progressContainer = document.getElementById('progress-container');
+      const progressText = document.getElementById('progress-text');
+      const progressPercent = document.getElementById('progress-percent');
+      const progressBarFill = document.getElementById('progress-bar-fill');
+      const processingCanvas = document.getElementById('processing-canvas');
+
+      let selectedFile = null;
+
+      dropzoneBox.addEventListener('click', () => fileInput.click());
+
+      dropzoneBox.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzoneBox.classList.add('is-dragover');
+      });
+
+      dropzoneBox.addEventListener('dragleave', () => {
+        dropzoneBox.classList.remove('is-dragover');
+      });
+
+      dropzoneBox.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzoneBox.classList.remove('is-dragover');
+        if (e.dataTransfer.files.length > 0) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+          handleFile(e.target.files[0]);
+        }
+      });
+
+      function handleFile(file) {
+        if (!file.type.startsWith('image/')) {
+          alert('Por favor, selecciona un archivo de imagen válido.');
+          return;
+        }
+
+        selectedFile = file;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          imagePreview.src = e.target.result;
+          dropzoneBox.style.display = 'none';
+          previewContainer.style.display = 'flex';
+          processBtn.disabled = false;
+          clearBtn.style.display = 'inline-flex';
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function preprocessImage(imgElement) {
+        return new Promise((resolve) => {
+          const canvas = processingCanvas;
+          const ctx = canvas.getContext('2d');
+
+          const scale = 2;
+          canvas.width = imgElement.naturalWidth * scale;
+          canvas.height = imgElement.naturalHeight * scale;
+
+          ctx.drawImage(imgElement, 0, 0, canvas.width, canvas.height);
+
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imgData.data;
+
+          for (let i = 0; i < data.length; i += 4) {
+            const avg = (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114);
+            data[i]     = avg;
+            data[i + 1] = avg;
+            data[i + 2] = avg;
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          resolve(canvas.toDataURL('image/png'));
+        });
+      }
+
+      processBtn.addEventListener('click', async () => {
+        if (!selectedFile) return;
+
+        processBtn.disabled = true;
+        progressContainer.style.display = 'block';
+        textOutput.value = '';
+        copyBtn.style.display = 'none';
+
+        try {
+          progressText.textContent = 'Optimizando imagen...';
+          progressPercent.textContent = '10%';
+          progressBarFill.style.width = '10%';
+
+          const processedImageUrl = await preprocessImage(imagePreview);
+
+          const language = languageSelect.value;
+          const worker = await Tesseract.createWorker(language, 1, {
+            logger: (m) => {
+              if (m.status === 'recognizing text') {
+                const pct = Math.round(m.progress * 90) + 10;
+                progressText.textContent = 'Reconociendo texto con OCR...';
+                progressPercent.textContent = `${pct}%`;
+                progressBarFill.style.width = `${pct}%`;
+              }
+            }
+          });
+
+          await worker.setParameters({
+            tessedit_pageseg_mode: Tesseract.PSM.AUTO,
+          });
+
+          const ret = await worker.recognize(processedImageUrl);
+          textOutput.value = ret.data.text.trim();
+
+          await worker.terminate();
+
+          progressText.textContent = 'Proceso completado con éxito';
+          progressPercent.textContent = '100%';
+          progressBarFill.style.width = '100%';
+
+          if (ret.data.text.trim().length > 0) {
+            copyBtn.style.display = 'inline-flex';
+          }
+        } catch (error) {
+          console.error(error);
+          alert('Ocurrió un error al procesar la imagen.');
+          progressText.textContent = 'Error en el procesamiento';
+        } finally {
+          processBtn.disabled = false;
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        selectedFile = null;
+        fileInput.value = '';
+        imagePreview.src = '';
+        textOutput.value = '';
+        dropzoneBox.style.display = 'flex';
+        previewContainer.style.display = 'none';
+        processBtn.disabled = true;
+        clearBtn.style.display = 'none';
+        copyBtn.style.display = 'none';
+        progressContainer.style.display = 'none';
+        progressBarFill.style.width = '0%';
+      });
+
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(textOutput.value).then(() => {
+          const originalText = copyBtn.textContent;
+          copyBtn.textContent = '¡Copiado!';
+          setTimeout(() => {
+            copyBtn.textContent = originalText;
+          }, 2000);
+        });
+      });
+    });
+  </script>
+
+  <!-- Acordeón FAQ -->
+  <script>
+    (function() {
+      const items = document.querySelectorAll('#cmOcrFaq .cm-faq-item');
+      items.forEach((item) => {
+        const btn = item.querySelector('.cm-faq-trigger');
+        const panel = item.querySelector('.cm-faq-panel');
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+          items.forEach((other) => {
+            other.classList.remove('is-open');
+            other.querySelector('.cm-faq-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.cm-faq-panel').style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            panel.style.maxHeight = panel.scrollHeight + 'px';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
