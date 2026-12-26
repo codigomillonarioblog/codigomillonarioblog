@@ -47,18 +47,16 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Google Fonts Poppins -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-
   <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <!-- Playfair Display -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos del sitio -->
+  <link rel="stylesheet" href="../assets/css/portada.css">
 
   <!-- Datos estructurados -->
   <script src="/assets/schema-articulos.js" defer></script>
-
 </head>
 
 <body>
@@ -101,7 +99,7 @@
       </div>
 
       <div class="cm-dict-stats" id="cmDictStats">
-        Mostrando <span id="cmDictCount">5</span> términos del diccionario
+        Mostrando <span id="cmDictCount">0</span> términos del diccionario
       </div>
 
     </div>
@@ -548,16 +546,6 @@
   </a>
   <p class="cm-dict-result-desc">
     Indicador que mide la rentabilidad que obtiene una empresa sobre su patrimonio contable.
-  </p>
-</article>
-
-<article class="cm-dict-result">
-  <a href="../diccionario/retorno-sobre-la-inversion-roi.html" class="cm-dict-link">
-    <div class="cm-dict-cite">Código Millonario · Diccionario financiero</div>
-    <h2 class="cm-dict-result-title">¿Qué es el retorno sobre la inversión (ROI)? Definición y fórmula</h2>
-  </a>
-  <p class="cm-dict-result-desc">
-    Indicador que relaciona la ganancia o pérdida neta obtenida con el costo de una inversión.
   </p>
 </article>
 
@@ -1188,7 +1176,7 @@
     align-items: center;
     width: 100%;
     height: 56px;
-    background: transparent;
+    background: #ffffff;
     border: 1.5px solid #c8c8c8;
     border-radius: 999px;
     padding: 0 8px 0 22px;
@@ -1405,8 +1393,10 @@
     color: #ffffff;
   }
 
+  /* Paginación fija: 1 ... [2 números en el medio] ... último */
   .cm-dict-pagination {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
     gap: 6px;
@@ -1416,33 +1406,57 @@
     overflow-anchor: none;
   }
 
-  .cm-dpage-btn {
+  .cm-dpage-btn,
+  .cm-dpage-ellipsis {
     min-width: 34px;
     height: 34px;
     padding: 0 10px;
-    border: none;
-    background: transparent;
-    color: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-family: "Montserrat", sans-serif;
     font-size: 13px;
     font-weight: 600;
+    border-radius: 6px;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .cm-dpage-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #111111;
     cursor: pointer;
-    border-radius: 4px;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
   }
 
-  .cm-dpage-btn:hover:not(:disabled) {
-    text-decoration: underline;
+.cm-dpage-btn:hover:not(:disabled) {
+    background: #f4f4f4;
+    border-color: #dcdcdc;
+    color: #111111;
   }
 
-  .cm-dpage-btn.active {
+  .cm-dpage-btn.active,
+  .cm-dpage-btn.active:hover:not(:disabled) {
     background: #111111;
     color: #ffffff;
-    text-decoration: none;
+    border-color: #111111;
   }
 
   .cm-dpage-btn:disabled {
     opacity: 0.35;
     cursor: not-allowed;
+  }
+
+  .cm-dpage-ellipsis {
+    color: #888888;
+    min-width: 24px;
+    padding: 0 2px;
+  }
+
+  .cm-dpage-label {
+    margin: 0 2px;
   }
 
   @media (max-width: 600px) {
@@ -1476,6 +1490,24 @@
       padding: 0 14px;
       height: 38px;
       font-size: 10px;
+    }
+
+    .cm-dict-pagination {
+      gap: 4px;
+      margin-top: 36px;
+      padding-top: 20px;
+    }
+
+    .cm-dpage-btn,
+    .cm-dpage-ellipsis {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 7px;
+      font-size: 12px;
+    }
+
+    .cm-dpage-label {
+      display: none;
     }
   }
 </style>
@@ -1555,6 +1587,40 @@
     }
   }
 
+  // Siempre: 1 ... [2 números en el medio] ... totalPages
+  function buildPaginationItems(totalPages, current) {
+    if (totalPages <= 4) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+
+    let midStart;
+    if (current <= 2) {
+      midStart = 2;
+    } else if (current >= totalPages - 1) {
+      midStart = totalPages - 2;
+    } else {
+      midStart = current;
+    }
+
+    let midEnd = midStart + 1;
+    if (midEnd >= totalPages) {
+      midEnd = totalPages - 1;
+      midStart = midEnd - 1;
+    }
+
+    const items = [1];
+    if (midStart > 2) {
+      items.push("...");
+    }
+    items.push(midStart, midEnd);
+    if (midEnd < totalPages - 1) {
+      items.push("...");
+    }
+    items.push(totalPages);
+
+    return items;
+  }
+
   function render() {
     const filtered = getFilteredResults();
     const total = filtered.length;
@@ -1593,6 +1659,7 @@
 
     function handlePageChange(targetPage, sourceBtn) {
       if (sourceBtn) sourceBtn.blur();
+      if (targetPage < 1 || targetPage > totalPages || targetPage === currentPage) return;
       currentPage = targetPage;
       render();
     }
@@ -1600,24 +1667,41 @@
     const prev = document.createElement("button");
     prev.type = "button";
     prev.className = "cm-dpage-btn";
-    prev.textContent = "‹ Anterior";
+    prev.setAttribute("aria-label", "Página anterior");
+    prev.innerHTML = `‹<span class="cm-dpage-label"> Anterior</span>`;
     prev.disabled = currentPage === 1;
     prev.addEventListener("click", () => handlePageChange(currentPage - 1, prev));
     paginationContainer.appendChild(prev);
 
-    for (let i = 1; i <= totalPages; i++) {
+    const items = buildPaginationItems(totalPages, currentPage);
+
+    items.forEach((item) => {
+      if (item === "...") {
+        const ellipsis = document.createElement("span");
+        ellipsis.className = "cm-dpage-ellipsis";
+        ellipsis.setAttribute("aria-hidden", "true");
+        ellipsis.textContent = "…";
+        paginationContainer.appendChild(ellipsis);
+        return;
+      }
+
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cm-dpage-btn" + (i === currentPage ? " active" : "");
-      btn.textContent = i;
-      btn.addEventListener("click", () => handlePageChange(i, btn));
+      btn.className = "cm-dpage-btn" + (item === currentPage ? " active" : "");
+      btn.textContent = String(item);
+      btn.setAttribute("aria-label", `Ir a la página ${item}`);
+      if (item === currentPage) {
+        btn.setAttribute("aria-current", "page");
+      }
+      btn.addEventListener("click", () => handlePageChange(item, btn));
       paginationContainer.appendChild(btn);
-    }
+    });
 
     const next = document.createElement("button");
     next.type = "button";
     next.className = "cm-dpage-btn";
-    next.textContent = "Siguiente ›";
+    next.setAttribute("aria-label", "Página siguiente");
+    next.innerHTML = `<span class="cm-dpage-label">Siguiente </span>›`;
     next.disabled = currentPage === totalPages;
     next.addEventListener("click", () => handlePageChange(currentPage + 1, next));
     paginationContainer.appendChild(next);
@@ -1668,12 +1752,6 @@
 
 <div style="height: 110px;"></div>
 
-<link rel="stylesheet" href="../assets/css/portada.css">
-
-<div class="seccion-label">
-  Preguntas frecuentes
-</div>
-
 <section style="padding: 50px 0;">
 
   <div style="max-width: 800px; margin: 0 auto; padding: 40px 20px 0 20px;">
@@ -1704,23 +1782,18 @@
 
         <div class="news-content">
           <div class="news-content-inner">
-
             <p>
               <strong>El Diccionario de Código Millonario</strong> es la enciclopedia financiera del medio creada para explicar, en un lenguaje claro y directo, los conceptos que influyen en el dinero, la economía, los negocios, la inversión y la construcción de patrimonio. Su propósito es que cualquier persona pueda entender qué significa un término financiero y cómo se aplica en la vida real sin perderse entre tecnicismos innecesarios.
             </p>
-
             <p>
               Muchas veces las finanzas parecen complicadas no porque el concepto en sí sea imposible de comprender, sino porque se explica con fórmulas o palabras que alejan al lector. Cuando entiendes qué es un activo, cómo funciona la inflación, qué implica la liquidez o cómo opera el interés compuesto, lees noticias económicas, evalúas ofertas y tomas decisiones con mayor criterio.
             </p>
-
             <p>
               Este diccionario funciona como un punto de consulta rápido y constante. Puedes buscar un término puntual en la barra principal cuando escuches o leas algo que no tienes claro, o explorar las definiciones para fortalecer tu base en educación financiera paso a paso.
             </p>
-
             <p>
               En Código Millonario entendemos que dominar el vocabulario del dinero es un paso práctico para analizar mejor las alternativas disponibles, reconocer riesgos y tomar decisiones económicas más conscientes.
             </p>
-
           </div>
         </div>
       </div>
@@ -1733,19 +1806,15 @@
 
         <div class="news-content">
           <div class="news-content-inner">
-
             <p>
               Usar el buscador es muy sencillo: escribe en la barra central la palabra o concepto que quieres consultar, como <em>activo</em>, <em>inflación</em>, <em>flujo de caja</em>, <em>interés compuesto</em> o <em>liquidez</em>. A medida que escribes, el sistema filtra los artículos disponibles y te muestra coincidencias tanto en el título como en la descripción.
             </p>
-
             <p>
               Si ya ves el término en el desplegable o en el listado de resultados, basta con hacer clic sobre él para abrir su definición completa. Si aún no sabes exactamente qué palabra estás buscando, puedes probar con términos generales relacionados con tu duda, como <em>deuda</em>, <em>ahorro</em>, <em>riesgo</em> o <em>rentabilidad</em>.
             </p>
-
             <p>
               El diccionario está diseñado para crecer de forma continua con nuevas definiciones y artículos. Por eso, si hoy buscas un concepto y todavía no aparece, volverás a encontrarlo a medida que el catálogo se amplíe.
             </p>
-
           </div>
         </div>
       </div>
@@ -1758,19 +1827,15 @@
 
         <div class="news-content">
           <div class="news-content-inner">
-
             <p>
               El Diccionario de Código Millonario reúne términos de <strong>finanzas personales</strong>, <strong>economía</strong>, <strong>inversión</strong>, <strong>gestión del dinero</strong> y <strong>creación de patrimonio</strong>. La idea es conectar la teoría básica con las decisiones cotidianas que toma cualquier persona o emprendedor.
             </p>
-
             <p>
               En el área de finanzas personales y gestión del dinero encontrarás conceptos relacionados con ingresos, gastos, presupuesto, flujo de caja, liquidez, ahorro, crédito e intereses. En el ámbito económico y de inversión se abordan temas como inflación, poder adquisitivo, activos, pasivos, rentabilidad, riesgo y capitalización.
             </p>
-
             <p>
               Conocer cómo se relacionan estos conceptos evita confusiones frecuentes, como llamar activo a algo que en realidad genera gastos constantes, o confundir un rendimiento aparente con una ganancia real después de considerar la inflación y los costos.
             </p>
-
           </div>
         </div>
       </div>
@@ -1783,19 +1848,15 @@
 
         <div class="news-content">
           <div class="news-content-inner">
-
             <p>
               El lenguaje que usas para interpretar el dinero influye directamente en tus decisiones. Cuando no comprendes bien un concepto, es más fácil aceptar condiciones desfavorables en un préstamo, caer en promesas irreales o postergar decisiones importantes por inseguridad.
             </p>
-
             <p>
               Por el contrario, cuando sabes qué significa una tasa de interés, cómo afecta la inflación al dinero sin invertir o qué papel cumple la liquidez ante un imprevisto, puedes comparar opciones de forma más objetiva. No elimina el riesgo ni garantiza resultados mágicos, pero sí reduce errores evitables.
             </p>
-
             <p>
               En Código Millonario insistimos en que la claridad conceptual es la base de una buena estrategia. Antes de buscar atajos o fórmulas rápidas, conviene entender cómo funcionan las piezas básicas del juego financiero.
             </p>
-
           </div>
         </div>
       </div>
@@ -1808,19 +1869,15 @@
 
         <div class="news-content">
           <div class="news-content-inner">
-
             <p>
               Este diccionario está pensado para cualquier persona que quiera entender mejor cómo funciona el dinero, sin importar su punto de partida. Sirve tanto para quien da sus primeros pasos en educación financiera como para trabajadores, estudiantes, emprendedores y lectores habituales de <strong>Código Millonario</strong>.
             </p>
-
             <p>
               Cada persona tiene ingresos, responsabilidades, metas y circunstancias distintas. Por eso, las definiciones buscan ofrecer un marco claro y honesto que te ayude a analizar tu propia realidad, sin imponer recetas únicas ni promesas vacías.
             </p>
-
             <p>
               Tanto si estás ordenando tus finanzas personales, evaluando una inversión o construyendo un proyecto, tener definiciones claras a la mano te ayuda a leer con más criterio y a actuar con mayor responsabilidad.
             </p>
-
           </div>
         </div>
       </div>
@@ -1833,19 +1890,15 @@
 
         <div class="news-content">
           <div class="news-content-inner">
-
             <p>
               El Diccionario de Código Millonario es un proyecto vivo que se amplía de forma progresiva con nuevos términos, definiciones detalladas y enlaces a contenidos relacionados dentro del medio. Cada nueva entrada suma contexto y ayuda a conectar conceptos clave de finanzas y riqueza.
             </p>
-
             <p>
               La prioridad es mantener la coherencia editorial de Código Millonario: explicaciones directas, fáciles de leer y enfocadas en la utilidad práctica, evitando el relleno y el lenguaje rebuscado.
             </p>
-
             <p>
               A medida que se incorporan más artículos y definiciones, la página se convierte en una referencia cada vez más completa para quienes buscan aprender sobre dinero y patrimonio en español.
             </p>
-
           </div>
         </div>
       </div>
@@ -1940,8 +1993,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
-
-<link rel="stylesheet" href="../assets/css/portada.css">
 
 <section class="py-12"></section>
 
