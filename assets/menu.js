@@ -80,6 +80,10 @@
               Psicología del Dinero
             </a>
 
+            <a href="/blog/mentalidad-de-exito/index.html">
+              Mentalidad de éxito
+            </a>
+
             <a href="/blog/inversiones/index.html">
               Inversiones
             </a>
@@ -250,6 +254,10 @@
           <a href="/blog/psicologia-del-dinero/index.html">
             Psicología del Dinero
           </a>
+
+          <a href="/blog/mentalidad-de-exito/index.html">
+            Mentalidad de éxito
+           </a>
 
           <a href="/blog/inversiones/index.html">
             Inversiones
