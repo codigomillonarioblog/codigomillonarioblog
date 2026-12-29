@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>¿Qué es una billetera fría (Cold Wallet)? Definición, custodia, ventajas y riesgos | Código Millonario</title>
+  <meta name="description" content="Qué es una billetera fría (cold wallet) en criptoactivos y custodia digital: firmas sin conexión, frase semilla, diferencias con hot wallet y custodios, y riesgos reales.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://codigomillonario.blog/diccionario/billetera-fria-cold-wallet.html">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/img/codigo-millonario-medio-digital.png" type="image/png">
+
+  <!-- Metadatos para redes sociales -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Código Millonario">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Billetera fría (Cold Wallet) | El Diccionario de Código Millonario">
+  <meta property="og:description" content="Custodia sin conexión para claves privadas de activos digitales: cómo funciona, qué protege y qué errores cuestan el patrimonio.">
+  <meta property="og:url" content="https://codigomillonario.blog/diccionario/billetera-fria-cold-wallet.html">
+  <meta property="og:image" content="https://codigomillonario.blog/assets/png/dinero-negocios-y-patrimonio.webp">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@codigomillonarioblog">
+  <meta name="twitter:title" content="Billetera fría (Cold Wallet) | El Diccionario de Código Millonario">
+  <meta name="twitter:description" content="Definición clara y directa en El Diccionario de Código Millonario.">
+  <meta name="twitter:image" content="https://codigomillonario.blog/assets/png/dinero-negocios-y-patrimonio.webp">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0826LEMPPY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0826LEMPPY');
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Datos estructurados -->
+  <script src="/assets/schema-articulos.js" defer></script>
+
+  <!-- Schema Definición Enciclopédica -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "Billetera fría (Cold Wallet)",
+    "description": "Método o dispositivo de autocustodia para activos digitales que mantiene las claves privadas aisladas de redes conectadas a internet —firmando transacciones en entorno offline o mediante aire— para reducir la exposición a malware, phishing y quiebras de intermediarios.",
+    "inDefinedTermSet": {
+      "@type": "DefinedTermSet",
+      "name": "El Diccionario de Código Millonario",
+      "url": "https://codigomillonario.blog/diccionario/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/diccionario.css">
+
+</head>
+
+<body>
+
+<div style="height:110px;"></div>
+
+<main class="cm-clasico-wrapper">
+
+  <nav class="cm-clasico-migas" aria-label="Ruta de navegación">
+    <a href="../index.html">Inicio</a>
+    <span>/</span>
+    <a href="../diccionario/index.html">El Diccionario de Código Millonario</a>
+    <span>/</span>
+    <span>Activos Digitales, Custodia y Finanzas</span>
+  </nav>
+
+  <header class="cm-clasico-cabecera">
+    <div class="cm-clasico-antetitulo">EL DICCIONARIO DE CÓDIGO MILLONARIO • DEFINICIÓN</div>
+    <h1 class="cm-clasico-titulo">Billetera fría (Cold Wallet)</h1>
+    <p class="cm-clasico-definicion">
+      Una <strong>billetera fría</strong> (<em>cold wallet</em>) es un sistema de almacenamiento y gestión de claves privadas que mantiene estas credenciales fuera de dispositivos conectados permanentemente a internet. Permite autorizar transacciones mediante firmas criptográficas sin exponer directamente las claves a entornos en línea; los criptoactivos, por su parte, permanecen registrados en la cadena de bloques.
+    </p>
+  </header>
+
+  <div class="cm-clasico-cuerpo">
+
+    <article class="cm-clasico-articulo" id="cmArticuloEntrada">
+
+      <div class="cm-clasico-indice" id="cmIndiceClasico">
+        <div class="cm-indice-cabecera">Índice</div>
+        <ol id="cmListaIndice"></ol>
+      </div>
+
+      <h2>Funcionamiento general</h2>
+      <p>
+        En custodia de activos digitales, quien controla la clave privada —o el respaldo de recuperación— controla la transferencia. Una <em>cold wallet</em> separa la consulta de la firma: una interfaz conectada arma la transacción sin tocar el secreto, el dispositivo o entorno desconectado verifica los datos en pantalla y devuelve solo la firma criptográfica.
+      </p>
+      <p>
+        Ese diseño reduce el riesgo de contraparte y el robo automatizado por navegador, aunque traslada al titular la responsabilidad operativa: si pierde el respaldo o firma aprobaciones maliciosas sin revisar, no existe mesa de ayuda ni reversión por <strong>bancarrota (quiebra)</strong> de un tercero.
+      </p>
+
+      <blockquote class="cm-clasico-nota">
+        <strong>Ejemplo práctico:</strong> Un inversionista conserva <strong>$85,000</strong> en reserva de largo plazo en una billetera de hardware sin conexión y mantiene <strong>$2,500</strong> en una cuenta operativa para pagos mensuales. Si un intercambio sufre insolvencia o un correo de <em>phishing</em> compromete su laptop, el grueso del patrimonio no depende del balance del intermediario.
+      </blockquote>
+
+      <h2>Formatos y arquitecturas habituales</h2>
+      <p>
+        En seguridad patrimonial se distinguen distintos niveles de aislamiento y gobernanza:
+      </p>
+      <ul>
+        <li><strong>Dispositivos de hardware (<em>hardware wallets</em>):</strong> Equipos especializados que generan y almacenan claves privadas y firman transacciones dentro del dispositivo, sin necesidad de exportar la clave o la frase semilla. La conexión por USB, QR o NFC puede utilizarse para transmitir transacciones firmadas, según el modelo.</li>
+        <li><strong>Esquemas multifirma (<em>multisig</em>):</strong> Requieren <em>m-de-n</em> firmas distribuidas (por ejemplo, 2 de 3) para evitar un punto único de fallo o coacción en tesorerías.</li>
+        <li><strong>Entornos desconectados o de papel/metal:</strong> Generación y respaldo físico resistentes a fuego o humedad, útiles para bóvedas de muy baja rotación.</li>
+        <li><strong>Custodia institucional en frío:</strong> Bóvedas segregadas con protocolos de quórum, auditoría y seguros, pensadas para fondos o empresas con <strong>beneficiario final</strong> verificado.</li>
+      </ul>
+
+      <h2>Billetera fría frente a billetera caliente y custodio</h2>
+      <p>
+        Separar estas opciones evita mezclar liquidez operativa con reserva de largo plazo:
+      </p>
+      <ul>
+        <li><strong>Billetera fría (<em>cold wallet</em>):</strong> Mantiene las claves privadas aisladas de los entornos conectados de forma permanente; reduce la exposición a ataques remotos, pero exige mayor cuidado en la recuperación y gestión de las claves.</li>
+        <li><strong>Billetera caliente (<em>hot wallet</em>):</strong> Claves en dispositivos o extensiones en línea; cómoda para pagos y comercio, pero expuesta a <em>malware</em> y suplantación.</li>
+        <li><strong>Custodio centralizado:</strong> Un tercero guarda las claves y el saldo contable; ofrece recuperación de cuenta, a cambio de riesgo crediticio, embargos o <strong>asimetría de información</strong> sobre reservas.</li>
+      </ul>
+
+      <h2>Riesgos y señales de alerta</h2>
+      <p>
+        El mayor error en autocustodia es <strong>confundir "estar frío" con ser invulnerable</strong>: comprar hardware de segunda mano o fuera de canal oficial, fotografiar o guardar la frase semilla en la nube, caer en firmas ciegas de contratos o no prever sucesión patrimonial —especialmente si existen <strong>bienes gananciales</strong> o socios— puede provocar pérdidas irreversibles.
+      </p>
+      <p>
+        Trata la custodia como parte de tu <strong>autonomía financiera</strong>: verifica el canal de origen, prueba la restauración en seco, separa tesorería operativa de reserva de <strong>liquidez</strong> y no concentres todo tu <strong>flujo de caja</strong> ni tu capital en una sola bóveda.
+      </p>
+
+      <section class="cm-clasico-relaciones">
+        <h3>Véase también en el diccionario</h3>
+        <ul class="cm-relaciones-lista">
+          <li><a href="../diccionario/asimetria-de-informacion.html">Asimetría de información</a></li>
+          <li><a href="../diccionario/autonomia-financiera.html">Autonomía financiera</a></li>
+          <li><a href="../diccionario/bancarrota-quiebra.html">Bancarrota (Quiebra)</a></li>
+          <li><a href="../diccionario/beneficiario-final.html">Beneficiario final</a></li>
+        </ul>
+      </section>
+
+    </article>
+
+    <aside class="cm-clasico-ficha" aria-label="Datos enciclopédicos del término">
+      <div class="cm-ficha-titulo">Billetera fría (Cold Wallet)</div>
+      <div class="cm-ficha-subtitulo">Autocustodia offline de claves privadas</div>
+
+      <table class="cm-ficha-tabla">
+        <tbody>
+          <tr>
+            <th>Disciplina</th>
+            <td>Activos digitales, custodia y finanzas</td>
+          </tr>
+          <tr>
+            <th>Término en inglés</th>
+            <td><em>Cold wallet / Cold storage</em></td>
+          </tr>
+          <tr>
+            <th>Principio clave</th>
+            <td>Firma aislada de red y control de semilla</td>
+          </tr>
+          <tr>
+            <th>Riesgo principal</th>
+            <td>Pérdida de respaldo, ingeniería social y sucesión</td>
+          </tr>
+          <tr>
+            <th>Contraste</th>
+            <td>Billetera caliente / Custodio centralizado</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cm-ficha-pie">
+        <a href="../diccionario/index.html">← Volver al diccionario</a>
+      </div>
+    </aside>
+
+  </div>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const articulo = document.getElementById("cmArticuloEntrada");
+  const indiceBox = document.getElementById("cmIndiceClasico");
+  const listaIndice = document.getElementById("cmListaIndice");
+  if (!articulo || !listaIndice) return;
+
+  const subtitulos = Array.from(articulo.querySelectorAll("h2"));
+  if (subtitulos.length < 2) {
+    indiceBox.style.display = "none";
+    return;
+  }
+
+  subtitulos.forEach((h2, i) => {
+    const id = "apartado-" + (i + 1);
+    h2.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = h2.textContent;
+    li.appendChild(a);
+    listaIndice.appendChild(li);
+  });
+});
+</script>
+
+<link rel="stylesheet" href="../assets/css/portada.css">
+
+<section class="py-12"></section>
+
+<div class="footer-here"></div>
+<script src="https://codigomillonario.blog/assets/footer.js"></script>
+
+<script src="../assets/menu.js"></script>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>
