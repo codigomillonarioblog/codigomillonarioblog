@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>¿Qué es blockchain (cadena de bloques)? Definición, consenso, usos y riesgos | Código Millonario</title>
+  <meta name="description" content="Qué es blockchain o cadena de bloques en finanzas y tecnología: hashes, consenso, redes públicas vs. permisionadas, diferencias con bases de datos y riesgos reales.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://codigomillonario.blog/diccionario/blockchain-cadena-de-bloques.html">
+
+  <!-- Favicon -->
+  <link rel="icon" href="../assets/img/codigo-millonario-medio-digital.png" type="image/png">
+
+  <!-- Metadatos para redes sociales -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Código Millonario">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Blockchain (Cadena de bloques) | El Diccionario de Código Millonario">
+  <meta property="og:description" content="Libro mayor distribuido con encadenamiento criptográfico y consenso: cómo funciona, qué resuelve y qué límites financieros tiene.">
+  <meta property="og:url" content="https://codigomillonario.blog/diccionario/blockchain-cadena-de-bloques.html">
+  <meta property="og:image" content="https://codigomillonario.blog/assets/png/dinero-negocios-y-patrimonio.webp">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@codigomillonarioblog">
+  <meta name="twitter:title" content="Blockchain (Cadena de bloques) | El Diccionario de Código Millonario">
+  <meta name="twitter:description" content="Definición clara y directa en El Diccionario de Código Millonario.">
+  <meta name="twitter:image" content="https://codigomillonario.blog/assets/png/dinero-negocios-y-patrimonio.webp">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0826LEMPPY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0826LEMPPY');
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Datos estructurados -->
+  <script src="/assets/schema-articulos.js" defer></script>
+
+  <!-- Schema Definición Enciclopédica -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "Blockchain (Cadena de bloques)",
+    "description": "Estructura de registro distribuido en la que las transacciones se agrupan en bloques enlazados criptográficamente mediante funciones hash y se validan bajo reglas de consenso, dificultando la alteración retroactiva sin depender de una única autoridad central.",
+    "inDefinedTermSet": {
+      "@type": "DefinedTermSet",
+      "name": "El Diccionario de Código Millonario",
+      "url": "https://codigomillonario.blog/diccionario/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/diccionario.css">
+
+</head>
+
+<body>
+
+<div style="height:110px;"></div>
+
+<main class="cm-clasico-wrapper">
+
+  <nav class="cm-clasico-migas" aria-label="Ruta de navegación">
+    <a href="../index.html">Inicio</a>
+    <span>/</span>
+    <a href="../diccionario/index.html">El Diccionario de Código Millonario</a>
+    <span>/</span>
+    <span>Tecnología Financiera, Custodia y Activos Digitales</span>
+  </nav>
+
+  <header class="cm-clasico-cabecera">
+    <div class="cm-clasico-antetitulo">EL DICCIONARIO DE CÓDIGO MILLONARIO • DEFINICIÓN</div>
+    <h1 class="cm-clasico-titulo">Blockchain (Cadena de bloques)</h1>
+    <p class="cm-clasico-definicion">
+      Una <strong>blockchain</strong> (o <strong>cadena de bloques</strong>) es un registro digital distribuido entre múltiples nodos, en el que las transacciones se agrupan en bloques vinculados criptográficamente con los anteriores. Su funcionamiento se apoya en mecanismos de consenso y verificación que permiten mantener un historial compartido y resistente a modificaciones no autorizadas, aunque no garantizan por sí solos la veracidad de los datos introducidos ni el valor económico de los activos registrados.
+    </p>
+  </header>
+
+  <div class="cm-clasico-cuerpo">
+
+    <article class="cm-clasico-articulo" id="cmArticuloEntrada">
+
+      <div class="cm-clasico-indice" id="cmIndiceClasico">
+        <div class="cm-indice-cabecera">Índice</div>
+        <ol id="cmListaIndice"></ol>
+      </div>
+
+      <h2>Funcionamiento general</h2>
+      <p>
+        En lugar de confiar en la base de datos interna de una sola entidad, una red de cadena de bloques distribuye copias verificables entre participantes independientes. Las firmas digitales autorizan movimientos, los nodos agrupan operaciones en bloques y un mecanismo de consenso —como prueba de trabajo o prueba de participación— ordena el historial.
+      </p>
+      <p>
+        Ese encadenamiento hace costoso reescribir el pasado en redes abiertas, como ocurre en <strong>Bitcoin</strong> o en sistemas de liquidación tokenizada. Sin embargo, el problema del "oráculo" persiste: si un dato off-chain entra falso o manipulado, la cadena lo registra con fidelidad técnica pero sin corregir el fraude de origen.
+      </p>
+
+      <blockquote class="cm-clasico-nota">
+        <strong>Ejemplo práctico:</strong> Una tesorería liquida un pago transfronterizo de <strong>$50,000</strong> en una red pública en minutos, en lugar de esperar compensaciones escalonadas de <strong>banca comercial</strong>. La red confirma la entrega del token, pero la conciliación contable real sigue exigiendo validar la identidad de la contraparte, su <strong>beneficiario final</strong> y la factura comercial asociada.
+      </blockquote>
+
+      <h2>Arquitecturas y modelos habituales</h2>
+      <p>
+        Al evaluar proyectos o infraestructura financiera conviene distinguir cómo se reparte el acceso y la confianza:
+      </p>
+      <ul>
+        <li><strong>Redes públicas sin permiso:</strong> Cualquiera puede leer, auditar y operar (con comisiones de red); priorizan neutralidad y resistencia a la censura.</li>
+        <li><strong>Redes permisionadas o de consorcio:</strong> Validadores identificados por acuerdo institucional; buscan privacidad y latencia controlada, a cambio de mayor centralización.</li>
+        <li><strong>Capas secundarias y rollups:</strong> Soluciones que procesan o agrupan transacciones fuera de la cadena principal para reducir costos y aumentar la capacidad operativa. Según su diseño, publican datos o pruebas criptográficas en la red principal para aprovechar sus mecanismos de seguridad y verificación.</li>
+        <li><strong>Contratos inteligentes:</strong> Programas desplegados en la red que ejecutan reglas automáticas; su seguridad depende tanto del consenso como de la auditoría del código.</li>
+      </ul>
+
+      <h2>Blockchain frente a base de datos tradicional y cámara de compensación</h2>
+      <p>
+        Separar la capa técnica de la función económica evita sobreinvertir en tecnología innecesaria:
+      </p>
+      <ul>
+        <li><strong>Blockchain:</strong> Registro append-only multi-actor con consenso y verificación criptográfica; útil cuando no hay un árbitro único confiable o se busca liquidación abierta.</li>
+        <li><strong>Base de datos centralizada:</strong> Más rápida, barata y flexible para ediciones o consultas internas; ideal cuando una sola empresa controla el proceso y asume responsabilidad legal.</li>
+        <li><strong>Cámara de compensación fiduciaria:</strong> Coordina saldos, márgenes y marcos regulatorios con respaldo legal directo, pero con horarios, intermediarios y fricción transfronteriza.</li>
+      </ul>
+
+      <h2>Riesgos y señales de alerta</h2>
+      <p>
+        El mayor error estratégico es <strong>confundir inmutabilidad técnica con solvencia financiera</strong>: vulnerabilidades en contratos, congestión de tarifas, concentración de validadores, <strong>asimetría de información</strong> en emisores de tokens o fallos de custodia en <strong>billetera caliente (hot wallet)</strong> pueden borrar capital aunque el libro mayor siga intacto.
+      </p>
+      <p>
+        Si evalúas una red o un activo apoyado en ella, revisa la descentralización real del consenso, exige <strong>billetera fría (cold wallet)</strong> para reservas, verifica controles contra <strong>blanqueo de capitales (lavado de dinero)</strong> y asegúrate de que el caso de uso mejore la <strong>liquidez</strong> o el <strong>flujo de caja</strong> sin añadir deuda opaca ni riesgo de <strong>bancarrota (quiebra)</strong>.
+      </p>
+
+      <section class="cm-clasico-relaciones">
+        <h3>Véase también en el diccionario</h3>
+        <ul class="cm-relaciones-lista">
+          <li><a href="../diccionario/bitcoin.html">Bitcoin</a></li>
+          <li><a href="../diccionario/billetera-fria-cold-wallet.html">Billetera fría (Cold Wallet)</a></li>
+          <li><a href="../diccionario/billetera-caliente-hot-wallet.html">Billetera caliente (Hot Wallet)</a></li>
+          <li><a href="../diccionario/blanqueo-de-capitales-lavado-de-dinero.html">Blanqueo de capitales (Lavado de dinero)</a></li>
+        </ul>
+      </section>
+
+    </article>
+
+    <aside class="cm-clasico-ficha" aria-label="Datos enciclopédicos del término">
+      <div class="cm-ficha-titulo">Blockchain (Cadena de bloques)</div>
+      <div class="cm-ficha-subtitulo">Libro mayor distribuido con consenso criptográfico</div>
+
+      <table class="cm-ficha-tabla">
+        <tbody>
+          <tr>
+            <th>Disciplina</th>
+            <td>Tecnología financiera, custodia y activos digitales</td>
+          </tr>
+          <tr>
+            <th>Término en inglés</th>
+            <td><em>Blockchain / Distributed ledger</em></td>
+          </tr>
+          <tr>
+            <th>Mecanismo base</th>
+            <td>Bloques, <em>hashes</em> y consenso</td>
+          </tr>
+          <tr>
+            <th>Riesgo principal</th>
+            <td>Fallos de código, oráculos y custodia</td>
+          </tr>
+          <tr>
+            <th>Contraste</th>
+            <td>Base de datos / Cámara de compensación</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cm-ficha-pie">
+        <a href="../diccionario/index.html">← Volver al diccionario</a>
+      </div>
+    </aside>
+
+  </div>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const articulo = document.getElementById("cmArticuloEntrada");
+  const indiceBox = document.getElementById("cmIndiceClasico");
+  const listaIndice = document.getElementById("cmListaIndice");
+  if (!articulo || !listaIndice) return;
+
+  const subtitulos = Array.from(articulo.querySelectorAll("h2"));
+  if (subtitulos.length < 2) {
+    indiceBox.style.display = "none";
+    return;
+  }
+
+  subtitulos.forEach((h2, i) => {
+    const id = "apartado-" + (i + 1);
+    h2.id = id;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + id;
+    a.textContent = h2.textContent;
+    li.appendChild(a);
+    listaIndice.appendChild(li);
+  });
+});
+</script>
+
+<link rel="stylesheet" href="../assets/css/portada.css">
+
+<section class="py-12"></section>
+
+<div class="footer-here"></div>
+<script src="https://codigomillonario.blog/assets/footer.js"></script>
+
+<script src="../assets/menu.js"></script>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>
